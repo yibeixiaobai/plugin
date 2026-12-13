@@ -1,0 +1,49 @@
+{
+  "name": "@winkoo-market/github",
+  "description": "Connect to GitHub repositories, pull requests, issues, and CI workflows via the GitHub MCP server and developer workflow skills.",
+  "version": "1.0.2",
+  "type": "module",
+  "icon": "./icon.svg",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "GitHub / OpenAI Plugins",
+    "url": "https://github.com/openai/plugins/tree/main/plugins/github"
+  },
+  "homepage": "https://github.com/openai/plugins/tree/main/plugins/github",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yibeixiaobai/plugin.git",
+    "directory": "packages/github"
+  },
+  "keywords": [
+    "github",
+    "git",
+    "pull-request",
+    "ci",
+    "actions",
+    "issues",
+    "mcp"
+  ],
+  "exports": {
+    "./skills": "./lib/skills.js",
+    "./mcp": "./lib/mcp.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "lib/*.js",
+    "skills"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "category": "dev-tools"
+    }
+  }
+}

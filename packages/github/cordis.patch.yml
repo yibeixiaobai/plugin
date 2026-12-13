@@ -1,0 +1,5 @@
+- insert:
+    - id: github-skills
+      name: "@winkoo-market/github/skills"
+    - id: github-mcp
+      name: "@winkoo-market/github/mcp"

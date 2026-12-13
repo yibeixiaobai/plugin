@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "GitHub",
+    "description": "Manage repositories, pull requests, issues, and CI workflows with the GitHub MCP server and developer skills."
+  },
+  "plugins": {
+    "github-skills": {
+      "title": "GitHub skills",
+      "description": "Provides PR comment resolution, CI failure diagnosis, PR review, and issue triage skills."
+    },
+    "github-mcp": {
+      "title": "GitHub MCP",
+      "description": "Connects to https://api.githubcopilot.com/mcp/ via Streamable HTTP with OAuth."
+    }
+  }
+}

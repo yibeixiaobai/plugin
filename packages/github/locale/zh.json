@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "GitHub",
+    "description": "通过 GitHub MCP 服务器与开发工作流技能管理代码仓库、Pull Request、Issue 与 CI 流水线。"
+  },
+  "plugins": {
+    "github-skills": {
+      "title": "GitHub 技能",
+      "description": "提供 PR 评审意见处理、CI 失败排查、PR 审查与 Issue 分诊技能。"
+    },
+    "github-mcp": {
+      "title": "GitHub MCP",
+      "description": "通过 Streamable HTTP 与 OAuth 连接 https://api.githubcopilot.com/mcp/。"
+    }
+  }
+}

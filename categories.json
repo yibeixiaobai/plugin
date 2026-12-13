@@ -1,0 +1,26 @@
+{
+  "dev-tools": {
+    "title": {
+      "en": "Dev tools",
+      "zh": "开发工具"
+    }
+  },
+  "cloud": {
+    "title": {
+      "en": "Cloud & deploy",
+      "zh": "云服务与部署"
+    }
+  },
+  "ai": {
+    "title": {
+      "en": "AI & agents",
+      "zh": "AI 与智能体"
+    }
+  },
+  "productivity": {
+    "title": {
+      "en": "Productivity",
+      "zh": "效率与协作"
+    }
+  }
+}

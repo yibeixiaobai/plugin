@@ -47,7 +47,8 @@
   ],
   "dsh": {
     "bundle": {
-      "patch": "./cordis.patch.yml"
+      "patch": "./cordis.patch.yml",
+      "category": "cloud"
     }
   }
 }

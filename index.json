@@ -2,6 +2,34 @@
   "format": 1,
   "title": "My Winkoo Plugin Market",
   "description": "Custom Winkoo plugin marketplace.",
+  "metadata": {
+    "categories": {
+      "dev-tools": {
+        "title": {
+          "en": "Dev tools",
+          "zh": "开发工具"
+        }
+      },
+      "cloud": {
+        "title": {
+          "en": "Cloud & deploy",
+          "zh": "云服务与部署"
+        }
+      },
+      "ai": {
+        "title": {
+          "en": "AI & agents",
+          "zh": "AI 与智能体"
+        }
+      },
+      "productivity": {
+        "title": {
+          "en": "Productivity",
+          "zh": "效率与协作"
+        }
+      }
+    }
+  },
   "plugins": [
     {
       "name": "@winkoo-market/cloudflare",
@@ -33,7 +61,8 @@
           "mcp",
           "wrangler",
           "serverless"
-        ]
+        ],
+        "category": "cloud"
       },
       "versions": [
         {
@@ -54,6 +83,69 @@
             "url": "https://github.com/yibeixiaobai/plugin",
             "commit": "47929ba9e962c53174703a801a7074a1a1f9278d",
             "path": "packages/cloudflare"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@winkoo-market/github",
+      "title": {
+        "en": "GitHub",
+        "zh": "GitHub"
+      },
+      "description": {
+        "en": "Manage repositories, pull requests, issues, and CI workflows with the GitHub MCP server and developer skills.",
+        "zh": "通过 GitHub MCP 服务器与开发工作流技能管理代码仓库、Pull Request、Issue 与 CI 流水线。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxODE4MUIiLz4KICA8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTMyIDE0QzIyLjA1OSAxNCAxNCAyMi4wNTkgMTQgMzJDMTQgMzkuOTYgMTkuMTYxIDQ2LjcgMjYuMzEgNDkuMDhDMjcuMjEgNDkuMjQgMjcuNTQgNDguNjkgMjcuNTQgNDguMjJDMjcuNTQgNDcuNzkgMjcuNTIgNDYuMzcgMjcuNTIgNDQuODZDMjIuNTEgNDUuOTUgMjEuNDYgNDIuNzMgMjEuNDYgNDIuNzNDMjAuNjQgNDAuNjUgMTkuNDYgNDAuMSAxOS40NiA0MC4xQzE3LjgzIDM4Ljk5IDE5LjU4IDM5LjAxIDE5LjU4IDM5LjAxQzIxLjM5IDM5LjE0IDIyLjM0IDQwLjg3IDIyLjM0IDQwLjg3QzIzLjk0IDQzLjYyIDI2LjU1IDQyLjgzIDI3LjU4IDQyLjM3QzI3Ljc0IDQxLjIxIDI4LjIxIDQwLjQyIDI4LjcyIDM5Ljk3QzI0LjcyIDM5LjUyIDIwLjUyIDM3Ljk3IDIwLjUyIDMxLjA3QzIwLjUyIDI5LjExIDIxLjIyIDI3LjUgMjIuMzcgMjYuMjVDMjIuMTggMjUuOCAyMS41NyAyMy45NyAyMi41NCAyMS41QzIyLjU0IDIxLjUgMjQuMDUgMjEuMDIgMjcuNDkgMjMuMzRDMjguOTMgMjIuOTQgMzAuNDYgMjIuNzQgMzIgMjIuNzNDMzMuNTQgMjIuNzQgMzUuMDcgMjIuOTQgMzYuNTEgMjMuMzRDMzkuOTUgMjEuMDIgNDEuNDYgMjEuNSA0MS40NiAyMS41QzQyLjQzIDIzLjk3IDQxLjgyIDI1LjggNDEuNjMgMjYuMjVDNDIuNzggMjcuNSA0My40OCAyOS4xMSA0My40OCAzMS4wN0M0My40OCAzNy45OSAzOS4yNyAzOS41MSAzNS4yNiAzOS45NkMzNS45MSA0MC41MiAzNi40OCA0MS42MiAzNi40OCA0My4zMUMzNi40OCA0NS43MyAzNi40NiA0Ny42OCAzNi40NiA0OC4yMkMzNi40NiA0OC42OSAzNi43OSA0OS4yNSAzNy43IDQ5LjA4QzQ0Ljg0IDQ2LjcgNTAgMzkuOTYgNTAgMzJDNTAgMjIuMDU5IDQxLjk0MSAxNCAzMiAxNFoiIGZpbGw9IiNGQUZBRkEiLz4KPC9zdmc+Cg==",
+      "author": "GitHub / OpenAI Plugins",
+      "homepage": "https://github.com/openai/plugins/tree/main/plugins/github",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/yibeixiaobai/plugin",
+        "directory": "packages/github"
+      },
+      "metadata": {
+        "category": "dev-tools",
+        "keywords": [
+          "github",
+          "git",
+          "pull-request",
+          "ci",
+          "actions",
+          "issues",
+          "mcp"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.2",
+          "publishTimestamp": 1797151900,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/yibeixiaobai/plugin",
+            "commit": "a51b3bdaa8e8ed09253e747f722b98e8cda6a16b",
+            "path": "packages/github"
+          }
+        },
+        {
+          "version": "1.0.1",
+          "publishTimestamp": 1797151400,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/yibeixiaobai/plugin",
+            "commit": "fdb5d69183d69bb1c4eb898689add96abdc84de4",
+            "path": "packages/github"
+          }
+        },
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1797150600,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/yibeixiaobai/plugin",
+            "commit": "55dbc5f589ddfc8057c57b65289e719053299175",
+            "path": "packages/github"
           }
         }
       ]

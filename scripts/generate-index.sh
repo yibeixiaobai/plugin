@@ -15,4 +15,5 @@ pnpm --dir "$WINKOO_DIR" --filter @winkoo/plugin-market-generator start \
   --input "$MARKET_DIR/plugins.txt" \
   --output "$MARKET_DIR/index.json" \
   --title "$TITLE" \
-  --description "$DESCRIPTION"
+  --description "$DESCRIPTION" \
+  --categories "$MARKET_DIR/categories.json"
