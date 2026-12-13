@@ -21,9 +21,6 @@
     "README.md",
     "README.zh.md"
   ],
-  "peerDependencies": {
-    "@winkoo/cordis": "*"
-  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
