@@ -1,8 +1,7 @@
 # 插件来源列表（每行一个条目，支持 npm 包名或 Git 仓库 URL）
 #
-# 1. 上传到 GitHub 后，取消下面这行的注释并替换为你的仓库地址，
-#    生成器会自动扫描本仓库 packages/* 下所有声明了 dsh.bundle 的插件：
-# https://github.com/<your-username>/<your-repo>
+# 1. 本仓库地址，生成器会自动扫描 packages/* 下所有声明了 dsh.bundle 的插件：
+https://github.com/yibeixiaobai/plugin
 #
 # 2. 也可以额外收录其他 GitHub 仓库或 npm 包：
 # https://github.com/author/another-winkoo-plugin
