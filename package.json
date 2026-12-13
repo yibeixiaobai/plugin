@@ -1,0 +1,8 @@
+{
+  "name": "winkoo-plugin-market",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate:index": "bash scripts/generate-index.sh"
+  }
+}

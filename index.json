@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "title": {
+    "en": "My Winkoo Plugin Market",
+    "zh": "我的 Winkoo 插件市场"
+  },
+  "description": {
+    "en": "Custom Winkoo plugin marketplace.",
+    "zh": "自定义 Winkoo 插件市场。"
+  },
+  "metadata": {
+    "categories": {
+      "tools": {
+        "title": {
+          "en": "Tools",
+          "zh": "工具"
+        }
+      },
+      "integrations": {
+        "title": {
+          "en": "Integrations",
+          "zh": "集成"
+        }
+      }
+    },
+    "labels": {
+      "official": {
+        "title": {
+          "en": "Self-hosted",
+          "zh": "自建"
+        }
+      }
+    }
+  },
+  "plugins": []
+}

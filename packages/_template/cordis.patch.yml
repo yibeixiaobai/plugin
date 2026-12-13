@@ -1,0 +1,3 @@
+- insert:
+    - id: example-plugin
+      name: "@your-scope/winkoo-plugin-template"
