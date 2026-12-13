@@ -49,7 +49,19 @@ git remote add origin https://github.com/<your-username>/<your-repo>.git
 git push -u origin main
 ```
 
-### 3. 生成 `index.json`
+### 3. 自动同步到 Gitee
+
+仓库包含 `.github/workflows/sync-to-gitee.yml`，每次推送到 GitHub 的 `main` 分支都会同步提交和标签到 Gitee。
+
+在 GitHub 仓库的 **Settings > Secrets and variables > Actions** 中配置：
+
+- Secret `GITEE_USERNAME`：Gitee 用户名
+- Secret `GITEE_TOKEN`：具有目标仓库写入权限的 Gitee 私人令牌
+- Variable `GITEE_REPOSITORY`：目标仓库的 `owner/repo`，例如 `yibeixiaobai/plugin`
+
+配置后手动运行一次 **Sync to Gitee** 工作流，或者推送一次提交到 `main`。
+
+### 4. 生成 `index.json`
 
 编辑 `plugins.txt`，填入你的 GitHub 仓库地址（以及其他想收录的 npm 包或 Git 仓库），然后运行：
 
@@ -67,7 +79,7 @@ git push
 
 > 提示：你也可以不运行生成器，直接手动维护根目录的 `index.json`。
 
-### 4. 在 Winkoo 中使用
+### 5. 在 Winkoo 中使用
 
 1. 打开 Winkoo 的 **插件 → 发现**。
 2. 点击 **添加索引源**，输入你的 GitHub 仓库地址：

@@ -1,0 +1,80 @@
+name: Sync to Gitee
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Check Gitee configuration
+        env:
+          GITEE_USERNAME: ${{ secrets.GITEE_USERNAME }}
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+          GITEE_REPOSITORY: ${{ vars.GITEE_REPOSITORY }}
+        run: |
+          set -euo pipefail
+
+          echo "GITEE_USERNAME: $([[ -n "$GITEE_USERNAME" ]] && echo configured || echo missing)"
+          echo "GITEE_TOKEN: $([[ -n "$GITEE_TOKEN" ]] && echo configured || echo missing)"
+          echo "GITEE_REPOSITORY: $([[ -n "$GITEE_REPOSITORY" ]] && echo configured || echo missing)"
+
+          if [[ -z "$GITEE_USERNAME" || -z "$GITEE_TOKEN" || -z "$GITEE_REPOSITORY" ]]; then
+            echo "Missing Gitee configuration: configure two Secrets and one Variable in GitHub Actions."
+            exit 1
+          fi
+
+          if [[ ! "$GITEE_REPOSITORY" =~ ^[^/]+/[^/]+$ ]]; then
+            echo "GITEE_REPOSITORY must use the owner/repo format, for example yibeixiaobai/plugin."
+            exit 1
+          fi
+
+      - name: Push main and tags to Gitee
+        env:
+          GITEE_USERNAME: ${{ secrets.GITEE_USERNAME }}
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+          GITEE_REPOSITORY: ${{ vars.GITEE_REPOSITORY }}
+        run: |
+          set -euo pipefail
+
+          git remote add gitee "https://${GITEE_USERNAME}:${GITEE_TOKEN}@gitee.com/${GITEE_REPOSITORY}.git"
+
+          git config --global credential.helper store
+          git config --global credential.https://gitee.com.username "$GITEE_USERNAME"
+
+          set +e
+          git_output=$(git push gitee HEAD:main --force 2>&1)
+          git_ret=$?
+          set -e
+
+          git_output=${git_output//${GITEE_TOKEN}/***}
+          git_output=${git_output//${GITEE_USERNAME}@/***@}
+          echo "$git_output"
+
+          if [[ $git_ret -ne 0 ]]; then
+            exit $git_ret
+          fi
+
+          set +e
+          tags_output=$(git push gitee --tags --force 2>&1)
+          tags_ret=$?
+          set -e
+
+          tags_output=${tags_output//${GITEE_TOKEN}/***}
+          tags_output=${tags_output//${GITEE_USERNAME}@/***@}
+          echo "$tags_output"
+
+          if [[ $tags_ret -ne 0 ]]; then
+            exit $tags_ret
+          fi
