@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Cloudflare",
+    "description": "Build, deploy and manage apps on Cloudflare Workers, storage and AI, with 25 platform skills and the Cloudflare MCP server."
+  },
+  "plugins": {
+    "cloudflare-skills": {
+      "title": "Cloudflare skills",
+      "description": "Provides 24 Cloudflare platform skills plus Workers best-practice guidance."
+    },
+    "cloudflare-mcp": {
+      "title": "Cloudflare MCP",
+      "description": "Connects to https://mcp.cloudflare.com/mcp via Streamable HTTP with OAuth."
+    }
+  }
+}

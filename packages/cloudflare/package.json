@@ -1,0 +1,53 @@
+{
+  "name": "@winkoo-market/cloudflare",
+  "description": "Build, deploy and manage apps on Cloudflare Workers, storage and AI, with platform skills and the Cloudflare API through one MCP server.",
+  "version": "1.0.4",
+  "type": "module",
+  "icon": "./icon.png",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Cloudflare",
+    "email": "support@cloudflare.com",
+    "url": "https://www.cloudflare.com"
+  },
+  "homepage": "https://developers.cloudflare.com/",
+  "keywords": [
+    "cloudflare",
+    "workers",
+    "durable-objects",
+    "d1",
+    "r2",
+    "kv",
+    "agents",
+    "mcp",
+    "wrangler",
+    "serverless"
+  ],
+  "exports": {
+    "./skills": "./lib/skills.js",
+    "./mcp": "./lib/mcp.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "icon.png",
+    "LICENSE",
+    "README.md",
+    "README.zh.md",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "lib/*.js",
+    "skills"
+  ],
+  "peerDependencies": {
+    "@winkoo/cordis": "*",
+    "@winkoo/mcp-manager": "*",
+    "@winkoo/skill": "*"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

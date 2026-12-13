@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Cloudflare",
+    "description": "在 Cloudflare Workers、存储与 AI 上构建、部署和管理应用，内置 25 个平台技能及 Cloudflare MCP 服务器。"
+  },
+  "plugins": {
+    "cloudflare-skills": {
+      "title": "Cloudflare 技能",
+      "description": "提供 24 个 Cloudflare 平台技能及 Workers 最佳实践规范。"
+    },
+    "cloudflare-mcp": {
+      "title": "Cloudflare MCP",
+      "description": "通过 Streamable HTTP 与 OAuth 连接 https://mcp.cloudflare.com/mcp。"
+    }
+  }
+}

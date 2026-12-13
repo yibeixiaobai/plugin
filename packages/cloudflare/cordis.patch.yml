@@ -1,0 +1,5 @@
+- insert:
+    - id: cloudflare-skills
+      name: "@winkoo-market/cloudflare/skills"
+    - id: cloudflare-mcp
+      name: "@winkoo-market/cloudflare/mcp"
