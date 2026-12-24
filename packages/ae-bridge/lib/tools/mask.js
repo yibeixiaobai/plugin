@@ -1,0 +1,77 @@
+export const maskTools = [
+  {
+    name: 'list_masks',
+    group: 'mask',
+    description: 'List all masks on a layer with mode, inverted state, feather, opacity, and expansion.',
+    readOnly: true,
+    inputSchema: {
+      type: 'object',
+      properties: {
+        comp: { type: 'string' },
+        layer: { type: 'string' },
+        layerIndex: { type: 'number' },
+      },
+    },
+  },
+  {
+    name: 'add_mask',
+    group: 'mask',
+    description: 'Add a rectangular, elliptical, or custom vertex mask to a layer.',
+    undoLabel: 'Add Mask',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        comp: { type: 'string' },
+        layer: { type: 'string' },
+        layerIndex: { type: 'number' },
+        name: { type: 'string' },
+        shape: { type: 'string', enum: ['rect', 'ellipse', 'custom'] },
+        rect: { type: 'array', items: { type: 'number' }, description: '[x, y, width, height].' },
+        vertices: { type: 'array', description: 'Array of [x, y] points for custom mask.' },
+        mode: { type: 'string', enum: ['add', 'subtract', 'intersect', 'lighten', 'darken', 'difference', 'none'] },
+        inverted: { type: 'boolean' },
+        feather: { type: 'array', items: { type: 'number' } },
+      },
+    },
+  },
+  {
+    name: 'update_mask',
+    group: 'mask',
+    description: 'Update mask properties (name, mode, inverted, feather, opacity, expansion).',
+    undoLabel: 'Update Mask',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        comp: { type: 'string' },
+        layer: { type: 'string' },
+        layerIndex: { type: 'number' },
+        mask: { type: 'string', description: 'Mask name.' },
+        maskIndex: { type: 'number', description: '1-based mask index.' },
+        name: { type: 'string' },
+        mode: { type: 'string' },
+        inverted: { type: 'boolean' },
+        feather: { type: 'array', items: { type: 'number' } },
+        opacity: { type: 'number' },
+        expansion: { type: 'number' },
+      },
+    },
+  },
+  {
+    name: 'delete_mask',
+    group: 'mask',
+    description: 'Delete a mask from a layer.',
+    dangerous: true,
+    undoLabel: 'Delete Mask',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        comp: { type: 'string' },
+        layer: { type: 'string' },
+        layerIndex: { type: 'number' },
+        mask: { type: 'string' },
+        maskIndex: { type: 'number' },
+        confirm: { type: 'boolean' },
+      },
+    },
+  },
+]

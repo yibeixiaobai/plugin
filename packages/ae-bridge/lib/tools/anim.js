@@ -1,0 +1,120 @@
+export const animTools = [
+  {
+    name: 'get_property',
+    group: 'anim',
+    description: 'Read the value, keyframes, and expression of a layer property (e.g., Transform.Position or path array).',
+    readOnly: true,
+    inputSchema: {
+      type: 'object',
+      required: ['property'],
+      properties: {
+        comp: { type: 'string' },
+        layer: { type: 'string' },
+        layerIndex: { type: 'number' },
+        property: { type: 'string', description: 'Dot-separated property path, e.g. Transform.Position, Transform.Scale, Transform.Opacity.' },
+        time: { type: 'number', description: 'Optional time in seconds to sample valueAtTime.' },
+      },
+    },
+  },
+  {
+    name: 'set_property',
+    group: 'anim',
+    description: 'Set a static value (or keyframe at optional time) for a layer property.',
+    undoLabel: 'Set Property',
+    inputSchema: {
+      type: 'object',
+      required: ['property', 'value'],
+      properties: {
+        comp: { type: 'string' },
+        layer: { type: 'string' },
+        layerIndex: { type: 'number' },
+        property: { type: 'string' },
+        value: { description: 'Number, array of numbers, string, or boolean.' },
+        time: { type: 'number', description: 'If provided, sets a keyframe at this time (seconds).' },
+      },
+    },
+  },
+  {
+    name: 'set_keyframes',
+    group: 'anim',
+    description: 'Set multiple keyframes on a layer property in one atomic undoable call with optional easing.',
+    undoLabel: 'Set Keyframes',
+    inputSchema: {
+      type: 'object',
+      required: ['property', 'keyframes'],
+      properties: {
+        comp: { type: 'string' },
+        layer: { type: 'string' },
+        layerIndex: { type: 'number' },
+        property: { type: 'string' },
+        keyframes: {
+          type: 'array',
+          items: {
+            type: 'object',
+            required: ['time', 'value'],
+            properties: {
+              time: { type: 'number' },
+              value: {},
+              easing: { type: 'string', enum: ['linear', 'ease', 'easeIn', 'easeOut', 'hold'] },
+            },
+          },
+        },
+      },
+    },
+  },
+  {
+    name: 'clear_keyframes',
+    group: 'anim',
+    description: 'Remove all keyframes from a layer property.',
+    dangerous: true,
+    undoLabel: 'Clear Keyframes',
+    inputSchema: {
+      type: 'object',
+      required: ['property'],
+      properties: {
+        comp: { type: 'string' },
+        layer: { type: 'string' },
+        layerIndex: { type: 'number' },
+        property: { type: 'string' },
+        confirm: { type: 'boolean' },
+      },
+    },
+  },
+  {
+    name: 'apply_easing',
+    group: 'anim',
+    description: 'Apply smooth cubic/bezier easing influence (easyEase, snappy, smooth, linear) to keyframes on a property.',
+    undoLabel: 'Apply Easing',
+    inputSchema: {
+      type: 'object',
+      required: ['property'],
+      properties: {
+        comp: { type: 'string' },
+        layer: { type: 'string' },
+        layerIndex: { type: 'number' },
+        property: { type: 'string' },
+        preset: { type: 'string', enum: ['easyEase', 'easeIn', 'easeOut', 'snappy', 'smooth', 'linear'] },
+        influence: { type: 'number', description: 'Influence percentage 1..100.' },
+      },
+    },
+  },
+  {
+    name: 'link_properties',
+    group: 'anim',
+    description: 'Link a target layer property to a source layer property using a pick-whip style expression.',
+    undoLabel: 'Link Properties',
+    inputSchema: {
+      type: 'object',
+      required: ['targetProperty', 'sourceLayer', 'sourceProperty'],
+      properties: {
+        comp: { type: 'string' },
+        targetLayer: { type: 'string' },
+        targetLayerIndex: { type: 'number' },
+        targetProperty: { type: 'string' },
+        sourceLayer: { type: 'string' },
+        sourceProperty: { type: 'string' },
+        offset: { type: 'string', description: 'Optional math suffix, e.g. "* 0.5" or "+ [0, 50]".' },
+      },
+    },
+  },
+]

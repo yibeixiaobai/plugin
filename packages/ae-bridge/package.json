@@ -1,0 +1,61 @@
+{
+  "name": "@winkoo-market/ae-bridge",
+  "description": "Cross-platform Adobe After Effects automation plugin with dual CLI + MCP modes, adaptive File IPC + optional CEP HTTP bridge, 58 workflow tools, diagnostics, and safety guardrails.",
+  "version": "1.0.0",
+  "type": "module",
+  "icon": "./icon.svg",
+  "license": "MIT",
+  "bin": {
+    "ae-cli": "./bin/ae-cli.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yibeixiaobai/plugin.git",
+    "directory": "packages/ae-bridge"
+  },
+  "keywords": [
+    "after-effects",
+    "ae",
+    "adobe",
+    "motion-graphics",
+    "extendscript",
+    "jsx",
+    "cep",
+    "mcp",
+    "cli",
+    "automation"
+  ],
+  "exports": {
+    "./mcp": "./lib/mcp.js",
+    "./skills": "./lib/skills.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "bin/*.js",
+    "lib/**/*.js",
+    "jsx/*.jsx",
+    "cep/**/*",
+    "skills"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "doctor": "node bin/ae-cli.js doctor",
+    "mcp": "node bin/ae-cli.js mcp"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "category": "productivity"
+    }
+  }
+}

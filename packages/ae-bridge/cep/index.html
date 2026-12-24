@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AE Bridge</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #1e1e24;
+      color: #e6e6f0;
+      font-size: 12px;
+    }
+    .card {
+      background: #282833;
+      border: 1px solid #3c3c4f;
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #34d399;
+    }
+    .meta {
+      color: #a0a0b8;
+      line-height: 1.6;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="status"><span class="dot" id="dot"></span><span id="status">Starting CEP Bridge…</span></div>
+    <div class="meta" id="meta">Initializing local loopback server…</div>
+  </div>
+  <script src="./lib/CSInterface.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "After Effects Bridge",
+    "description": "Control Adobe After Effects cross-platform with dual CLI + MCP modes, adaptive File IPC + optional CEP acceleration, 58 workflow tools, diagnostics, and safety guardrails."
+  },
+  "plugins": {
+    "ae-bridge-skills": {
+      "title": "After Effects Skills",
+      "description": "Workflow guidance for AE automation, motion macros, visual verification, and safe scripting."
+    },
+    "ae-bridge-mcp": {
+      "title": "After Effects MCP & Bridge",
+      "description": "Local stdio MCP server with adaptive File IPC and optional CEP HTTP acceleration."
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "After Effects 桥接",
+    "description": "全端通用的 Adobe After Effects 自动化插件：轻量 CLI + MCP 双模式、File IPC + 可选 CEP 双通道自适应、58 个工作流工具与完善安全护栏。"
+  },
+  "plugins": {
+    "ae-bridge-skills": {
+      "title": "After Effects 技能",
+      "description": "提供 AE 自动化工作流、动效宏编排、视觉校验与安全脚本实践指导。"
+    },
+    "ae-bridge-mcp": {
+      "title": "After Effects MCP 与桥接",
+      "description": "内置本地 stdio MCP 服务，默认 File IPC 零签名直连，检测到 CEP 在线时自动切换低延迟通道。"
+    }
+  }
+}

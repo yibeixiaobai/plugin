@@ -1,0 +1,5 @@
+- insert:
+    - id: ae-bridge-skills
+      name: "@winkoo-market/ae-bridge/skills"
+    - id: ae-bridge-mcp
+      name: "@winkoo-market/ae-bridge/mcp"
