@@ -1,4 +1,4 @@
-import { cp, mkdir, rm } from 'node:fs/promises'
+import { cp, mkdir, readdir, rm } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { execFile } from 'node:child_process'
@@ -12,28 +12,41 @@ const PACKAGE_ROOT = fileURLToPath(new URL('../', import.meta.url))
 const JSX_DIR = path.join(PACKAGE_ROOT, 'jsx')
 const CEP_DIR = path.join(PACKAGE_ROOT, 'cep')
 
-export async function setupJsx(options = {}) {
-  const paths = options.paths ?? getBridgePaths()
-  await mkdir(paths.requestsDir, { recursive: true })
-  await mkdir(paths.responsesDir, { recursive: true })
-  await mkdir(paths.backupsDir, { recursive: true })
-  await mkdir(paths.logsDir, { recursive: true })
-
-  const installs = options.installs ?? await detectAfterEffectsInstalls()
-  if (installs.length === 0) {
-    return {
-      ok: false,
-      message: 'No Adobe After Effects installation found. Copy jsx/*.jsx manually into your AE Scripts folder.',
-      copied: [],
-      sourceDir: JSX_DIR,
-    }
+export async function detectUserAeScriptTargets() {
+  const platform = os.platform()
+  let prefsBase
+  if (platform === 'darwin') {
+    prefsBase = path.join(os.homedir(), 'Library', 'Preferences', 'Adobe', 'After Effects')
+  } else if (platform === 'win32') {
+    const appData = process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming')
+    prefsBase = path.join(appData, 'Adobe', 'After Effects')
+  } else {
+    return []
   }
 
-  const target = options.targetRoot
-    ? installs.find(i => i.root === options.targetRoot) || installs[0]
-    : installs[0]
+  try {
+    const entries = await readdir(prefsBase, { withFileTypes: true })
+    const targets = []
+    for (const entry of entries) {
+      if (!entry.isDirectory()) continue
+      if (!/^\d+(\.\d+)?$/.test(entry.name)) continue
+      const root = path.join(prefsBase, entry.name)
+      targets.push({
+        name: `After Effects ${entry.name} (User)`,
+        version: entry.name,
+        scope: 'user',
+        root,
+        startupScriptsDir: path.join(root, 'Scripts', 'Startup'),
+        scriptUIPanelsDir: path.join(root, 'Scripts', 'ScriptUI Panels'),
+      })
+    }
+    return targets.sort((a, b) => b.version.localeCompare(a.version, undefined, { numeric: true }))
+  } catch {
+    return []
+  }
+}
 
-  const copied = []
+async function copyJsxIntoTarget(target) {
   await mkdir(target.startupScriptsDir, { recursive: true })
   await mkdir(target.scriptUIPanelsDir, { recursive: true })
 
@@ -44,13 +57,77 @@ export async function setupJsx(options = {}) {
   await cp(path.join(JSX_DIR, 'ae-bridge-core.jsx'), coreStartupDst)
   await cp(path.join(JSX_DIR, 'ae-bridge-startup.jsx'), startupDst)
   await cp(path.join(JSX_DIR, 'ae-bridge-panel.jsx'), panelDst)
-  copied.push(coreStartupDst, startupDst, panelDst)
 
-  return {
-    ok: true,
-    target: target.name,
-    copied,
-    note: 'Restart After Effects and ensure Preferences > Scripting & Expressions > "Allow Scripts to Write Files and Access Network" is enabled.',
+  return [coreStartupDst, startupDst, panelDst]
+}
+
+export async function setupJsx(options = {}) {
+  const paths = options.paths ?? getBridgePaths()
+  await mkdir(paths.requestsDir, { recursive: true })
+  await mkdir(paths.responsesDir, { recursive: true })
+  await mkdir(paths.backupsDir, { recursive: true })
+  await mkdir(paths.logsDir, { recursive: true })
+
+  const userTargets = await detectUserAeScriptTargets()
+  const systemInstalls = options.installs ?? await detectAfterEffectsInstalls()
+
+  // Prefer user-writable AE preferences Scripts folder to avoid EACCES/sudo on macOS/Windows
+  if (options.scope !== 'system' && userTargets.length > 0) {
+    const target = userTargets[0]
+    try {
+      const copied = await copyJsxIntoTarget(target)
+      return {
+        ok: true,
+        scope: 'user',
+        target: target.name,
+        copied,
+        note: 'Installed into user-writable AE Scripts folder (no admin needed). Restart After Effects and enable Preferences > Scripting & Expressions > "Allow Scripts to Write Files and Access Network".',
+      }
+    } catch (error) {
+      return {
+        ok: false,
+        scope: 'user',
+        target: target.name,
+        error: error?.message || String(error),
+        copied: [],
+      }
+    }
+  }
+
+  if (systemInstalls.length === 0) {
+    return {
+      ok: false,
+      message: 'No Adobe After Effects installation found. Copy jsx/*.jsx manually into your AE Scripts folder.',
+      copied: [],
+      sourceDir: JSX_DIR,
+    }
+  }
+
+  const target = options.targetRoot
+    ? systemInstalls.find(i => i.root === options.targetRoot) || systemInstalls[0]
+    : systemInstalls[0]
+
+  try {
+    const copied = await copyJsxIntoTarget(target)
+    return {
+      ok: true,
+      scope: 'system',
+      target: target.name,
+      copied,
+      note: 'Restart After Effects and ensure Preferences > Scripting & Expressions > "Allow Scripts to Write Files and Access Network" is enabled.',
+    }
+  } catch (error) {
+    const isPerm = error?.code === 'EACCES' || error?.code === 'EPERM'
+    return {
+      ok: false,
+      scope: 'system',
+      target: target.name,
+      error: error?.message || String(error),
+      copied: [],
+      ...(isPerm ? {
+        hint: `Permission denied writing to "${target.startupScriptsDir}". Re-run with sudo or launch AE once to create the user-writable Preferences folder.`,
+      } : {}),
+    }
   }
 }
 
@@ -116,8 +193,9 @@ export async function uninstallBridge(options = {}) {
   await rm(cepTarget, { recursive: true, force: true })
   removed.push(cepTarget)
 
-  const installs = await detectAfterEffectsInstalls()
-  for (const inst of installs) {
+  const userTargets = await detectUserAeScriptTargets()
+  const systemInstalls = await detectAfterEffectsInstalls()
+  for (const inst of [...userTargets, ...systemInstalls]) {
     for (const file of [
       path.join(inst.startupScriptsDir, 'ae-bridge-core.jsx'),
       path.join(inst.startupScriptsDir, 'ae-bridge-startup.jsx'),
