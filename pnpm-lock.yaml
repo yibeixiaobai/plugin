@@ -12,9 +12,29 @@ importers:
 
   packages/ae-bridge: {}
 
+  packages/amap: {}
+
+  packages/atlassian: {}
+
+  packages/build-mobile-apps: {}
+
+  packages/build-web-apps: {}
+
+  packages/canva: {}
+
   packages/cloudflare: {}
 
+  packages/context7: {}
+
+  packages/feishu: {}
+
+  packages/figma: {}
+
   packages/github: {}
+
+  packages/huggingface: {}
+
+  packages/linear: {}
 
   packages/mail:
     dependencies:
@@ -27,6 +47,26 @@ importers:
       nodemailer:
         specifier: ^6.9.16
         version: 6.10.1
+
+  packages/neon: {}
+
+  packages/netlify: {}
+
+  packages/notion: {}
+
+  packages/playwright: {}
+
+  packages/posthog: {}
+
+  packages/sentry: {}
+
+  packages/slack: {}
+
+  packages/stripe: {}
+
+  packages/supabase: {}
+
+  packages/vercel: {}
 
 packages:
 
