@@ -1,0 +1,5 @@
+- insert:
+    - id: mail-skills
+      name: "@winkoo-market/mail/skills"
+    - id: mail-mcp
+      name: "@winkoo-market/mail/mcp"

@@ -1,0 +1,68 @@
+{
+  "name": "@winkoo-market/mail",
+  "description": "Production-grade multi-account email plugin with Gmail REST, Microsoft Graph, and IMAP/SMTP adapters, 3-layer fine-grained permissions, tiered secret storage, local Web dashboard, CLI wizard, and MCP safety guardrails.",
+  "version": "1.0.0",
+  "type": "module",
+  "icon": "./icon.svg",
+  "license": "MIT",
+  "bin": {
+    "mail-cli": "./bin/mail-cli.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yibeixiaobai/plugin.git",
+    "directory": "packages/mail"
+  },
+  "keywords": [
+    "email",
+    "mail",
+    "gmail",
+    "outlook",
+    "microsoft-graph",
+    "imap",
+    "smtp",
+    "oauth2",
+    "permissions",
+    "mcp",
+    "cli",
+    "winkoo"
+  ],
+  "exports": {
+    "./mcp": "./lib/mcp.js",
+    "./skills": "./lib/skills.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "bin/*.js",
+    "lib/**/*.js",
+    "lib/ui/**/*",
+    "skills"
+  ],
+  "dependencies": {
+    "imapflow": "^1.0.171",
+    "mailparser": "^3.7.2",
+    "nodemailer": "^6.9.16"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "doctor": "node bin/mail-cli.js doctor",
+    "dashboard": "node bin/mail-cli.js dashboard",
+    "mcp": "node bin/mail-cli.js mcp"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "category": "productivity"
+    }
+  }
+}

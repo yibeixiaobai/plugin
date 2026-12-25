@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Universal Mail & Permissions",
+    "description": "Production-grade multi-account email plugin with Gmail REST, Microsoft Graph, and IMAP/SMTP adapters, 3-layer fine-grained permissions, tiered encrypted credential storage, local Web dashboard, and AI prompt-injection defenses."
+  },
+  "plugins": {
+    "mail-skills": {
+      "title": "Mail Safety Workflow Skills",
+      "description": "Guides AI agents on safe search, draft-first composition, send confirmation, and prompt-injection defense."
+    },
+    "mail-mcp": {
+      "title": "Mail MCP & Permission Center",
+      "description": "Local stdio MCP server with multi-account management and 3-layer fine-grained permission guardrails."
+    }
+  }
+}
