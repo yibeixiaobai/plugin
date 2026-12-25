@@ -1,0 +1,5 @@
+- insert:
+    - id: supabase-skills
+      name: "@winkoo-market/supabase/skills"
+    - id: supabase-mcp
+      name: "@winkoo-market/supabase/mcp"

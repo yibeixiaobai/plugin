@@ -1,0 +1,48 @@
+{
+  "name": "@winkoo-market/build-web-apps",
+  "description": "Curated agent skills for full-stack web architecture, modern CSS/UI, Core Web Vitals, and security best practices.",
+  "version": "1.0.0",
+  "type": "module",
+  "icon": "./icon.svg",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Winkoo Community",
+    "url": "https://github.com/yibeixiaobai/plugin"
+  },
+  "homepage": "https://github.com/yibeixiaobai/plugin/tree/main/packages/build-web-apps",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yibeixiaobai/plugin.git",
+    "directory": "packages/build-web-apps"
+  },
+  "keywords": [
+    "web",
+    "frontend",
+    "fullstack",
+    "css",
+    "cwv",
+    "security",
+    "skills"
+  ],
+  "exports": {
+    "./skills": "./lib/skills.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "lib/*.js",
+    "skills"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "category": "ai"
+    }
+  }
+}

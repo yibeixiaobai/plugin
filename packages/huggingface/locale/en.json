@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Hugging Face",
+    "description": "Search models, datasets, Spaces, papers, and docs via the official Hugging Face MCP server."
+  },
+  "plugins": {
+    "huggingface-skills": {
+      "title": "Hugging Face skills",
+      "description": "Provides 2 bundled workflow skills for Hugging Face."
+    },
+    "huggingface-mcp": {
+      "title": "Hugging Face MCP",
+      "description": "Connects to https://huggingface.co/mcp?login via Streamable HTTP with OAuth."
+    }
+  }
+}

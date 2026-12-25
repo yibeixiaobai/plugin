@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Netlify",
+    "description": "通过官方 Netlify MCP 服务器管理站点、部署、环境变量与函数。"
+  },
+  "plugins": {
+    "netlify-skills": {
+      "title": "Netlify 技能",
+      "description": "提供 1 个 Netlify 内置工作流技能。"
+    },
+    "netlify-mcp": {
+      "title": "Netlify MCP",
+      "description": "通过 Streamable HTTP 与 OAuth 连接 https://mcp.netlify.com/mcp。"
+    }
+  }
+}

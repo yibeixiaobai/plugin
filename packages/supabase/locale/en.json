@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Supabase",
+    "description": "Manage Postgres schemas, migrations, Edge Functions, and project logs via the official Supabase MCP server."
+  },
+  "plugins": {
+    "supabase-skills": {
+      "title": "Supabase skills",
+      "description": "Provides 2 bundled workflow skills for Supabase."
+    },
+    "supabase-mcp": {
+      "title": "Supabase MCP",
+      "description": "Connects to https://mcp.supabase.com/mcp via Streamable HTTP with OAuth."
+    }
+  }
+}

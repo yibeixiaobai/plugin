@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Slack",
+    "description": "Search messages, summarize channels, and collaborate in workspaces via the official Slack MCP server."
+  },
+  "plugins": {
+    "slack-skills": {
+      "title": "Slack skills",
+      "description": "Provides 1 bundled workflow skill for Slack."
+    },
+    "slack-mcp": {
+      "title": "Slack MCP",
+      "description": "Connects to https://mcp.slack.com/mcp via Streamable HTTP with OAuth."
+    }
+  }
+}

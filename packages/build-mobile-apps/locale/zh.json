@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "title": "移动端与桌面端开发技能包",
+    "description": "涵盖 React Native / Expo、iOS SwiftUI 与 macOS 应用开发、调试及打包发布的智能体技能包。"
+  },
+  "plugins": {
+    "build-mobile-apps-skills": {
+      "title": "移动端与桌面端开发技能包 技能",
+      "description": "提供 3 个 移动端与桌面端开发技能包 内置工作流技能。"
+    }
+  }
+}

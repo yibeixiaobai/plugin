@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Linear",
+    "description": "通过官方 Linear MCP 服务器与工作流技能管理 Issue、周期、项目与路线图。"
+  },
+  "plugins": {
+    "linear-skills": {
+      "title": "Linear 技能",
+      "description": "提供 2 个 Linear 内置工作流技能。"
+    },
+    "linear-mcp": {
+      "title": "Linear MCP",
+      "description": "通过 Streamable HTTP 与 OAuth 连接 https://mcp.linear.app/mcp。"
+    }
+  }
+}

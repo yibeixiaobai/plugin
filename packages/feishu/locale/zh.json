@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "飞书 / Lark",
+    "description": "通过飞书官方 @larksuiteoapi/lark-mcp 本地服务连接文档、知识库、消息、日历与多维表格。"
+  },
+  "plugins": {
+    "feishu-skills": {
+      "title": "飞书 / Lark 技能",
+      "description": "提供 2 个 飞书 / Lark 内置工作流技能。"
+    },
+    "feishu-mcp": {
+      "title": "飞书 / Lark MCP",
+      "description": "通过本地 stdio 启动 npx -y @larksuiteoapi/lark-mcp mcp。"
+    }
+  }
+}

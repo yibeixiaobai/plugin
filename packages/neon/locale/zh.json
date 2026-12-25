@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Neon",
+    "description": "通过官方 Neon MCP 服务器管理 Serverless Postgres 项目、数据库分支与迁移。"
+  },
+  "plugins": {
+    "neon-skills": {
+      "title": "Neon 技能",
+      "description": "提供 1 个 Neon 内置工作流技能。"
+    },
+    "neon-mcp": {
+      "title": "Neon MCP",
+      "description": "通过 Streamable HTTP 与 OAuth 连接 https://mcp.neon.tech/mcp。"
+    }
+  }
+}

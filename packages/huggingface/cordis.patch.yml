@@ -1,0 +1,5 @@
+- insert:
+    - id: huggingface-skills
+      name: "@winkoo-market/huggingface/skills"
+    - id: huggingface-mcp
+      name: "@winkoo-market/huggingface/mcp"

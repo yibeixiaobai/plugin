@@ -1,0 +1,5 @@
+- insert:
+    - id: playwright-skills
+      name: "@winkoo-market/playwright/skills"
+    - id: playwright-mcp
+      name: "@winkoo-market/playwright/mcp"

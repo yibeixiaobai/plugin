@@ -1,0 +1,5 @@
+- insert:
+    - id: context7-skills
+      name: "@winkoo-market/context7/skills"
+    - id: context7-mcp
+      name: "@winkoo-market/context7/mcp"

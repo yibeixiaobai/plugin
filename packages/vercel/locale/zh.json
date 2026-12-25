@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Vercel",
+    "description": "通过官方 Vercel MCP 服务器管理项目、部署记录、构建日志与平台文档。"
+  },
+  "plugins": {
+    "vercel-skills": {
+      "title": "Vercel 技能",
+      "description": "提供 2 个 Vercel 内置工作流技能。"
+    },
+    "vercel-mcp": {
+      "title": "Vercel MCP",
+      "description": "通过 Streamable HTTP 与 OAuth 连接 https://mcp.vercel.com。"
+    }
+  }
+}

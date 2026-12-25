@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Sentry",
+    "description": "通过官方 Sentry MCP 服务器检索线上报错、调用栈与性能问题，加速根因定位。"
+  },
+  "plugins": {
+    "sentry-skills": {
+      "title": "Sentry 技能",
+      "description": "提供 2 个 Sentry 内置工作流技能。"
+    },
+    "sentry-mcp": {
+      "title": "Sentry MCP",
+      "description": "通过 Streamable HTTP 与 OAuth 连接 https://mcp.sentry.dev/mcp。"
+    }
+  }
+}

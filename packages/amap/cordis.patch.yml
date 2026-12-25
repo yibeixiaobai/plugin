@@ -1,0 +1,5 @@
+- insert:
+    - id: amap-skills
+      name: "@winkoo-market/amap/skills"
+    - id: amap-mcp
+      name: "@winkoo-market/amap/mcp"

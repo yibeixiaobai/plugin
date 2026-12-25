@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Canva",
+    "description": "Search, create, resize, comment on, and export Canva designs via the official Canva MCP server."
+  },
+  "plugins": {
+    "canva-skills": {
+      "title": "Canva skills",
+      "description": "Provides 1 bundled workflow skill for Canva."
+    },
+    "canva-mcp": {
+      "title": "Canva MCP",
+      "description": "Connects to https://mcp.canva.com/mcp via Streamable HTTP with OAuth."
+    }
+  }
+}

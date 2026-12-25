@@ -1,0 +1,48 @@
+{
+  "name": "@winkoo-market/canva",
+  "description": "Search, create, resize, comment on, and export Canva designs via the official Canva MCP server.",
+  "version": "1.0.0",
+  "type": "module",
+  "icon": "./icon.svg",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Canva",
+    "url": "https://www.canva.com"
+  },
+  "homepage": "https://www.canva.dev/docs/connect/mcp/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yibeixiaobai/plugin.git",
+    "directory": "packages/canva"
+  },
+  "keywords": [
+    "canva",
+    "design",
+    "graphics",
+    "presentations",
+    "brand-kit",
+    "mcp"
+  ],
+  "exports": {
+    "./skills": "./lib/skills.js",
+    "./mcp": "./lib/mcp.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "lib/*.js",
+    "skills"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "category": "productivity"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "AMap (Gaode)",
+    "description": "Query geocoding, POI search, weather, and route planning via the official AMap Streamable HTTP MCP server."
+  },
+  "plugins": {
+    "amap-skills": {
+      "title": "AMap (Gaode) skills",
+      "description": "Provides 1 bundled workflow skill for AMap (Gaode)."
+    },
+    "amap-mcp": {
+      "title": "AMap (Gaode) MCP",
+      "description": "Connects to https://mcp.amap.com/mcp?key=${credential:AMAP_MAPS_API_KEY} via Streamable HTTP using credential template expansion."
+    }
+  }
+}

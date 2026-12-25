@@ -1,0 +1,5 @@
+- insert:
+    - id: stripe-skills
+      name: "@winkoo-market/stripe/skills"
+    - id: stripe-mcp
+      name: "@winkoo-market/stripe/mcp"

@@ -1,0 +1,48 @@
+{
+  "name": "@winkoo-market/slack",
+  "description": "Search messages, summarize channels, and collaborate in workspaces via the official Slack MCP server.",
+  "version": "1.0.0",
+  "type": "module",
+  "icon": "./icon.svg",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Slack",
+    "url": "https://slack.com"
+  },
+  "homepage": "https://api.slack.com/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yibeixiaobai/plugin.git",
+    "directory": "packages/slack"
+  },
+  "keywords": [
+    "slack",
+    "chat",
+    "messaging",
+    "channels",
+    "collaboration",
+    "mcp"
+  ],
+  "exports": {
+    "./skills": "./lib/skills.js",
+    "./mcp": "./lib/mcp.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "lib/*.js",
+    "skills"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "category": "productivity"
+    }
+  }
+}

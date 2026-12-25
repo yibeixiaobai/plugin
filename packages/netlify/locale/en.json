@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Netlify",
+    "description": "Manage Netlify sites, deploys, environment variables, and serverless functions via the official Netlify MCP server."
+  },
+  "plugins": {
+    "netlify-skills": {
+      "title": "Netlify skills",
+      "description": "Provides 1 bundled workflow skill for Netlify."
+    },
+    "netlify-mcp": {
+      "title": "Netlify MCP",
+      "description": "Connects to https://mcp.netlify.com/mcp via Streamable HTTP with OAuth."
+    }
+  }
+}

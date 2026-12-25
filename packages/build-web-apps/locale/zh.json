@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "title": "全栈 Web 开发技能包",
+    "description": "面向全栈 Web 开发的智能体技能包，涵盖架构设计、现代 CSS/UI、性能优化与安全检查。"
+  },
+  "plugins": {
+    "build-web-apps-skills": {
+      "title": "全栈 Web 开发技能包 技能",
+      "description": "提供 4 个 全栈 Web 开发技能包 内置工作流技能。"
+    }
+  }
+}

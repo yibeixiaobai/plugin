@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "title": "Build Web Apps",
+    "description": "Curated agent skills for full-stack web architecture, modern CSS/UI, Core Web Vitals, and security best practices."
+  },
+  "plugins": {
+    "build-web-apps-skills": {
+      "title": "Build Web Apps skills",
+      "description": "Provides 4 bundled workflow skills for Build Web Apps."
+    }
+  }
+}

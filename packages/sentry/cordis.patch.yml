@@ -1,0 +1,5 @@
+- insert:
+    - id: sentry-skills
+      name: "@winkoo-market/sentry/skills"
+    - id: sentry-mcp
+      name: "@winkoo-market/sentry/mcp"

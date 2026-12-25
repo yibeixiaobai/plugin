@@ -1,0 +1,48 @@
+{
+  "name": "@winkoo-market/context7",
+  "description": "Fetch up-to-date, version-specific library documentation and code examples directly through Context7 MCP.",
+  "version": "1.0.0",
+  "type": "module",
+  "icon": "./icon.svg",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Upstash / Context7",
+    "url": "https://context7.com"
+  },
+  "homepage": "https://context7.com/docs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yibeixiaobai/plugin.git",
+    "directory": "packages/context7"
+  },
+  "keywords": [
+    "context7",
+    "docs",
+    "documentation",
+    "libraries",
+    "api-reference",
+    "mcp"
+  ],
+  "exports": {
+    "./skills": "./lib/skills.js",
+    "./mcp": "./lib/mcp.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "lib/*.js",
+    "skills"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "category": "dev-tools"
+    }
+  }
+}

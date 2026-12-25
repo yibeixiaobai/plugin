@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Notion",
+    "description": "Search workspace docs, manage databases, and capture knowledge via the official Notion MCP server."
+  },
+  "plugins": {
+    "notion-skills": {
+      "title": "Notion skills",
+      "description": "Provides 2 bundled workflow skills for Notion."
+    },
+    "notion-mcp": {
+      "title": "Notion MCP",
+      "description": "Connects to https://mcp.notion.com/mcp via Streamable HTTP with OAuth."
+    }
+  }
+}

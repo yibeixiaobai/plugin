@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Hugging Face",
+    "description": "通过官方 Hugging Face MCP 服务器检索模型、数据集、Spaces 与论文资源。"
+  },
+  "plugins": {
+    "huggingface-skills": {
+      "title": "Hugging Face 技能",
+      "description": "提供 2 个 Hugging Face 内置工作流技能。"
+    },
+    "huggingface-mcp": {
+      "title": "Hugging Face MCP",
+      "description": "通过 Streamable HTTP 与 OAuth 连接 https://huggingface.co/mcp?login。"
+    }
+  }
+}

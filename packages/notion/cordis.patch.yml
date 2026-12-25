@@ -1,0 +1,5 @@
+- insert:
+    - id: notion-skills
+      name: "@winkoo-market/notion/skills"
+    - id: notion-mcp
+      name: "@winkoo-market/notion/mcp"

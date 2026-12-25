@@ -1,0 +1,50 @@
+{
+  "name": "@winkoo-market/amap",
+  "description": "Query geocoding, POI search, weather, and route planning via the official AMap Streamable HTTP MCP server.",
+  "version": "1.0.0",
+  "type": "module",
+  "icon": "./icon.svg",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "AMap / AutoNavi",
+    "url": "https://lbs.amap.com"
+  },
+  "homepage": "https://lbs.amap.com/api/mcp-server/gettingstarted",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yibeixiaobai/plugin.git",
+    "directory": "packages/amap"
+  },
+  "keywords": [
+    "amap",
+    "gaode",
+    "maps",
+    "routing",
+    "poi",
+    "geocoding",
+    "weather",
+    "mcp"
+  ],
+  "exports": {
+    "./skills": "./lib/skills.js",
+    "./mcp": "./lib/mcp.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "lib/*.js",
+    "skills"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "category": "productivity"
+    }
+  }
+}

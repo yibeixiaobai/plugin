@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "PostHog",
+    "description": "Analyze product funnels, trends, feature flags, and HogQL queries via the official PostHog MCP server."
+  },
+  "plugins": {
+    "posthog-skills": {
+      "title": "PostHog skills",
+      "description": "Provides 1 bundled workflow skill for PostHog."
+    },
+    "posthog-mcp": {
+      "title": "PostHog MCP",
+      "description": "Connects to https://mcp.posthog.com/mcp via Streamable HTTP with OAuth."
+    }
+  }
+}

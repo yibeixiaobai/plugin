@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Vercel",
+    "description": "Inspect projects, deployments, build logs, and docs via the official Vercel MCP server."
+  },
+  "plugins": {
+    "vercel-skills": {
+      "title": "Vercel skills",
+      "description": "Provides 2 bundled workflow skills for Vercel."
+    },
+    "vercel-mcp": {
+      "title": "Vercel MCP",
+      "description": "Connects to https://mcp.vercel.com via Streamable HTTP with OAuth."
+    }
+  }
+}

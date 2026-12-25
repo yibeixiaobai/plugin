@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "title": "Build Mobile & Desktop Apps",
+    "description": "Curated agent skills for React Native / Expo, iOS SwiftUI, and macOS app architecture, debugging, and release workflows."
+  },
+  "plugins": {
+    "build-mobile-apps-skills": {
+      "title": "Build Mobile & Desktop Apps skills",
+      "description": "Provides 3 bundled workflow skills for Build Mobile & Desktop Apps."
+    }
+  }
+}

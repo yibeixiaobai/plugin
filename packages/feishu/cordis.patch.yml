@@ -1,0 +1,5 @@
+- insert:
+    - id: feishu-skills
+      name: "@winkoo-market/feishu/skills"
+    - id: feishu-mcp
+      name: "@winkoo-market/feishu/mcp"

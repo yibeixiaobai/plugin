@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Stripe",
+    "description": "通过官方 Stripe MCP 服务器查询客户、支付、订阅数据与官方开发文档。"
+  },
+  "plugins": {
+    "stripe-skills": {
+      "title": "Stripe 技能",
+      "description": "提供 2 个 Stripe 内置工作流技能。"
+    },
+    "stripe-mcp": {
+      "title": "Stripe MCP",
+      "description": "通过 Streamable HTTP 与 OAuth 连接 https://mcp.stripe.com。"
+    }
+  }
+}

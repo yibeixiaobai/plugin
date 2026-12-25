@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Build Mobile Apps">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#bg)"/>
+  <rect x="42" y="22" width="44" height="84" rx="10" fill="none" stroke="#fff" stroke-width="7"/><path d="M56 34h16M58 92h12" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+</svg>

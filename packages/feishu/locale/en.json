@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Feishu / Lark",
+    "description": "Connect Feishu/Lark docs, wiki, IM, calendar, and bitable via the official @larksuiteoapi/lark-mcp stdio server."
+  },
+  "plugins": {
+    "feishu-skills": {
+      "title": "Feishu / Lark skills",
+      "description": "Provides 2 bundled workflow skills for Feishu / Lark."
+    },
+    "feishu-mcp": {
+      "title": "Feishu / Lark MCP",
+      "description": "Runs npx -y @larksuiteoapi/lark-mcp mcp locally via stdio MCP."
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Slack",
+    "description": "通过官方 Slack MCP 服务器检索消息、总结频道讨论并协助团队沟通。"
+  },
+  "plugins": {
+    "slack-skills": {
+      "title": "Slack 技能",
+      "description": "提供 1 个 Slack 内置工作流技能。"
+    },
+    "slack-mcp": {
+      "title": "Slack MCP",
+      "description": "通过 Streamable HTTP 与 OAuth 连接 https://mcp.slack.com/mcp。"
+    }
+  }
+}

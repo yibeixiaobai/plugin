@@ -1,0 +1,5 @@
+- insert:
+    - id: posthog-skills
+      name: "@winkoo-market/posthog/skills"
+    - id: posthog-mcp
+      name: "@winkoo-market/posthog/mcp"

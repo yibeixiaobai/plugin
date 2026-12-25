@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Notion",
+    "description": "通过官方 Notion MCP 服务器检索知识库、读写页面与管理数据库。"
+  },
+  "plugins": {
+    "notion-skills": {
+      "title": "Notion 技能",
+      "description": "提供 2 个 Notion 内置工作流技能。"
+    },
+    "notion-mcp": {
+      "title": "Notion MCP",
+      "description": "通过 Streamable HTTP 与 OAuth 连接 https://mcp.notion.com/mcp。"
+    }
+  }
+}

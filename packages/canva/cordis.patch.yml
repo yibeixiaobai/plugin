@@ -1,0 +1,5 @@
+- insert:
+    - id: canva-skills
+      name: "@winkoo-market/canva/skills"
+    - id: canva-mcp
+      name: "@winkoo-market/canva/mcp"

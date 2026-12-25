@@ -1,0 +1,49 @@
+{
+  "name": "@winkoo-market/supabase",
+  "description": "Manage Postgres schemas, migrations, Edge Functions, and project logs via the official Supabase MCP server.",
+  "version": "1.0.0",
+  "type": "module",
+  "icon": "./icon.svg",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Supabase",
+    "url": "https://supabase.com"
+  },
+  "homepage": "https://supabase.com/docs/guides/getting-started/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yibeixiaobai/plugin.git",
+    "directory": "packages/supabase"
+  },
+  "keywords": [
+    "supabase",
+    "postgres",
+    "database",
+    "auth",
+    "edge-functions",
+    "rls",
+    "mcp"
+  ],
+  "exports": {
+    "./skills": "./lib/skills.js",
+    "./mcp": "./lib/mcp.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "lib/*.js",
+    "skills"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "category": "cloud"
+    }
+  }
+}

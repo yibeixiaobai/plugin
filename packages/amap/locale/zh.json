@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "高德地图",
+    "description": "通过高德开放平台官方 Streamable HTTP MCP 服务器进行地址解析、POI 搜索、天气查询与路线规划。"
+  },
+  "plugins": {
+    "amap-skills": {
+      "title": "高德地图 技能",
+      "description": "提供 1 个 高德地图 内置工作流技能。"
+    },
+    "amap-mcp": {
+      "title": "高德地图 MCP",
+      "description": "通过 Streamable HTTP 与凭据模板连接 https://mcp.amap.com/mcp?key=${credential:AMAP_MAPS_API_KEY}。"
+    }
+  }
+}

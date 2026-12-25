@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Context7",
+    "description": "Fetch up-to-date, version-specific library documentation and code examples directly through Context7 MCP."
+  },
+  "plugins": {
+    "context7-skills": {
+      "title": "Context7 skills",
+      "description": "Provides 1 bundled workflow skill for Context7."
+    },
+    "context7-mcp": {
+      "title": "Context7 MCP",
+      "description": "Connects to https://mcp.context7.com/mcp/oauth via Streamable HTTP with OAuth."
+    }
+  }
+}

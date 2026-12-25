@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Playwright",
+    "description": "通过官方 @playwright/mcp 本地服务进行浏览器自动化、UI 校验与端到端测试。"
+  },
+  "plugins": {
+    "playwright-skills": {
+      "title": "Playwright 技能",
+      "description": "提供 2 个 Playwright 内置工作流技能。"
+    },
+    "playwright-mcp": {
+      "title": "Playwright MCP",
+      "description": "通过本地 stdio 启动 npx -y @playwright/mcp@latest。"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Context7",
+    "description": "通过 Context7 MCP 实时查询最新版本的技术库官方文档与代码示例。"
+  },
+  "plugins": {
+    "context7-skills": {
+      "title": "Context7 技能",
+      "description": "提供 1 个 Context7 内置工作流技能。"
+    },
+    "context7-mcp": {
+      "title": "Context7 MCP",
+      "description": "通过 Streamable HTTP 与 OAuth 连接 https://mcp.context7.com/mcp/oauth。"
+    }
+  }
+}

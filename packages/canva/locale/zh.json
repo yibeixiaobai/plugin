@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Canva",
+    "description": "通过官方 Canva MCP 服务器检索、创建、调整尺寸与导出设计稿。"
+  },
+  "plugins": {
+    "canva-skills": {
+      "title": "Canva 技能",
+      "description": "提供 1 个 Canva 内置工作流技能。"
+    },
+    "canva-mcp": {
+      "title": "Canva MCP",
+      "description": "通过 Streamable HTTP 与 OAuth 连接 https://mcp.canva.com/mcp。"
+    }
+  }
+}

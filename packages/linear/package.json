@@ -1,0 +1,48 @@
+{
+  "name": "@winkoo-market/linear",
+  "description": "Manage Linear issues, cycles, projects, and roadmaps via the official Linear MCP server and workflow skills.",
+  "version": "1.0.0",
+  "type": "module",
+  "icon": "./icon.svg",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Linear",
+    "url": "https://linear.app"
+  },
+  "homepage": "https://linear.app/docs/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yibeixiaobai/plugin.git",
+    "directory": "packages/linear"
+  },
+  "keywords": [
+    "linear",
+    "issues",
+    "cycles",
+    "roadmap",
+    "project-management",
+    "mcp"
+  ],
+  "exports": {
+    "./skills": "./lib/skills.js",
+    "./mcp": "./lib/mcp.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "lib/*.js",
+    "skills"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "category": "dev-tools"
+    }
+  }
+}

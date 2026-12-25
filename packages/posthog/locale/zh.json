@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "PostHog",
+    "description": "通过官方 PostHog MCP 服务器分析产品漏斗、趋势、功能开关与 HogQL 查询。"
+  },
+  "plugins": {
+    "posthog-skills": {
+      "title": "PostHog 技能",
+      "description": "提供 1 个 PostHog 内置工作流技能。"
+    },
+    "posthog-mcp": {
+      "title": "PostHog MCP",
+      "description": "通过 Streamable HTTP 与 OAuth 连接 https://mcp.posthog.com/mcp。"
+    }
+  }
+}

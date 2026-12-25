@@ -1,0 +1,5 @@
+- insert:
+    - id: netlify-skills
+      name: "@winkoo-market/netlify/skills"
+    - id: netlify-mcp
+      name: "@winkoo-market/netlify/mcp"

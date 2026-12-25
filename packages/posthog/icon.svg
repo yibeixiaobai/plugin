@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="PostHog">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1D4AFF"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#bg)"/>
+  <rect x="28" y="70" width="14" height="30" rx="5" fill="#F54E00"/><rect x="49" y="52" width="14" height="48" rx="5" fill="#F9BD2B"/><rect x="70" y="34" width="14" height="66" rx="5" fill="#fff"/><rect x="91" y="58" width="12" height="42" rx="5" fill="#60A5FA"/>
+</svg>

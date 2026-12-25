@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Playwright",
+    "description": "Automate real browser testing, screenshots, and UI verification via the official @playwright/mcp stdio server."
+  },
+  "plugins": {
+    "playwright-skills": {
+      "title": "Playwright skills",
+      "description": "Provides 2 bundled workflow skills for Playwright."
+    },
+    "playwright-mcp": {
+      "title": "Playwright MCP",
+      "description": "Runs npx -y @playwright/mcp@latest locally via stdio MCP."
+    }
+  }
+}

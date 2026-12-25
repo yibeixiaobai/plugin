@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Atlassian",
+    "description": "Connect Jira, Confluence, and Bitbucket workflows via the official Atlassian remote MCP server."
+  },
+  "plugins": {
+    "atlassian-skills": {
+      "title": "Atlassian skills",
+      "description": "Provides 2 bundled workflow skills for Atlassian."
+    },
+    "atlassian-mcp": {
+      "title": "Atlassian MCP",
+      "description": "Connects to https://mcp.atlassian.com/v2/mcp via Streamable HTTP with OAuth."
+    }
+  }
+}

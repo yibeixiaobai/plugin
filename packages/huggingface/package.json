@@ -1,0 +1,50 @@
+{
+  "name": "@winkoo-market/huggingface",
+  "description": "Search models, datasets, Spaces, papers, and docs via the official Hugging Face MCP server.",
+  "version": "1.0.0",
+  "type": "module",
+  "icon": "./icon.svg",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Hugging Face",
+    "url": "https://huggingface.co"
+  },
+  "homepage": "https://huggingface.co/docs/hub/en/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yibeixiaobai/plugin.git",
+    "directory": "packages/huggingface"
+  },
+  "keywords": [
+    "huggingface",
+    "ai",
+    "models",
+    "datasets",
+    "spaces",
+    "papers",
+    "ml",
+    "mcp"
+  ],
+  "exports": {
+    "./skills": "./lib/skills.js",
+    "./mcp": "./lib/mcp.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "lib/*.js",
+    "skills"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "category": "ai"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+- insert:
+    - id: slack-skills
+      name: "@winkoo-market/slack/skills"
+    - id: slack-mcp
+      name: "@winkoo-market/slack/mcp"

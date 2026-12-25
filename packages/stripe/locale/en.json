@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Stripe",
+    "description": "Query Stripe customers, payments, subscriptions, and official integration docs via the official Stripe MCP server."
+  },
+  "plugins": {
+    "stripe-skills": {
+      "title": "Stripe skills",
+      "description": "Provides 2 bundled workflow skills for Stripe."
+    },
+    "stripe-mcp": {
+      "title": "Stripe MCP",
+      "description": "Connects to https://mcp.stripe.com via Streamable HTTP with OAuth."
+    }
+  }
+}

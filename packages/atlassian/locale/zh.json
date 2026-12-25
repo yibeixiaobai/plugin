@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Atlassian (Jira / Confluence)",
+    "description": "通过官方 Atlassian 远程 MCP 服务器连接 Jira、Confluence 与 Bitbucket 协作流程。"
+  },
+  "plugins": {
+    "atlassian-skills": {
+      "title": "Atlassian (Jira / Confluence) 技能",
+      "description": "提供 2 个 Atlassian (Jira / Confluence) 内置工作流技能。"
+    },
+    "atlassian-mcp": {
+      "title": "Atlassian (Jira / Confluence) MCP",
+      "description": "通过 Streamable HTTP 与 OAuth 连接 https://mcp.atlassian.com/v2/mcp。"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+- insert:
+    - id: figma-skills
+      name: "@winkoo-market/figma/skills"
+    - id: figma-mcp
+      name: "@winkoo-market/figma/mcp"

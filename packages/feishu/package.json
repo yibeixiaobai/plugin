@@ -1,0 +1,50 @@
+{
+  "name": "@winkoo-market/feishu",
+  "description": "Connect Feishu/Lark docs, wiki, IM, calendar, and bitable via the official @larksuiteoapi/lark-mcp stdio server.",
+  "version": "1.0.0",
+  "type": "module",
+  "icon": "./icon.svg",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Feishu / Lark",
+    "url": "https://open.feishu.cn"
+  },
+  "homepage": "https://github.com/larksuite/lark-openapi-mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yibeixiaobai/plugin.git",
+    "directory": "packages/feishu"
+  },
+  "keywords": [
+    "feishu",
+    "lark",
+    "docs",
+    "wiki",
+    "calendar",
+    "bitable",
+    "im",
+    "mcp"
+  ],
+  "exports": {
+    "./skills": "./lib/skills.js",
+    "./mcp": "./lib/mcp.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "lib/*.js",
+    "skills"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "category": "productivity"
+    }
+  }
+}

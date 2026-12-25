@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Figma",
+    "description": "通过官方 Figma MCP 服务器读取设计稿、变量与 Dev Mode 上下文，辅助高保真设计转代码。"
+  },
+  "plugins": {
+    "figma-skills": {
+      "title": "Figma 技能",
+      "description": "提供 2 个 Figma 内置工作流技能。"
+    },
+    "figma-mcp": {
+      "title": "Figma MCP",
+      "description": "通过 Streamable HTTP 与 OAuth 连接 https://mcp.figma.com/mcp。"
+    }
+  }
+}

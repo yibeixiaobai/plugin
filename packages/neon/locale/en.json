@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Neon",
+    "description": "Manage serverless Postgres projects, branches, migrations, and queries via the official Neon MCP server."
+  },
+  "plugins": {
+    "neon-skills": {
+      "title": "Neon skills",
+      "description": "Provides 1 bundled workflow skill for Neon."
+    },
+    "neon-mcp": {
+      "title": "Neon MCP",
+      "description": "Connects to https://mcp.neon.tech/mcp via Streamable HTTP with OAuth."
+    }
+  }
+}

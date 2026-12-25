@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Linear",
+    "description": "Manage Linear issues, cycles, projects, and roadmaps via the official Linear MCP server and workflow skills."
+  },
+  "plugins": {
+    "linear-skills": {
+      "title": "Linear skills",
+      "description": "Provides 2 bundled workflow skills for Linear."
+    },
+    "linear-mcp": {
+      "title": "Linear MCP",
+      "description": "Connects to https://mcp.linear.app/mcp via Streamable HTTP with OAuth."
+    }
+  }
+}

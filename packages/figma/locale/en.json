@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Figma",
+    "description": "Bridge Figma designs to production code with Dev Mode context, design tokens, and the official Figma MCP server."
+  },
+  "plugins": {
+    "figma-skills": {
+      "title": "Figma skills",
+      "description": "Provides 2 bundled workflow skills for Figma."
+    },
+    "figma-mcp": {
+      "title": "Figma MCP",
+      "description": "Connects to https://mcp.figma.com/mcp via Streamable HTTP with OAuth."
+    }
+  }
+}

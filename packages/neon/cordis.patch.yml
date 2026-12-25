@@ -1,0 +1,5 @@
+- insert:
+    - id: neon-skills
+      name: "@winkoo-market/neon/skills"
+    - id: neon-mcp
+      name: "@winkoo-market/neon/mcp"

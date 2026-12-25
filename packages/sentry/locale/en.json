@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Sentry",
+    "description": "Inspect production errors, stack traces, and performance issues via the official Sentry MCP server."
+  },
+  "plugins": {
+    "sentry-skills": {
+      "title": "Sentry skills",
+      "description": "Provides 2 bundled workflow skills for Sentry."
+    },
+    "sentry-mcp": {
+      "title": "Sentry MCP",
+      "description": "Connects to https://mcp.sentry.dev/mcp via Streamable HTTP with OAuth."
+    }
+  }
+}

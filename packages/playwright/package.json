@@ -1,0 +1,48 @@
+{
+  "name": "@winkoo-market/playwright",
+  "description": "Automate real browser testing, screenshots, and UI verification via the official @playwright/mcp stdio server.",
+  "version": "1.0.0",
+  "type": "module",
+  "icon": "./icon.svg",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Microsoft / Playwright",
+    "url": "https://playwright.dev"
+  },
+  "homepage": "https://github.com/microsoft/playwright-mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yibeixiaobai/plugin.git",
+    "directory": "packages/playwright"
+  },
+  "keywords": [
+    "playwright",
+    "browser",
+    "e2e",
+    "testing",
+    "automation",
+    "mcp"
+  ],
+  "exports": {
+    "./skills": "./lib/skills.js",
+    "./mcp": "./lib/mcp.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "lib/*.js",
+    "skills"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "category": "dev-tools"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "@winkoo-market/build-mobile-apps",
+  "description": "Curated agent skills for React Native / Expo, iOS SwiftUI, and macOS app architecture, debugging, and release workflows.",
+  "version": "1.0.0",
+  "type": "module",
+  "icon": "./icon.svg",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Winkoo Community",
+    "url": "https://github.com/yibeixiaobai/plugin"
+  },
+  "homepage": "https://github.com/yibeixiaobai/plugin/tree/main/packages/build-mobile-apps",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yibeixiaobai/plugin.git",
+    "directory": "packages/build-mobile-apps"
+  },
+  "keywords": [
+    "mobile",
+    "expo",
+    "react-native",
+    "ios",
+    "swiftui",
+    "macos",
+    "skills"
+  ],
+  "exports": {
+    "./skills": "./lib/skills.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "lib/*.js",
+    "skills"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "category": "ai"
+    }
+  }
+}
