@@ -1,16 +1,16 @@
 {
   "meta": {
-    "title": "全能邮箱与权限中心",
-    "description": "生产级多邮箱管理插件：支持 Gmail API、Microsoft Graph 与通用 IMAP/SMTP，内置三层精细化权限控制、分级加密凭据库、本地 Web 管理台与 AI 防提示词注入护栏。"
+    "title": "邮件",
+    "description": "在设置页中轻松添加和管理多个邮箱，按操作逐项设置允许、请求确认或禁止。"
   },
   "plugins": {
     "mail-skills": {
-      "title": "邮箱安全工作流技能",
-      "description": "指导 AI 安全检索、草稿优先撰写、外发确认与防范邮件提示词注入。"
+      "title": "邮件助手指引",
+      "description": "帮助 AI 安全地查看邮件、起草回复，并在发信或删除前征得你的同意。"
     },
     "mail-mcp": {
-      "title": "邮箱 MCP 与权限中心",
-      "description": "提供本地 stdio MCP 服务、多账户统一管理与三层精细化权限引擎。"
+      "title": "邮件",
+      "description": "连接并管理你的邮箱账户与权限设置。"
     }
   }
 }

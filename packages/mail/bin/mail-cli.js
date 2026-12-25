@@ -1,49 +1,40 @@
 #!/usr/bin/env node
-import { execFile } from 'node:child_process'
 import readline from 'node:readline/promises'
 import { stdin as input, stdout as output } from 'node:process'
 import { MailMcpServer } from '../lib/mcp-server.js'
 import { MailService } from '../lib/mail-service.js'
-import { startDashboardServer } from '../lib/dashboard.js'
 import { detectPresetByEmail } from '../lib/presets.js'
 import { detectVaultBackend } from '../lib/vault.js'
-import { CAPABILITY_PRESETS } from '../lib/permissions.js'
-
-function openInBrowser(url) {
-  if (process.platform === 'darwin') execFile('open', [url], () => {})
-  else if (process.platform === 'win32') execFile('cmd', ['/c', 'start', '', url], () => {})
-  else execFile('xdg-open', [url], () => {})
-}
+import { CAPABILITY_PRESETS, PERMISSION_STATES } from '../lib/permissions.js'
 
 function printHelp() {
   console.log(`
-Winkoo Mail CLI (@winkoo-market/mail)
+邮件插件 CLI (@winkoo-market/mail)
 
 Usage:
-  mail-cli mcp                                   Start stdio MCP server
-  mail-cli dashboard [--no-open]                 Start local Web dashboard (127.0.0.1 + token)
-  mail-cli add                                   Interactive add-account wizard
-  mail-cli list                                  List accounts & permission presets
-  mail-cli test [accountId]                      Test connection to an account
-  mail-cli permissions show [accountId]          Show global or account policy
-  mail-cli permissions preset <accountId> <name> Switch preset (readonly|draft|standard|full)
-  mail-cli permissions lock <on|off>             Toggle global emergency read-only lock
-  mail-cli cache <status|clear>                  Inspect or clear metadata index cache
-  mail-cli audit [--account id] [--limit N]      Show recent audit entries
-  mail-cli doctor                                Run environment & safety diagnostics
+  mail-cli mcp                                        启动 MCP 服务
+  mail-cli add                                        交互式添加邮箱
+  mail-cli list                                       查看已添加的邮箱
+  mail-cli test [accountId]                           测试邮箱连接
+  mail-cli permissions show [accountId]               查看权限设置
+  mail-cli permissions set <accountId> <cap> <state>  设置单项权限 (allow|ask|deny|ungranted)
+  mail-cli permissions preset <accountId> <name>      切换预设 (readonly|draft|standard|full)
+  mail-cli permissions lock <on|off>                  暂停/恢复所有发送与修改
+  mail-cli cache <status|clear>                       查看或清空本地标题缓存
+  mail-cli audit [--account id] [--limit N]           查看操作记录
+  mail-cli doctor                                     检查运行状态
 `)
 }
 
 async function cmdAdd(service) {
   const rl = readline.createInterface({ input, output })
   try {
-    const email = (await rl.question('邮箱地址 (Email): ')).trim()
+    const email = (await rl.question('邮箱地址: ')).trim()
     const preset = detectPresetByEmail(email)
-    console.log(`已识别服务商: ${preset.label}`)
-    console.log(`提示: ${preset.guide.zh}`)
+    console.log(`已识别邮箱: ${preset.label}`)
+    console.log(`获取密码提示: ${preset.guide.zh}`)
     const displayName = (await rl.question(`显示名称 [${email.split('@')[0]}]: `)).trim() || email.split('@')[0]
-    const secret = await rl.question('授权码 / 应用专用密码 (输入将写入加密凭据库): ')
-    const permPreset = (await rl.question('初始权限预设 [readonly/draft/standard/full] (默认 draft): ')).trim() || 'draft'
+    const secret = await rl.question('授权码 / 应用专用密码（将安全加密保存）: ')
 
     const account = await service.accounts.addAccount({
       email,
@@ -52,8 +43,8 @@ async function cmdAdd(service) {
       adapter: preset.preferredAdapter,
       authMode: 'password',
     }, secret || null)
-    await service.permissions.applyPreset(account.id, CAPABILITY_PRESETS[permPreset] ? permPreset : 'draft')
-    console.log(`✅ 已添加账户 ${account.id} (${account.email})，凭据后端: ${account.vaultBackend || 'none'}，权限预设: ${permPreset}`)
+    await service.permissions.applyPreset(account.id, 'draft')
+    console.log(`✅ 已添加邮箱 ${account.email}（默认仅允许查看和写草稿，发信前会向你确认）`)
   } finally {
     rl.close()
   }
@@ -70,15 +61,6 @@ async function main() {
   }
 
   const service = new MailService()
-
-  if (cmd === 'dashboard') {
-    const noOpen = args.includes('--no-open')
-    const dash = await startDashboardServer({ service })
-    console.log(`Winkoo Mail Dashboard running at: ${dash.url}`)
-    console.log('Security: bound to 127.0.0.1 with one-time session token. Press Ctrl+C to stop.')
-    if (!noOpen) openInBrowser(dash.url)
-    return
-  }
 
   if (cmd === 'add') {
     await cmdAdd(service)
@@ -105,9 +87,20 @@ async function main() {
       console.log(JSON.stringify(data, null, 2))
       return
     }
+    if (sub === 'set') {
+      const [, , accountId, capability, state] = args
+      if (!accountId || !capability || !PERMISSION_STATES.includes(state)) {
+        throw new Error('Usage: mail-cli permissions set <accountId> <capability> <allow|ask|deny|ungranted>')
+      }
+      const data = await service.permissions.setCapabilityState(accountId, capability, state)
+      console.log(JSON.stringify({ accountId, capability, state, capabilities: data.capabilities }, null, 2))
+      return
+    }
     if (sub === 'preset') {
       const [, , accountId, preset] = args
-      if (!accountId || !preset) throw new Error('Usage: mail-cli permissions preset <accountId> <readonly|draft|standard|full>')
+      if (!accountId || !CAPABILITY_PRESETS[preset]) {
+        throw new Error('Usage: mail-cli permissions preset <accountId> <readonly|draft|standard|full>')
+      }
       const data = await service.permissions.applyPreset(accountId, preset)
       console.log(JSON.stringify(data, null, 2))
       return

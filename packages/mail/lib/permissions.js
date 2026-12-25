@@ -10,97 +10,160 @@ import {
   getMailPaths,
 } from './config.js'
 
-export const CAPABILITY_KEYS = Object.freeze([
-  'read',
-  'search',
-  'readAttachments',
-  'downloadAttachments',
-  'draft',
-  'send',
-  'reply',
-  'forward',
-  'markFlags',
-  'move',
-  'archive',
-  'trash',
-  'permanentDelete',
-  'manageFolders',
-  'manageLabels',
-  'manageRules',
-  'unsubscribe',
-  'manageContacts',
-  'export',
+/**
+ * 4-state permission values:
+ * - 'allow': Allowed immediately without asking
+ * - 'ask': Ask the user for confirmation before executing
+ * - 'deny': Explicitly blocked
+ * - 'ungranted': Not yet added/unlocked (shown dimmed with "需要获得更多访问权限" + "添加")
+ */
+export const PERMISSION_STATES = Object.freeze(['allow', 'ask', 'deny', 'ungranted'])
+
+export const PERMISSION_GROUPS = Object.freeze([
+  {
+    id: 'read',
+    title: { zh: '读取权限', en: 'Read permissions' },
+    items: [
+      { key: 'search', label: { zh: '查看邮件列表和摘要', en: 'View mail list and summaries' }, desc: { zh: '浏览和搜索邮件标题与发件人', en: 'Browse and search subjects and senders' } },
+      { key: 'read', label: { zh: '读取邮件正文', en: 'Read email contents' }, desc: { zh: '打开查看邮件详细内容', en: 'Open and read email bodies' } },
+      { key: 'readAttachments', label: { zh: '查看附件信息', en: 'View attachment details' }, desc: { zh: '查看附件名称和大小', en: 'Inspect attachment names and sizes' } },
+      { key: 'downloadAttachments', label: { zh: '下载附件到本地', en: 'Download attachments' }, desc: { zh: '保存安全附件（自动拦截危险文件）', en: 'Save safe attachments (blocks dangerous files)' } },
+    ],
+  },
+  {
+    id: 'write',
+    title: { zh: '写入和删除权限', en: 'Write and delete permissions' },
+    items: [
+      { key: 'draft', label: { zh: '邮件草稿', en: 'Email drafts' }, desc: { zh: '创建、修改或删除草稿', en: 'Create, edit, or delete drafts' } },
+      { key: 'send', label: { zh: '发邮件', en: 'Send emails' }, desc: { zh: '发送新邮件', en: 'Send new emails' } },
+      { key: 'reply', label: { zh: '回复邮件', en: 'Reply to emails' }, desc: { zh: '回复或全部回复邮件', en: 'Reply or reply-all to emails' } },
+      { key: 'forward', label: { zh: '转发邮件', en: 'Forward emails' }, desc: { zh: '转发邮件给其他收件人', en: 'Forward emails to other recipients' } },
+      { key: 'unsubscribe', label: { zh: '退订邮件', en: 'Unsubscribe' }, desc: { zh: '处理邮件中的退订操作', en: 'Handle unsubscribe requests in emails' } },
+      { key: 'trash', label: { zh: '将邮件移入或移出垃圾箱', en: 'Move mail to or from Trash' }, desc: { zh: '可恢复的删除操作', en: 'Recoverable deletion' } },
+      { key: 'permanentDelete', label: { zh: '永久删除邮件', en: 'Permanently delete emails' }, desc: { zh: '彻底删除，无法恢复', en: 'Irreversible permanent deletion' } },
+      { key: 'importMail', label: { zh: '导入邮件', en: 'Import emails' }, desc: { zh: '将外部邮件导入当前邮箱', en: 'Import external emails into this account' } },
+    ],
+  },
+  {
+    id: 'organize',
+    title: { zh: '整理与规则', en: 'Organization and rules' },
+    items: [
+      { key: 'markFlags', label: { zh: '标记为已读或未读', en: 'Mark as read or unread' }, desc: { zh: '修改已读状态和星标', en: 'Toggle read state and stars' } },
+      { key: 'archive', label: { zh: '归档邮件', en: 'Archive emails' }, desc: { zh: '从收件箱归档保存', en: 'Archive emails out of Inbox' } },
+      { key: 'move', label: { zh: '移动邮件', en: 'Move emails' }, desc: { zh: '移动到其他文件夹', en: 'Move emails between folders' } },
+      { key: 'manageLabels', label: { zh: '管理标签', en: 'Manage labels' }, desc: { zh: '新增或修改分类标签', en: 'Create or update labels' } },
+      { key: 'manageFolders', label: { zh: '管理文件夹', en: 'Manage folders' }, desc: { zh: '新建、重命名或删除文件夹', en: 'Create, rename, or delete folders' } },
+      { key: 'manageRules', label: { zh: '自动过滤规则', en: 'Automatic filter rules' }, desc: { zh: '管理自动分类和过滤规则', en: 'Manage automatic sorting rules' } },
+    ],
+  },
+  {
+    id: 'background',
+    title: { zh: '后台与安全操作', en: 'Background and safety operations' },
+    items: [
+      { key: 'backgroundSync', label: { zh: '后台同步', en: 'Background sync' }, desc: { zh: '静默同步邮件标题以加快搜索', en: 'Silently sync mail headers for faster search' } },
+      { key: 'export', label: { zh: '导出邮件', en: 'Export emails' }, desc: { zh: '导出邮件到本地文件', en: 'Export emails to local files' } },
+      { key: 'manageContacts', label: { zh: '管理联系人', en: 'Manage contacts' }, desc: { zh: '读写常用联系人信息', en: 'Read or edit contact allowlist' } },
+    ],
+  },
 ])
 
-export const CAPABILITY_PRESETS = Object.freeze({
-  readonly: {
-    read: true,
-    search: true,
-    readAttachments: true,
-    downloadAttachments: false,
-    draft: false,
-    send: false,
-    reply: false,
-    forward: false,
-    markFlags: false,
-    move: false,
-    archive: false,
-    trash: false,
-    permanentDelete: false,
-    manageFolders: false,
-    manageLabels: false,
-    manageRules: false,
-    unsubscribe: false,
-    manageContacts: false,
-    export: false,
+export const CAPABILITY_KEYS = Object.freeze(
+  PERMISSION_GROUPS.flatMap(g => g.items.map(i => i.key)),
+)
+
+export const REQUIRED_OAUTH_SCOPES = Object.freeze({
+  gmail: {
+    search: 'gmail.readonly',
+    read: 'gmail.readonly',
+    readAttachments: 'gmail.readonly',
+    downloadAttachments: 'gmail.readonly',
+    draft: 'gmail.compose',
+    send: 'gmail.send',
+    reply: 'gmail.send',
+    forward: 'gmail.send',
+    trash: 'gmail.modify',
+    permanentDelete: 'gmail.modify',
+    markFlags: 'gmail.modify',
+    archive: 'gmail.modify',
+    move: 'gmail.modify',
+    manageLabels: 'gmail.labels',
+    manageFolders: 'gmail.labels',
+    manageRules: 'gmail.settings.basic',
+    importMail: 'gmail.insert',
   },
-  draft: {
-    read: true,
-    search: true,
-    readAttachments: true,
-    downloadAttachments: true,
-    draft: true,
-    send: false,
-    reply: false,
-    forward: false,
-    markFlags: true,
-    move: false,
-    archive: false,
-    trash: false,
-    permanentDelete: false,
-    manageFolders: false,
-    manageLabels: true,
-    manageRules: false,
-    unsubscribe: false,
-    manageContacts: false,
-    export: false,
+  graph: {
+    search: 'Mail.Read',
+    read: 'Mail.Read',
+    readAttachments: 'Mail.Read',
+    downloadAttachments: 'Mail.Read',
+    draft: 'Mail.ReadWrite',
+    send: 'Mail.Send',
+    reply: 'Mail.Send',
+    forward: 'Mail.Send',
+    trash: 'Mail.ReadWrite',
+    permanentDelete: 'Mail.ReadWrite',
+    markFlags: 'Mail.ReadWrite',
+    archive: 'Mail.ReadWrite',
+    move: 'Mail.ReadWrite',
+    manageLabels: 'Mail.ReadWrite',
+    manageFolders: 'Mail.ReadWrite',
+    manageRules: 'Mail.ReadWrite',
   },
-  standard: {
-    read: true,
-    search: true,
-    readAttachments: true,
-    downloadAttachments: true,
-    draft: true,
-    send: true,
-    reply: true,
-    forward: true,
-    markFlags: true,
-    move: true,
-    archive: true,
-    trash: true,
-    permanentDelete: false,
-    manageFolders: false,
-    manageLabels: true,
-    manageRules: false,
-    unsubscribe: true,
-    manageContacts: true,
-    export: true,
-  },
-  full: Object.fromEntries(CAPABILITY_KEYS.map(k => [k, true])),
 })
 
-export const READ_ONLY_CAPABILITIES = new Set(['read', 'search', 'readAttachments'])
+export const DEFAULT_PERMISSION_STATES = Object.freeze({
+  // Read
+  search: 'allow',
+  read: 'allow',
+  readAttachments: 'allow',
+  downloadAttachments: 'ask',
+  // Write & Delete
+  draft: 'allow',
+  send: 'ask',
+  reply: 'ask',
+  forward: 'ask',
+  unsubscribe: 'ask',
+  trash: 'ungranted',
+  permanentDelete: 'ungranted',
+  importMail: 'ungranted',
+  // Organize & Rules
+  markFlags: 'ungranted',
+  archive: 'ungranted',
+  move: 'ungranted',
+  manageLabels: 'ungranted',
+  manageFolders: 'ungranted',
+  manageRules: 'ungranted',
+  // Background & Safety
+  backgroundSync: 'allow',
+  export: 'ungranted',
+  manageContacts: 'ungranted',
+})
+
+export const CAPABILITY_PRESETS = Object.freeze({
+  readonly: Object.fromEntries(CAPABILITY_KEYS.map(k => [k, ['search', 'read', 'readAttachments', 'backgroundSync'].includes(k) ? 'allow' : 'ungranted'])),
+  draft: { ...DEFAULT_PERMISSION_STATES },
+  standard: {
+    ...DEFAULT_PERMISSION_STATES,
+    trash: 'ask',
+    markFlags: 'allow',
+    archive: 'allow',
+    move: 'ask',
+    manageLabels: 'ask',
+    export: 'ask',
+    manageContacts: 'ask',
+  },
+  full: Object.fromEntries(CAPABILITY_KEYS.map(k => [k, k === 'permanentDelete' || k === 'manageRules' ? 'ask' : 'allow'])),
+})
+
+export const READ_ONLY_CAPABILITIES = new Set(['read', 'search', 'readAttachments', 'backgroundSync'])
 export const OUTBOUND_CAPABILITIES = new Set(['send', 'reply', 'forward'])
+
+export function normalizeStateValue(raw, fallback = 'ungranted') {
+  if (PERMISSION_STATES.includes(raw)) return raw
+  if (raw === true) return 'allow'
+  if (raw === false) return 'ungranted'
+  return fallback
+}
 
 export function createDefaultGlobalPolicy() {
   return {
@@ -146,7 +209,7 @@ export function createDefaultAccountPolicy(preset = 'draft') {
 
 export function createDefaultPolicyDocument() {
   return {
-    version: 1,
+    version: 2,
     global: createDefaultGlobalPolicy(),
     accounts: {},
   }
@@ -193,18 +256,52 @@ function getEffectiveAccountPolicy(policyDoc, accountId) {
   const base = createDefaultAccountPolicy('draft')
   const stored = policyDoc?.accounts?.[accountId]
   if (!stored) return base
+  const mergedCaps = { ...base.capabilities }
+  for (const key of CAPABILITY_KEYS) {
+    if (stored.capabilities && Object.prototype.hasOwnProperty.call(stored.capabilities, key)) {
+      mergedCaps[key] = normalizeStateValue(stored.capabilities[key], base.capabilities[key])
+    }
+  }
   return {
     ...base,
     ...stored,
-    capabilities: { ...base.capabilities, ...(stored.capabilities || {}) },
+    capabilities: mergedCaps,
     requireConfirm: { ...base.requireConfirm, ...(stored.requireConfirm || {}) },
     rateLimits: { ...base.rateLimits, ...(stored.rateLimits || {}) },
   }
 }
 
+export function getCapabilityLabel(capability, lang = 'zh') {
+  for (const g of PERMISSION_GROUPS) {
+    const item = g.items.find(i => i.key === capability)
+    if (item) return item.label[lang] || item.label.zh
+  }
+  return capability
+}
+
 /**
- * Pure 3-layer permission evaluation engine.
- * Returns { allowed, requiresConfirm, code, reason, ruleHit, preview }.
+ * Determine whether clicking "添加" on an ungranted capability should unlock directly to 'ask'
+ * or first request OAuth2 re-authorization for a missing scope.
+ */
+export function checkSmartUnlock({ capability, account = {}, grantedScopes = [] }) {
+  if (account.authMode !== 'oauth2') {
+    return { action: 'unlock', nextState: 'ask' }
+  }
+  const map = REQUIRED_OAUTH_SCOPES[account.adapter]
+  const needed = map?.[capability]
+  if (!needed) {
+    return { action: 'unlock', nextState: 'ask' }
+  }
+  const scopeStr = Array.isArray(grantedScopes) ? grantedScopes.join(' ') : String(grantedScopes || '')
+  if (scopeStr.includes(needed)) {
+    return { action: 'unlock', nextState: 'ask' }
+  }
+  return { action: 'reauth', requiredScope: needed, nextState: 'ask' }
+}
+
+/**
+ * Pure 3-layer permission evaluation engine supporting 4-state capabilities:
+ * 'allow' | 'ask' | 'deny' | 'ungranted'.
  */
 export function evaluatePermission(policyDoc, ctx = {}) {
   const global = { ...createDefaultGlobalPolicy(), ...(policyDoc?.global || {}) }
@@ -215,14 +312,14 @@ export function evaluatePermission(policyDoc, ctx = {}) {
   const args = ctx.args || {}
   const actor = ctx.actor || 'mcp'
 
-  // Layer 1: Global Ceiling
+  // Layer 1: Global safety pause / caps
   if (global.emergencyReadOnly && capability && !READ_ONLY_CAPABILITIES.has(capability)) {
     return {
       allowed: false,
       requiresConfirm: false,
       code: 'PERMISSION_DENIED',
       ruleHit: 'global.emergencyReadOnly',
-      reason: 'Global emergency read-only lock is active; all write operations are blocked.',
+      reason: '已开启「暂停所有发送与修改」，当前仅允许查看邮件。',
     }
   }
 
@@ -234,7 +331,7 @@ export function evaluatePermission(policyDoc, ctx = {}) {
         requiresConfirm: false,
         code: 'PERMISSION_DENIED',
         ruleHit: 'global.maxRecipientsPerMessage',
-        reason: `Recipient count (${recipients.length}) exceeds global limit (${global.maxRecipientsPerMessage}).`,
+        reason: `收件人数量（${recipients.length}）超过安全上限（${global.maxRecipientsPerMessage}）。`,
       }
     }
     for (const r of recipients) {
@@ -245,7 +342,7 @@ export function evaluatePermission(policyDoc, ctx = {}) {
           requiresConfirm: false,
           code: 'PERMISSION_DENIED',
           ruleHit: 'global.blockedDomains',
-          reason: `Recipient domain "${domain}" is blocked by global policy.`,
+          reason: `收件人域名 "${domain}" 已被禁止发送。`,
         }
       }
     }
@@ -260,7 +357,7 @@ export function evaluatePermission(policyDoc, ctx = {}) {
         requiresConfirm: false,
         code: 'ATTACHMENT_BLOCKED',
         ruleHit: 'global.blockedAttachmentExtensions',
-        reason: `Attachment extension "${ext}" is blocked by global safety policy.`,
+        reason: `为保障安全，已阻止下载危险文件类型 "${ext}"。`,
       }
     }
   }
@@ -273,23 +370,12 @@ export function evaluatePermission(policyDoc, ctx = {}) {
         requiresConfirm: false,
         code: 'ATTACHMENT_BLOCKED',
         ruleHit: 'global.maxAttachmentSizeMB',
-        reason: `Attachment size exceeds global limit of ${global.maxAttachmentSizeMB} MB.`,
+        reason: `附件大小超过 ${global.maxAttachmentSizeMB} MB 上限。`,
       }
     }
   }
 
-  // Layer 2: Account Capability Matrix
-  if (capability && !account.capabilities[capability]) {
-    return {
-      allowed: false,
-      requiresConfirm: false,
-      code: 'PERMISSION_DENIED',
-      ruleHit: `account.capabilities.${capability}`,
-      reason: `Capability "${capability}" is disabled for account "${accountId}" (preset: ${account.preset}). Enable it in the Mail Dashboard or CLI.`,
-    }
-  }
-
-  // Layer 3: Action-Level Guardrails
+  // Layer 2: Folder & recipient guardrails
   const folder = args.folder || args.mailbox || args.targetFolder
   if (folder) {
     if (account.deniedFolders?.length > 0 && matchesAnyPattern(account.deniedFolders, folder)) {
@@ -298,7 +384,7 @@ export function evaluatePermission(policyDoc, ctx = {}) {
         requiresConfirm: false,
         code: 'PERMISSION_DENIED',
         ruleHit: 'account.deniedFolders',
-        reason: `Folder "${folder}" is denied by account guardrail.`,
+        reason: `文件夹 "${folder}" 已被设为不可访问。`,
       }
     }
     if (account.allowedFolders?.length > 0 && !matchesAnyPattern(account.allowedFolders, folder)) {
@@ -307,7 +393,7 @@ export function evaluatePermission(policyDoc, ctx = {}) {
         requiresConfirm: false,
         code: 'PERMISSION_DENIED',
         ruleHit: 'account.allowedFolders',
-        reason: `Folder "${folder}" is outside account allowedFolders scope.`,
+        reason: `文件夹 "${folder}" 不在允许访问的范围内。`,
       }
     }
   }
@@ -321,7 +407,7 @@ export function evaluatePermission(policyDoc, ctx = {}) {
           requiresConfirm: false,
           code: 'PERMISSION_DENIED',
           ruleHit: 'account.deniedRecipients',
-          reason: `Recipient "${r}" is blocked by account denylist.`,
+          reason: `收件人 "${r}" 已被列入黑名单。`,
         }
       }
       const hasAllowlist = (account.allowedRecipients?.length > 0) || (account.allowedRecipientDomains?.length > 0)
@@ -334,43 +420,57 @@ export function evaluatePermission(policyDoc, ctx = {}) {
             requiresConfirm: false,
             code: 'PERMISSION_DENIED',
             ruleHit: 'account.allowedRecipients',
-            reason: `Recipient "${r}" is not in account allowlist.`,
+            reason: `收件人 "${r}" 不在允许发送的白名单内。`,
           }
         }
       }
     }
   }
 
-  // Confirmation requirements (apply primarily to AI/MCP calls unless explicitly bypassed with confirm: true)
+  // Layer 3: 4-state capability decision
+  const capState = capability ? normalizeStateValue(account.capabilities[capability], 'ungranted') : 'allow'
+  const capLabel = capability ? getCapabilityLabel(capability) : ''
+
+  if (capState === 'ungranted') {
+    return {
+      allowed: false,
+      requiresConfirm: false,
+      code: 'PERMISSION_DENIED',
+      ruleHit: `account.capabilities.${capability}`,
+      reason: `「${capLabel}」需要获得更多访问权限，请前往「设置 → 邮件」点击添加后使用。`,
+    }
+  }
+
+  if (capState === 'deny') {
+    return {
+      allowed: false,
+      requiresConfirm: false,
+      code: 'PERMISSION_DENIED',
+      ruleHit: `account.capabilities.${capability}`,
+      reason: `「${capLabel}」当前已被禁止，如需使用请前往「设置 → 邮件」调整。`,
+    }
+  }
+
   const confirmReasons = []
   if (actor === 'mcp' || ctx.enforceConfirm) {
-    const rc = account.requireConfirm || {}
-    if (OUTBOUND_CAPABILITIES.has(capability) && rc.send) {
-      confirmReasons.push('Sending email requires explicit user confirmation.')
+    if (capState === 'ask') {
+      confirmReasons.push(`「${capLabel}」需要你的确认。`)
     }
-    if (OUTBOUND_CAPABILITIES.has(capability) && rc.externalRecipients) {
+    const rc = account.requireConfirm || {}
+    if (OUTBOUND_CAPABILITIES.has(capability) && rc.externalRecipients && account.allowedRecipientDomains?.length > 0) {
       const external = recipients.filter((r) => {
         const domain = extractDomain(r)
         return domain && !matchesAnyPattern(account.allowedRecipientDomains, domain) && !matchesAnyPattern(account.allowedRecipients, r)
       })
-      if (external.length > 0 && account.allowedRecipientDomains?.length > 0) {
-        confirmReasons.push(`External recipient(s): ${external.join(', ')}`)
+      if (external.length > 0) {
+        confirmReasons.push(`包含外部收件人：${external.join(', ')}`)
       }
     }
     if (OUTBOUND_CAPABILITIES.has(capability) && recipients.length >= (rc.bulkRecipientsThreshold ?? DEFAULT_BULK_CONFIRM_THRESHOLD)) {
-      confirmReasons.push(`Bulk recipient count (${recipients.length}) reached confirmation threshold.`)
+      confirmReasons.push(`收件人较多（${recipients.length} 人），需要确认。`)
     }
     if (capability === 'forward' && rc.forwardWithAttachments && (args.includeAttachments || args.attachments?.length > 0)) {
-      confirmReasons.push('Forwarding email with attachments requires confirmation.')
-    }
-    if (capability === 'permanentDelete' && rc.permanentDelete) {
-      confirmReasons.push('Permanent deletion is irreversible and requires confirmation.')
-    }
-    if (capability === 'manageRules' && rc.manageRules) {
-      confirmReasons.push('Modifying mail rules requires confirmation.')
-    }
-    if (capability === 'unsubscribe' && rc.unsubscribe) {
-      confirmReasons.push('Executing unsubscribe action requires confirmation.')
+      confirmReasons.push('转发包含附件，需要确认。')
     }
   }
 
@@ -379,12 +479,13 @@ export function evaluatePermission(policyDoc, ctx = {}) {
       allowed: false,
       requiresConfirm: true,
       code: 'CONFIRM_REQUIRED',
-      ruleHit: 'account.requireConfirm',
+      ruleHit: capState === 'ask' ? `account.capabilities.${capability}` : 'account.requireConfirm',
       reason: confirmReasons.join(' '),
       preview: {
         tool,
         accountId,
         capability,
+        label: capLabel,
         ...(recipients.length ? { recipients } : {}),
         ...(args.subject ? { subject: args.subject } : {}),
         ...(args.messageId ? { messageId: args.messageId } : {}),
@@ -448,7 +549,7 @@ export class PermissionStore {
       const raw = await readFile(this.paths.permissionsFile, 'utf8')
       const data = JSON.parse(raw)
       return {
-        version: 1,
+        version: 2,
         global: { ...createDefaultGlobalPolicy(), ...(data.global || {}) },
         accounts: data.accounts && typeof data.accounts === 'object' ? data.accounts : {},
       }
@@ -459,7 +560,7 @@ export class PermissionStore {
   }
 
   async save(doc) {
-    await atomicWriteJson(this.paths.permissionsFile, doc)
+    await atomicWriteJson(this.paths.permissionsFile, { ...doc, version: 2 })
     return doc
   }
 
@@ -489,12 +590,28 @@ export class PermissionStore {
     return doc.accounts[accountId]
   }
 
+  async setCapabilityState(accountId, capability, state) {
+    const normalized = normalizeStateValue(state)
+    const doc = await this.load()
+    const current = getEffectiveAccountPolicy(doc, accountId)
+    current.capabilities[capability] = normalized
+    doc.accounts[accountId] = {
+      ...current,
+      preset: 'custom',
+    }
+    await this.save(doc)
+    return doc.accounts[accountId]
+  }
+
   async updateAccountPolicy(accountId, patch = {}) {
     const doc = await this.load()
     const current = getEffectiveAccountPolicy(doc, accountId)
-    const nextCapabilities = patch.capabilities
-      ? { ...current.capabilities, ...patch.capabilities }
-      : current.capabilities
+    const nextCapabilities = { ...current.capabilities }
+    if (patch.capabilities) {
+      for (const [k, v] of Object.entries(patch.capabilities)) {
+        nextCapabilities[k] = normalizeStateValue(v, nextCapabilities[k] || 'ungranted')
+      }
+    }
     const nextPreset = patch.preset && CAPABILITY_PRESETS[patch.preset]
       ? patch.preset
       : (patch.capabilities ? 'custom' : current.preset)
@@ -525,7 +642,7 @@ export class PermissionStore {
           requiresConfirm: false,
           code: 'RATE_LIMITED',
           ruleHit: 'global.maxSendsPerHour',
-          reason: `Global hourly send limit reached. Retry in ${globalLimit.retryAfterSec}s.`,
+          reason: `已达到每小时发送上限，请 ${globalLimit.retryAfterSec} 秒后再试。`,
         }
       }
       const acctLimit = this.limiter.checkAndRecord(`acct:${ctx.accountId}:send`, verdict.accountPolicy.rateLimits.sendsPerHour, 3600_000, now)
@@ -535,7 +652,7 @@ export class PermissionStore {
           requiresConfirm: false,
           code: 'RATE_LIMITED',
           ruleHit: 'account.rateLimits.sendsPerHour',
-          reason: `Account hourly send limit reached. Retry in ${acctLimit.retryAfterSec}s.`,
+          reason: `该邮箱已达到每小时发送上限，请 ${acctLimit.retryAfterSec} 秒后再试。`,
         }
       }
     } else if (READ_ONLY_CAPABILITIES.has(ctx.capability)) {
@@ -546,7 +663,7 @@ export class PermissionStore {
           requiresConfirm: false,
           code: 'RATE_LIMITED',
           ruleHit: 'account.rateLimits.readsPerMinute',
-          reason: `Account read rate limit reached. Retry in ${readLimit.retryAfterSec}s.`,
+          reason: `操作太频繁，请 ${readLimit.retryAfterSec} 秒后再试。`,
         }
       }
     }

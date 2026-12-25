@@ -1,7 +1,7 @@
 {
   "name": "@winkoo-market/mail",
-  "description": "Production-grade multi-account email plugin with Gmail REST, Microsoft Graph, and IMAP/SMTP adapters, 3-layer fine-grained permissions, tiered secret storage, local Web dashboard, CLI wizard, and MCP safety guardrails.",
-  "version": "1.0.0",
+  "description": "Mail plugin for Winkoo: add Gmail, Outlook, QQ, 163, iCloud, Feishu, WeCom, Aliyun, or custom email accounts directly in Settings with granular Allow / Ask / Deny permissions.",
+  "version": "1.1.0",
   "type": "module",
   "icon": "./icon.svg",
   "license": "MIT",
@@ -14,22 +14,24 @@
     "directory": "packages/mail"
   },
   "keywords": [
-    "email",
     "mail",
+    "email",
     "gmail",
     "outlook",
-    "microsoft-graph",
+    "qq",
+    "163",
+    "icloud",
+    "feishu",
     "imap",
     "smtp",
-    "oauth2",
     "permissions",
     "mcp",
-    "cli",
     "winkoo"
   ],
   "exports": {
     "./mcp": "./lib/mcp.js",
     "./skills": "./lib/skills.js",
+    "./client": "./lib/client.js",
     "./package.json": "./package.json",
     "./cordis.patch.yml": "./cordis.patch.yml",
     "./locale/*.json": "./locale/*.json"
@@ -42,7 +44,6 @@
     "locale/*.json",
     "bin/*.js",
     "lib/**/*.js",
-    "lib/ui/**/*",
     "skills"
   ],
   "dependencies": {
@@ -53,7 +54,6 @@
   "scripts": {
     "test": "node --test test/*.test.js",
     "doctor": "node bin/mail-cli.js doctor",
-    "dashboard": "node bin/mail-cli.js dashboard",
     "mcp": "node bin/mail-cli.js mcp"
   },
   "engines": {
@@ -63,6 +63,9 @@
     "bundle": {
       "patch": "./cordis.patch.yml",
       "category": "productivity"
+    },
+    "client": {
+      "platform": "web"
     }
   }
 }

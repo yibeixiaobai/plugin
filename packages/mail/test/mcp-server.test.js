@@ -7,7 +7,7 @@ import { MailService } from '../lib/mail-service.js'
 import { MailMcpServer } from '../lib/mcp-server.js'
 import { getMailPaths } from '../lib/config.js'
 
-test('MailMcpServer handles initialize, draft-first denial, confirm flow, untrusted wrapping, and audit log', async () => {
+test('MailMcpServer handles initialize, 4-state permissions, confirm flow, untrusted wrapping, and audit log', async () => {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'winkoo-mail-mcp-'))
   const paths = getMailPaths(dir)
   const sent = []
@@ -27,6 +27,7 @@ test('MailMcpServer handles initialize, draft-first denial, confirm flow, untrus
         sent.push(args)
         return { ok: true, messageId: 'sent-1' }
       },
+      trashMessages: async () => ({ ok: true }),
     }),
   })
 
@@ -53,18 +54,17 @@ test('MailMcpServer handles initialize, draft-first denial, confirm flow, untrus
     assert.ok(parsedRead.text.includes('[REDACTED_OTP]'))
     assert.ok(!parsedRead.text.includes('654321'))
 
-    // Sending denied under draft preset
-    const sendDenied = await server.handleMessage({
+    // Trash is ungranted under default draft preset -> PERMISSION_DENIED
+    const trashDenied = await server.handleMessage({
       jsonrpc: '2.0',
       id: 4,
       method: 'tools/call',
-      params: { name: 'mail_send_message', arguments: { accountId: acct.id, to: ['a@b.com'], subject: 'Hi' } },
+      params: { name: 'mail_trash_messages', arguments: { accountId: acct.id, messageIds: ['m1'] } },
     })
-    assert.equal(sendDenied.result.isError, true)
-    assert.equal(JSON.parse(sendDenied.result.content[0].text).code, 'PERMISSION_DENIED')
+    assert.equal(trashDenied.result.isError, true)
+    assert.equal(JSON.parse(trashDenied.result.content[0].text).code, 'PERMISSION_DENIED')
 
-    // Upgrade to standard -> CONFIRM_REQUIRED until confirm: true
-    await service.permissions.applyPreset(acct.id, 'standard')
+    // Send is 'ask' under default draft preset -> CONFIRM_REQUIRED until confirm: true
     const confirmReq = await server.handleMessage({
       jsonrpc: '2.0',
       id: 5,
@@ -84,7 +84,7 @@ test('MailMcpServer handles initialize, draft-first denial, confirm flow, untrus
     assert.equal(sendOk.result.isError, false)
     assert.equal(sent.length, 1)
 
-    // Audit log must record decisions without leaking password or email body
+    // Audit log must record decisions without leaking password or OTP
     const audits = await service.audit.query({ limit: 20 })
     assert.ok(audits.length >= 4)
     const serialized = JSON.stringify(audits)

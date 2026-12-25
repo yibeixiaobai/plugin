@@ -1,42 +1,34 @@
 export const COPY = {
   title: {
-    zh: '全能邮箱与权限中心',
-    en: 'Universal Mail & Permissions',
+    zh: '邮件',
+    en: 'Mail',
   },
   hint: {
-    zh: '支持 Gmail、Outlook、QQ、163、iCloud、飞书、企业微信及自定义 IMAP/SMTP，默认草稿优先保护。',
-    en: 'Supports Gmail, Outlook, QQ, 163, iCloud, Feishu, WeCom, and custom IMAP/SMTP with draft-first safety defaults.',
+    zh: '支持 Gmail、Outlook、QQ 邮箱、网易 163/126、iCloud、飞书、企业微信等常见邮箱，可在「设置 → 邮件」中管理。',
+    en: 'Supports Gmail, Outlook, QQ, 163/126, iCloud, Feishu, WeCom, and more. Manage in Settings → Mail.',
   },
   activation: {
     description: {
-      zh: '添加邮箱账户并在本地 Web 管理台配置三层精细化权限（默认「草稿助手」模式，外发与删除默认需要确认）。',
-      en: 'Add mail accounts and configure 3-layer fine-grained permissions in the local Web dashboard (Draft-First by default).',
+      zh: '前往「设置 → 邮件」添加你的邮箱，并按需要调整每项操作的允许、请求或禁止权限。',
+      en: 'Go to Settings → Mail to add your email account and choose Allow, Ask, or Deny for each action.',
     },
-  },
-  openDashboard: {
-    zh: '打开管理台',
-    en: 'Open Dashboard',
   },
   checkHealth: {
-    zh: '健康检测',
-    en: 'Health Check',
+    zh: '检查状态',
+    en: 'Check Status',
   },
   restart: {
-    zh: '重启服务',
-    en: 'Restart',
+    zh: '重新连接',
+    en: 'Reconnect',
   },
   notice: {
-    dashboardOpened: {
-      zh: '已启动本地安全管理台（127.0.0.1 随机端口 + 一次性 Token）',
-      en: 'Local dashboard started (127.0.0.1 ephemeral port + one-time token)',
-    },
     checked: {
-      zh: '已完成邮箱环境与账户健康检测',
-      en: 'Completed mail environment and account health check',
+      zh: '已完成邮箱状态检查',
+      en: 'Mail status check complete',
     },
     restarted: {
-      zh: '已重启邮箱 MCP 服务',
-      en: 'Restarted mail MCP server',
+      zh: '已重新连接邮件服务',
+      en: 'Mail service reconnected',
     },
   },
 }
