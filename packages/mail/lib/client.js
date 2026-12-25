@@ -11,7 +11,7 @@ window.__ModuleLoader__.load({
 
     const SETTINGS_NS = 'mail-mcp'
     const LOCALE_NS = 'settings.mail'
-    const inject = ['slots', 'configForms']
+    const inject = ['slots', 'configForms', 'remote', 'remote.connectorAccounts']
 
     const FEATURED_PROVIDERS = [
       { id: 'gmail', label: 'Gmail', color: '#EA4335', authMode: 'oauth2', oauthLoginLabel: '使用 Google 账号登录', helpUrl: 'https://myaccount.google.com/apppasswords', guide: '推荐直接登录 Google 账号；若改用应用专用密码，开启两步验证后生成 16 位密码填入。', host: 'imap.gmail.com', port: 993, smtpHost: 'smtp.gmail.com', smtpPort: 465 },
@@ -223,13 +223,16 @@ window.__ModuleLoader__.load({
         const handleOAuthLogin = async () => {
           if (selectedProvider.id === 'gmail') {
             try {
-              const remote = ctx.get?.('remote') || ctx.remote
-              const connectorRemote = remote?.connectorAccounts
+              const connectorRemote = ctx.remote?.connectorAccounts
+                || ctx.get?.('remote.connectorAccounts')
+                || ctx.get?.('remote')?.connectorAccounts
               if (connectorRemote && typeof connectorRemote.start === 'function') {
                 await connectorRemote.start('mail:local', 'google-login')
                 showToast('已打开 Google 登录授权页面，请在浏览器中完成确认')
                 return
               }
+              showToast('未检测到连接服务，请到「连接 → 邮件」点击 Google 登录授权')
+              return
             } catch (err) {
               showToast(`启动 Google 登录失败：${err?.message || err}`)
               return
