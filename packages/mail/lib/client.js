@@ -11,19 +11,19 @@ window.__ModuleLoader__.load({
 
     const SETTINGS_NS = 'mail-mcp'
     const LOCALE_NS = 'settings.mail'
-    const inject = ['slots', 'configForms', 'remote', 'remote.connectorAccounts']
+    const inject = ['slots', 'configForms']
 
     const FEATURED_PROVIDERS = [
-      { id: 'gmail', label: 'Gmail', color: '#EA4335', authMode: 'oauth2', oauthLoginLabel: '使用 Google 账号登录', helpUrl: 'https://myaccount.google.com/apppasswords', guide: '推荐直接登录 Google 账号；若改用应用专用密码，开启两步验证后生成 16 位密码填入。', host: 'imap.gmail.com', port: 993, smtpHost: 'smtp.gmail.com', smtpPort: 465 },
-      { id: 'outlook', label: 'Outlook', color: '#0078D4', authMode: 'oauth2', oauthLoginLabel: '使用 Microsoft 账号登录', helpUrl: 'https://account.microsoft.com/security', guide: '推荐直接登录 Microsoft 账号；也可在微软账号安全性中创建应用密码。', host: 'outlook.office365.com', port: 993, smtpHost: 'smtp-mail.outlook.com', smtpPort: 587 },
-      { id: 'qq', label: 'QQ 邮箱', color: '#12B7F5', authMode: 'password', helpUrl: 'https://mail.qq.com/', guide: 'QQ 邮箱 → 设置 → 账号 → 开启收发服务，生成 16 位授权码填入。', host: 'imap.qq.com', port: 993, smtpHost: 'smtp.qq.com', smtpPort: 465 },
-      { id: '163', label: '163 邮箱', color: '#D43C33', authMode: 'password', helpUrl: 'https://mail.163.com/', guide: '网易邮箱 → 设置 → 客户端服务 → 新增授权密码填入。', host: 'imap.163.com', port: 993, smtpHost: 'smtp.163.com', smtpPort: 465 },
-      { id: '126', label: '126 邮箱', color: '#00A870', authMode: 'password', helpUrl: 'https://mail.126.com/', guide: '126 邮箱 → 设置 → 客户端服务 → 新增授权密码填入。', host: 'imap.126.com', port: 993, smtpHost: 'smtp.126.com', smtpPort: 465 },
-      { id: 'icloud', label: 'iCloud', color: '#3478F6', authMode: 'password', helpUrl: 'https://account.apple.com/account/manage', guide: '前往 Apple 账号 → 登录与安全 → 生成「App 专用密码」填入。', host: 'imap.mail.me.com', port: 993, smtpHost: 'smtp.mail.me.com', smtpPort: 587 },
-      { id: 'feishu', label: '飞书邮箱', color: '#3370FF', authMode: 'password', helpUrl: 'https://mail.feishu.cn/', guide: '飞书邮箱 → 设置 → 第三方客户端登录 → 生成专用密码填入。', host: 'imap.feishu.cn', port: 993, smtpHost: 'smtp.feishu.cn', smtpPort: 465 },
-      { id: 'wecom', label: '企业微信', color: '#2B6CB0', authMode: 'password', helpUrl: 'https://exmail.qq.com/', guide: '企业微信邮箱 → 设置 → 客户端设置 → 生成专用密码填入。', host: 'imap.exmail.qq.com', port: 993, smtpHost: 'smtp.exmail.qq.com', smtpPort: 465 },
-      { id: 'aliyun', label: '阿里云', color: '#FF6A00', authMode: 'password', helpUrl: 'https://mail.aliyun.com/', guide: '阿里云邮箱 → 设置 → 账户与安全 → 生成客户端密码填入。', host: 'imap.aliyun.com', port: 993, smtpHost: 'smtp.aliyun.com', smtpPort: 465 },
-      { id: 'custom', label: '其他邮箱', color: '#64748B', authMode: 'password', helpUrl: '', guide: '输入邮箱地址和密码，并在下方「高级设置」中填写服务器信息。', host: '', port: 993, smtpHost: '', smtpPort: 465 },
+      { id: 'gmail', label: 'Gmail', color: '#EA4335', helpUrl: 'https://myaccount.google.com/apppasswords', guide: '开启 Google 两步验证后生成 16 位应用专用密码填入即可（免费、无限额）。', host: 'imap.gmail.com', port: 993, smtpHost: 'smtp.gmail.com', smtpPort: 465 },
+      { id: 'outlook', label: 'Outlook', color: '#0078D4', helpUrl: 'https://account.microsoft.com/security', guide: '登录微软账号 → 安全性 → 创建应用密码填入即可（免费、无限额）。', host: 'outlook.office365.com', port: 993, smtpHost: 'smtp-mail.outlook.com', smtpPort: 587 },
+      { id: 'qq', label: 'QQ 邮箱', color: '#12B7F5', helpUrl: 'https://mail.qq.com/', guide: 'QQ 邮箱 → 设置 → 账号 → 开启收发服务，生成 16 位授权码填入。', host: 'imap.qq.com', port: 993, smtpHost: 'smtp.qq.com', smtpPort: 465 },
+      { id: '163', label: '163 邮箱', color: '#D43C33', helpUrl: 'https://mail.163.com/', guide: '网易邮箱 → 设置 → 客户端服务 → 新增授权密码填入。', host: 'imap.163.com', port: 993, smtpHost: 'smtp.163.com', smtpPort: 465 },
+      { id: '126', label: '126 邮箱', color: '#00A870', helpUrl: 'https://mail.126.com/', guide: '126 邮箱 → 设置 → 客户端服务 → 新增授权密码填入。', host: 'imap.126.com', port: 993, smtpHost: 'smtp.126.com', smtpPort: 465 },
+      { id: 'icloud', label: 'iCloud', color: '#3478F6', helpUrl: 'https://account.apple.com/account/manage', guide: '前往 Apple 账号 → 登录与安全 → 生成「App 专用密码」填入。', host: 'imap.mail.me.com', port: 993, smtpHost: 'smtp.mail.me.com', smtpPort: 587 },
+      { id: 'feishu', label: '飞书邮箱', color: '#3370FF', helpUrl: 'https://mail.feishu.cn/', guide: '飞书邮箱 → 设置 → 第三方客户端登录 → 生成专用密码填入。', host: 'imap.feishu.cn', port: 993, smtpHost: 'smtp.feishu.cn', smtpPort: 465 },
+      { id: 'wecom', label: '企业微信', color: '#2B6CB0', helpUrl: 'https://exmail.qq.com/', guide: '企业微信邮箱 → 设置 → 客户端设置 → 生成专用密码填入。', host: 'imap.exmail.qq.com', port: 993, smtpHost: 'smtp.exmail.qq.com', smtpPort: 465 },
+      { id: 'aliyun', label: '阿里云', color: '#FF6A00', helpUrl: 'https://mail.aliyun.com/', guide: '阿里云邮箱 → 设置 → 账户与安全 → 生成客户端密码填入。', host: 'imap.aliyun.com', port: 993, smtpHost: 'smtp.aliyun.com', smtpPort: 465 },
+      { id: 'custom', label: '其他邮箱', color: '#64748B', helpUrl: '', guide: '输入邮箱地址和密码，并在下方「高级设置」中填写服务器信息。', host: '', port: 993, smtpHost: '', smtpPort: 465 },
     ]
 
     const PERMISSION_GROUPS = [
@@ -178,7 +178,6 @@ window.__ModuleLoader__.load({
         const [emailInput, setEmailInput] = React.useState('')
         const [secretInput, setSecretInput] = React.useState('')
         const [showAdvanced, setShowAdvanced] = React.useState(false)
-        const [usePasswordFallback, setUsePasswordFallback] = React.useState(false)
         const [advHost, setAdvHost] = React.useState('')
         const [advPort, setAdvPort] = React.useState('993')
         const [notice, setNotice] = React.useState('')
@@ -215,31 +214,8 @@ window.__ModuleLoader__.load({
 
         const handlePickProvider = (p) => {
           setSelectedProvider(p)
-          setUsePasswordFallback(false)
           setAdvHost(p.host || '')
           setAdvPort(String(p.port || 993))
-        }
-
-        const handleOAuthLogin = async () => {
-          if (selectedProvider.id === 'gmail') {
-            try {
-              const connectorRemote = ctx.remote?.connectorAccounts
-                || ctx.get?.('remote.connectorAccounts')
-                || ctx.get?.('remote')?.connectorAccounts
-              if (connectorRemote && typeof connectorRemote.start === 'function') {
-                await connectorRemote.start('mail:local', 'google-login')
-                showToast('已打开 Google 登录授权页面，请在浏览器中完成确认')
-                return
-              }
-              showToast('未检测到连接服务，请到「连接 → 邮件」点击 Google 登录授权')
-              return
-            } catch (err) {
-              showToast(`启动 Google 登录失败：${err?.message || err}`)
-              return
-            }
-          }
-          const providerName = selectedProvider.id === 'gmail' ? 'Google' : 'Microsoft'
-          showToast(`当前环境未启用 ${providerName} 一键登录，请点「改用应用专用密码」`)
         }
 
         const handleAddAccount = async () => {
@@ -254,8 +230,7 @@ window.__ModuleLoader__.load({
             email,
             providerId: selectedProvider.id,
             providerLabel: selectedProvider.label,
-            authMode: selectedProvider.authMode,
-            grantedScopes: selectedProvider.authMode === 'oauth2' ? ['read', 'draft', 'send'] : [],
+            authMode: 'password',
             enabled: true,
             host: advHost || selectedProvider.host,
             port: Number(advPort || selectedProvider.port || 993),
@@ -311,31 +286,6 @@ window.__ModuleLoader__.load({
 
         const handleAddPermission = (capKey) => {
           if (!activeAccount) return
-          const neededScope = activeAccount.authMode === 'oauth2'
-            ? OAUTH_SCOPES[activeAccount.providerId]?.[capKey]
-            : null
-          const granted = activeAccount.grantedScopes || []
-          if (neededScope && !granted.includes(neededScope)) {
-            const ok = typeof window !== 'undefined'
-              ? window.confirm(`「${activeAccount.email}」需要先补充授权（${neededScope}）才能开启此功能。完成后将默认设为「请求」，是否继续模拟解锁？`)
-              : true
-            if (!ok) return
-            const updatedAccounts = data.accounts.map(a => (
-              a.id === activeAccount.id
-                ? { ...a, grantedScopes: [...granted, neededScope] }
-                : a
-            ))
-            persist({
-              ...data,
-              accounts: updatedAccounts,
-              permissions: {
-                ...data.permissions,
-                [activeAccount.id]: { ...currentPerms, [capKey]: 'ask' },
-              },
-            })
-            showToast('已补充授权并设为「请求」')
-            return
-          }
           handleSetPerm(capKey, 'ask')
           showToast('已添加，默认设为「请求」')
         }
@@ -430,42 +380,21 @@ window.__ModuleLoader__.load({
                         }),
                       ],
                     }),
-                    (selectedProvider.authMode !== 'oauth2' || usePasswordFallback)
-                      ? jsx.jsxs('label', {
-                          className: 'wm_field',
-                          children: [
-                            jsx.jsx('span', { children: '授权码 / 专用密码' }),
-                            jsx.jsx('input', {
-                              type: 'password',
-                              className: 'wm_input',
-                              placeholder: '安全保存，不会明文显示',
-                              value: secretInput,
-                              onChange: e => setSecretInput(e.target.value),
-                            }),
-                          ],
-                        })
-                      : null,
-                  ],
-                }),
-                (selectedProvider.authMode === 'oauth2' && !usePasswordFallback)
-                  ? jsx.jsxs('div', {
-                      className: 'wm_oauth_actions',
+                    jsx.jsxs('label', {
+                      className: 'wm_field',
                       children: [
-                        jsx.jsx('button', {
-                          type: 'button',
-                          className: 'wm_primary_btn',
-                          onClick: handleOAuthLogin,
-                          children: selectedProvider.oauthLoginLabel || '登录并授权',
-                        }),
-                        jsx.jsx('button', {
-                          type: 'button',
-                          className: 'wm_text_btn',
-                          onClick: () => setUsePasswordFallback(true),
-                          children: '改用应用专用密码',
+                        jsx.jsx('span', { children: '授权码 / 专用密码' }),
+                        jsx.jsx('input', {
+                          type: 'password',
+                          className: 'wm_input',
+                          placeholder: '安全保存，不会明文显示',
+                          value: secretInput,
+                          onChange: e => setSecretInput(e.target.value),
                         }),
                       ],
-                    })
-                  : null,
+                    }),
+                  ],
+                }),
                 jsx.jsxs('div', {
                   className: 'wm_adv_toggle',
                   children: [
