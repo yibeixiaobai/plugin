@@ -16,6 +16,8 @@ importers:
 
   packages/atlassian: {}
 
+  packages/blender-bridge: {}
+
   packages/build-mobile-apps: {}
 
   packages/build-web-apps: {}
@@ -33,6 +35,8 @@ importers:
   packages/github: {}
 
   packages/huggingface: {}
+
+  packages/jianying-bridge: {}
 
   packages/linear: {}
 
@@ -57,6 +61,8 @@ importers:
   packages/playwright: {}
 
   packages/posthog: {}
+
+  packages/resolve-bridge: {}
 
   packages/sentry: {}
 
