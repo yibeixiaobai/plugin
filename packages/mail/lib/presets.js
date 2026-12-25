@@ -8,11 +8,13 @@ export const PROVIDER_PRESETS = Object.freeze([
     domains: ['gmail.com', 'googlemail.com'],
     preferredAdapter: 'gmail',
     authModes: ['oauth2', 'password'],
+    oauthLoginLabel: { zh: '使用 Google 账号登录', en: 'Sign in with Google' },
+    helpUrl: 'https://myaccount.google.com/apppasswords',
     imap: { host: 'imap.gmail.com', port: 993, secure: true },
     smtp: { host: 'smtp.gmail.com', port: 465, secure: true },
     guide: {
-      zh: '在 Google 账号开启「两步验证」后生成 16 位应用专用密码即可添加。',
-      en: 'Enable 2-Step Verification in your Google Account and generate a 16-character App Password.',
+      zh: '推荐直接点击「使用 Google 账号登录」；若使用应用专用密码，开启两步验证后生成 16 位密码即可。',
+      en: 'Recommended: Sign in with Google. For app passwords, enable 2-Step Verification and generate a 16-char password.',
     },
   },
   {
@@ -24,11 +26,13 @@ export const PROVIDER_PRESETS = Object.freeze([
     domains: ['outlook.com', 'hotmail.com', 'live.com', 'msn.com', 'outlook.cn'],
     preferredAdapter: 'graph',
     authModes: ['oauth2', 'password'],
+    oauthLoginLabel: { zh: '使用 Microsoft 账号登录', en: 'Sign in with Microsoft' },
+    helpUrl: 'https://account.microsoft.com/security',
     imap: { host: 'outlook.office365.com', port: 993, secure: true },
     smtp: { host: 'smtp-mail.outlook.com', port: 587, secure: false, requireTLS: true },
     guide: {
-      zh: '登录微软账号 → 安全性 → 创建应用密码（或使用授权登录）。',
-      en: 'Sign in to Microsoft Account → Security → Create an app password (or use OAuth2).',
+      zh: '推荐直接点击「使用 Microsoft 账号登录」；也可在微软账号安全性中创建应用密码。',
+      en: 'Recommended: Sign in with Microsoft, or create an app password in Microsoft Account security.',
     },
   },
   {
@@ -40,6 +44,7 @@ export const PROVIDER_PRESETS = Object.freeze([
     domains: ['qq.com', 'foxmail.com'],
     preferredAdapter: 'imap-smtp',
     authModes: ['password'],
+    helpUrl: 'https://mail.qq.com/',
     imap: { host: 'imap.qq.com', port: 993, secure: true },
     smtp: { host: 'smtp.qq.com', port: 465, secure: true },
     guide: {
@@ -56,6 +61,7 @@ export const PROVIDER_PRESETS = Object.freeze([
     domains: ['163.com'],
     preferredAdapter: 'imap-smtp',
     authModes: ['password'],
+    helpUrl: 'https://mail.163.com/',
     imap: { host: 'imap.163.com', port: 993, secure: true },
     smtp: { host: 'smtp.163.com', port: 465, secure: true },
     guide: {
@@ -72,6 +78,7 @@ export const PROVIDER_PRESETS = Object.freeze([
     domains: ['126.com'],
     preferredAdapter: 'imap-smtp',
     authModes: ['password'],
+    helpUrl: 'https://mail.126.com/',
     imap: { host: 'imap.126.com', port: 993, secure: true },
     smtp: { host: 'smtp.126.com', port: 465, secure: true },
     guide: {
@@ -88,11 +95,12 @@ export const PROVIDER_PRESETS = Object.freeze([
     domains: ['icloud.com', 'me.com', 'mac.com'],
     preferredAdapter: 'imap-smtp',
     authModes: ['password'],
+    helpUrl: 'https://account.apple.com/account/manage',
     imap: { host: 'imap.mail.me.com', port: 993, secure: true },
     smtp: { host: 'smtp.mail.me.com', port: 587, secure: false, requireTLS: true },
     guide: {
-      zh: '前往 account.apple.com → 登录与安全 → 生成「App 专用密码」填入。',
-      en: 'Go to account.apple.com → Sign-In and Security → Generate an App-Specific Password.',
+      zh: '前往 Apple 账号 → 登录与安全 → 生成「App 专用密码」填入。',
+      en: 'Go to Apple Account → Sign-In and Security → Generate an App-Specific Password.',
     },
   },
   {
@@ -104,6 +112,7 @@ export const PROVIDER_PRESETS = Object.freeze([
     domains: ['feishu.cn'],
     preferredAdapter: 'imap-smtp',
     authModes: ['password'],
+    helpUrl: 'https://mail.feishu.cn/',
     imap: { host: 'imap.feishu.cn', port: 993, secure: true },
     smtp: { host: 'smtp.feishu.cn', port: 465, secure: true },
     guide: {
@@ -120,6 +129,7 @@ export const PROVIDER_PRESETS = Object.freeze([
     domains: ['exmail.qq.com'],
     preferredAdapter: 'imap-smtp',
     authModes: ['password'],
+    helpUrl: 'https://exmail.qq.com/',
     imap: { host: 'imap.exmail.qq.com', port: 993, secure: true },
     smtp: { host: 'smtp.exmail.qq.com', port: 465, secure: true },
     guide: {
@@ -136,6 +146,7 @@ export const PROVIDER_PRESETS = Object.freeze([
     domains: ['aliyun.com'],
     preferredAdapter: 'imap-smtp',
     authModes: ['password'],
+    helpUrl: 'https://mail.aliyun.com/',
     imap: { host: 'imap.aliyun.com', port: 993, secure: true },
     smtp: { host: 'smtp.aliyun.com', port: 465, secure: true },
     guide: {
@@ -152,6 +163,7 @@ export const PROVIDER_PRESETS = Object.freeze([
     domains: ['yeah.net'],
     preferredAdapter: 'imap-smtp',
     authModes: ['password'],
+    helpUrl: 'https://mail.yeah.net/',
     imap: { host: 'imap.yeah.net', port: 993, secure: true },
     smtp: { host: 'smtp.yeah.net', port: 465, secure: true },
     guide: {
@@ -168,6 +180,7 @@ export const PROVIDER_PRESETS = Object.freeze([
     domains: ['fastmail.com', 'fastmail.fm'],
     preferredAdapter: 'imap-smtp',
     authModes: ['password'],
+    helpUrl: 'https://app.fastmail.com/settings/security/tokens',
     imap: { host: 'imap.fastmail.com', port: 993, secure: true },
     smtp: { host: 'smtp.fastmail.com', port: 465, secure: true },
     guide: {
@@ -184,6 +197,7 @@ export const PROVIDER_PRESETS = Object.freeze([
     domains: ['yahoo.com', 'yahoo.co.jp', 'ymail.com'],
     preferredAdapter: 'imap-smtp',
     authModes: ['password'],
+    helpUrl: 'https://login.yahoo.com/account/security',
     imap: { host: 'imap.mail.yahoo.com', port: 993, secure: true },
     smtp: { host: 'smtp.mail.yahoo.com', port: 465, secure: true },
     guide: {
@@ -200,6 +214,7 @@ export const PROVIDER_PRESETS = Object.freeze([
     domains: ['zoho.com', 'zohomail.com', 'zoho.com.cn'],
     preferredAdapter: 'imap-smtp',
     authModes: ['password'],
+    helpUrl: 'https://accounts.zoho.com/home#security/security_pwd',
     imap: { host: 'imap.zoho.com', port: 993, secure: true },
     smtp: { host: 'smtp.zoho.com', port: 465, secure: true },
     guide: {
@@ -216,6 +231,7 @@ export const PROVIDER_PRESETS = Object.freeze([
     domains: ['sina.com', 'sina.cn'],
     preferredAdapter: 'imap-smtp',
     authModes: ['password'],
+    helpUrl: 'https://mail.sina.com.cn/',
     imap: { host: 'imap.sina.com', port: 993, secure: true },
     smtp: { host: 'smtp.sina.com', port: 465, secure: true },
     guide: {
@@ -232,6 +248,7 @@ export const PROVIDER_PRESETS = Object.freeze([
     domains: [],
     preferredAdapter: 'imap-smtp',
     authModes: ['password', 'oauth2'],
+    helpUrl: '',
     imap: { host: '', port: 993, secure: true },
     smtp: { host: '', port: 465, secure: true },
     guide: {
