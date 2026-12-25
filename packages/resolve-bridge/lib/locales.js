@@ -1,7 +1,7 @@
 export const COPY = {
   title: {
-    zh: '达芬奇 Resolve 本地桥接',
-    en: 'DaVinci Resolve Local Bridge',
+    zh: '达芬奇 Resolve',
+    en: 'DaVinci Resolve',
   },
   hint: {
     zh: '支持 Studio 外部脚本直连与 Fusion Utility File IPC 双通道自适应。',

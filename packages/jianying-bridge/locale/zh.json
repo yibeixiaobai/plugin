@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "剪映 / CapCut 桥接",
+    "title": "剪映 / CapCut",
     "description": "跨平台剪映 / CapCut 离线草稿自动化插件：轻量 CLI + MCP 双模式，结合开源 pyJianYingDraft / pyCapCut 与本地草稿校验/备份/模板克隆，无需客户端常驻。"
   },
   "plugins": {
@@ -9,7 +9,7 @@
       "description": "提供剪映草稿生成、字幕导入、模板批量混剪与备份安全规范指导。"
     },
     "jianying-bridge-mcp": {
-      "title": "剪映 / CapCut MCP 与桥接",
+      "title": "剪映 / CapCut MCP",
       "description": "内置本地 stdio MCP 服务，支持离线读写国内剪映与国际版 CapCut 本地草稿。"
     }
   }

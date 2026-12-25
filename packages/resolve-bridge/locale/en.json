@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "DaVinci Resolve Bridge",
+    "title": "DaVinci Resolve",
     "description": "Cross-platform DaVinci Resolve automation plugin with dual CLI + MCP modes, adaptive Studio Python API + Fusion Scripts File IPC bridge, workflow tools, and safety guardrails."
   },
   "plugins": {
@@ -9,7 +9,7 @@
       "description": "Workflow guidance for DaVinci Resolve editing, color grading, still verification, and safe scripting."
     },
     "resolve-bridge-mcp": {
-      "title": "DaVinci Resolve MCP & Bridge",
+      "title": "DaVinci Resolve MCP",
       "description": "Local stdio MCP server bridging DaVinci Resolve via Python Scripting API or Fusion Scripts File IPC."
     }
   }

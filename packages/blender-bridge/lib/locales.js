@@ -1,7 +1,7 @@
 export const COPY = {
   title: {
-    zh: 'Blender 本地桥接',
-    en: 'Blender Local Bridge',
+    zh: 'Blender',
+    en: 'Blender',
   },
   hint: {
     zh: '通过本地 TCP Socket（默认 127.0.0.1:9876）连接 Blender Add-on，兼容开源 mcp-for-blender 协议。',

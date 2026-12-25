@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Blender Bridge",
+    "title": "Blender",
     "description": "Cross-platform Blender 3D automation plugin with dual CLI + MCP modes, TCP Socket Add-on bridge (mcp-for-blender protocol compatible), workflow tools, and safety guardrails."
   },
   "plugins": {
@@ -9,7 +9,7 @@
       "description": "Workflow guidance for Blender scene setup, materials, lighting, viewport verification, and safe bpy scripting."
     },
     "blender-bridge-mcp": {
-      "title": "Blender MCP & Bridge",
+      "title": "Blender MCP",
       "description": "Local stdio MCP server connecting to the Blender Add-on over TCP Socket (default 127.0.0.1:9876)."
     }
   }

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Jianying / CapCut Bridge",
+    "title": "Jianying / CapCut",
     "description": "Cross-platform offline draft automation plugin for Jianying / CapCut with dual CLI + MCP modes, pyJianYingDraft / pyCapCut integration, draft validation, backup, and template cloning."
   },
   "plugins": {
@@ -9,7 +9,7 @@
       "description": "Workflow guidance for offline draft generation, SRT subtitles, template cloning, and safe backups."
     },
     "jianying-bridge-mcp": {
-      "title": "Jianying / CapCut MCP & Bridge",
+      "title": "Jianying / CapCut MCP",
       "description": "Local stdio MCP server for reading, backing up, and generating Jianying and CapCut drafts."
     }
   }

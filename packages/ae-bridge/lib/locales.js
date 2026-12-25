@@ -1,7 +1,7 @@
 export const COPY = {
   title: {
-    zh: 'After Effects 本地桥接',
-    en: 'After Effects Local Bridge',
+    zh: 'After Effects',
+    en: 'After Effects',
   },
   hint: {
     zh: '默认通过零签名 File IPC 连接本地 AE；安装可选 CEP 扩展后自动切换为低延迟 HTTP 通道。',

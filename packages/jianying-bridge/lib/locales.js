@@ -1,7 +1,7 @@
 export const COPY = {
   title: {
-    zh: '剪映 / CapCut 离线桥接',
-    en: 'Jianying / CapCut Draft Bridge',
+    zh: '剪映 / CapCut',
+    en: 'Jianying / CapCut',
   },
   hint: {
     zh: '离线读写本地剪映/CapCut 草稿（无需打开客户端），并可结合 pyJianYingDraft / pyCapCut 生成多轨草稿。',
