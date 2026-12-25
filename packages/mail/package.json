@@ -1,7 +1,7 @@
 {
   "name": "@winkoo-market/mail",
   "description": "Mail plugin for Winkoo: add Gmail, Outlook, QQ, 163, iCloud, Feishu, WeCom, Aliyun, or custom email accounts directly in Settings with granular Allow / Ask / Deny permissions.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "module",
   "icon": "./icon.svg",
   "license": "MIT",
@@ -29,6 +29,7 @@
     "winkoo"
   ],
   "exports": {
+    ".": "./lib/index.js",
     "./mcp": "./lib/mcp.js",
     "./skills": "./lib/skills.js",
     "./client": "./lib/client.js",
@@ -65,7 +66,10 @@
       "category": "productivity"
     },
     "client": {
-      "platform": "web"
+      "platform": "web",
+      "inject": [
+        "@winkoo/client-ui-settings"
+      ]
     }
   }
 }

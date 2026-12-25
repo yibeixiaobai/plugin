@@ -4,6 +4,10 @@
     "description": "在设置页中轻松添加和管理多个邮箱，按操作逐项设置允许、请求确认或禁止。"
   },
   "plugins": {
+    "mail-ui": {
+      "title": "邮件设置页",
+      "description": "在 Winkoo 设置页中提供「邮件」管理界面。"
+    },
     "mail-skills": {
       "title": "邮件助手指引",
       "description": "帮助 AI 安全地查看邮件、起草回复，并在发信或删除前征得你的同意。"

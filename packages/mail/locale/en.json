@@ -4,6 +4,10 @@
     "description": "Add and manage multiple email accounts in Settings with per-action Allow, Ask, or Deny permissions."
   },
   "plugins": {
+    "mail-ui": {
+      "title": "Mail Settings Page",
+      "description": "Adds the Mail section to Winkoo Settings."
+    },
     "mail-skills": {
       "title": "Mail Workflow Guidance",
       "description": "Helps AI safely read mail, draft replies, and ask before sending or deleting."
