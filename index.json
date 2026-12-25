@@ -64,12 +64,222 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798190367,
+          "publishTimestamp": 1798190761,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f337b88e97749b2576b753f2a01b98bb48bac55d",
+            "commit": "149d09f7f07043bfef754fb877eb16e24762b208",
             "path": "packages/ae-bridge"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@winkoo-market/amap",
+      "title": {
+        "en": "AMap (Gaode)",
+        "zh": "高德地图"
+      },
+      "description": {
+        "en": "Query geocoding, POI search, weather, and route planning via the official AMap Streamable HTTP MCP server.",
+        "zh": "通过高德开放平台官方 Streamable HTTP MCP 服务器进行地址解析、POI 搜索、天气查询与路线规划。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkFNYXAiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDA5MUZGIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzAwNTZENiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iNiIgeT0iNiIgd2lkdGg9IjExNiIgaGVpZ2h0PSIxMTYiIHJ4PSIyOCIgZmlsbD0idXJsKCNiZykiLz4KICA8cGF0aCBkPSJNNjQgMjZjLTE3IDAtMzAgMTMtMzAgMzAgMCAyMSAzMCA0OCAzMCA0OHMzMC0yNyAzMC00OGMwLTE3LTEzLTMwLTMwLTMwem0wIDQxYTExIDExIDAgMSAxIDAtMjIgMTEgMTEgMCAwIDEgMCAyMnoiIGZpbGw9IiNmZmYiLz4KPC9zdmc+Cg==",
+      "author": "AMap / AutoNavi",
+      "homepage": "https://lbs.amap.com/api/mcp-server/gettingstarted",
+      "repository": {
+        "url": "https://github.com/yibeixiaobai/plugin",
+        "directory": "packages/amap"
+      },
+      "metadata": {
+        "category": "productivity",
+        "keywords": [
+          "amap",
+          "gaode",
+          "maps",
+          "routing",
+          "poi",
+          "geocoding",
+          "weather",
+          "mcp"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798190761,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/yibeixiaobai/plugin",
+            "commit": "149d09f7f07043bfef754fb877eb16e24762b208",
+            "path": "packages/amap"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@winkoo-market/atlassian",
+      "title": {
+        "en": "Atlassian",
+        "zh": "Atlassian (Jira / Confluence)"
+      },
+      "description": {
+        "en": "Connect Jira, Confluence, and Bitbucket workflows via the official Atlassian remote MCP server.",
+        "zh": "通过官方 Atlassian 远程 MCP 服务器连接 Jira、Confluence 与 Bitbucket 协作流程。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkF0bGFzc2lhbiI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwMDUyQ0MiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMjY4NEZGIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSI2IiB5PSI2IiB3aWR0aD0iMTE2IiBoZWlnaHQ9IjExNiIgcng9IjI4IiBmaWxsPSJ1cmwoI2JnKSIvPgogIDxwYXRoIGQ9Ik00MyA2MGMtMi0yLTYtMS03IDJMMjUgODljLTEgMyAxIDYgNCA2aDI0YzIgMCA0LTEgNS0zIDUtMTAgMi0yMy0xNS0zMnptMjUtMzJjLTUgOC05IDE4LTUgMjlsMTUgMzVjMSAyIDMgMyA1IDNoMjBjMyAwIDUtMyA0LTZMNzQgMjhjLTEtMy01LTMtNiAweiIgZmlsbD0iI2ZmZiIvPgo8L3N2Zz4K",
+      "author": "Atlassian",
+      "homepage": "https://support.atlassian.com/atlassian-rovo-mcp-server/",
+      "repository": {
+        "url": "https://github.com/yibeixiaobai/plugin",
+        "directory": "packages/atlassian"
+      },
+      "metadata": {
+        "category": "dev-tools",
+        "keywords": [
+          "atlassian",
+          "jira",
+          "confluence",
+          "bitbucket",
+          "tickets",
+          "wiki",
+          "mcp"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798190761,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/yibeixiaobai/plugin",
+            "commit": "149d09f7f07043bfef754fb877eb16e24762b208",
+            "path": "packages/atlassian"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@winkoo-market/build-mobile-apps",
+      "title": {
+        "en": "Build Mobile & Desktop Apps",
+        "zh": "移动端与桌面端开发技能包"
+      },
+      "description": {
+        "en": "Curated agent skills for React Native / Expo, iOS SwiftUI, and macOS app architecture, debugging, and release workflows.",
+        "zh": "涵盖 React Native / Expo、iOS SwiftUI 与 macOS 应用开发、调试及打包发布的智能体技能包。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkJ1aWxkIE1vYmlsZSBBcHBzIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzBFQTVFOSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM0RjQ2RTUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxMTYiIGhlaWdodD0iMTE2IiByeD0iMjgiIGZpbGw9InVybCgjYmcpIi8+CiAgPHJlY3QgeD0iNDIiIHk9IjIyIiB3aWR0aD0iNDQiIGhlaWdodD0iODQiIHJ4PSIxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjciLz48cGF0aCBkPSJNNTYgMzRoMTZNNTggOTJoMTIiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==",
+      "author": "Winkoo Community",
+      "homepage": "https://github.com/yibeixiaobai/plugin/tree/main/packages/build-mobile-apps",
+      "repository": {
+        "url": "https://github.com/yibeixiaobai/plugin",
+        "directory": "packages/build-mobile-apps"
+      },
+      "metadata": {
+        "category": "ai",
+        "keywords": [
+          "mobile",
+          "expo",
+          "react-native",
+          "ios",
+          "swiftui",
+          "macos",
+          "skills"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798190761,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/yibeixiaobai/plugin",
+            "commit": "149d09f7f07043bfef754fb877eb16e24762b208",
+            "path": "packages/build-mobile-apps"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@winkoo-market/build-web-apps",
+      "title": {
+        "en": "Build Web Apps",
+        "zh": "全栈 Web 开发技能包"
+      },
+      "description": {
+        "en": "Curated agent skills for full-stack web architecture, modern CSS/UI, Core Web Vitals, and security best practices.",
+        "zh": "面向全栈 Web 开发的智能体技能包，涵盖架构设计、现代 CSS/UI、性能优化与安全检查。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkJ1aWxkIFdlYiBBcHBzIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzI1NjNFQiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM3QzNBRUQiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxMTYiIGhlaWdodD0iMTE2IiByeD0iMjgiIGZpbGw9InVybCgjYmcpIi8+CiAgPHJlY3QgeD0iMjQiIHk9IjMwIiB3aWR0aD0iODAiIGhlaWdodD0iNjgiIHJ4PSIxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjciLz48cGF0aCBkPSJNMjQgNDhoODBNNDggNjRsLTggOCA4IDhNODAgNjRsOCA4LTggOE02OCA2MGwtOCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K",
+      "author": "Winkoo Community",
+      "homepage": "https://github.com/yibeixiaobai/plugin/tree/main/packages/build-web-apps",
+      "repository": {
+        "url": "https://github.com/yibeixiaobai/plugin",
+        "directory": "packages/build-web-apps"
+      },
+      "metadata": {
+        "category": "ai",
+        "keywords": [
+          "web",
+          "frontend",
+          "fullstack",
+          "css",
+          "cwv",
+          "security",
+          "skills"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798190761,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/yibeixiaobai/plugin",
+            "commit": "149d09f7f07043bfef754fb877eb16e24762b208",
+            "path": "packages/build-web-apps"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@winkoo-market/canva",
+      "title": {
+        "en": "Canva",
+        "zh": "Canva"
+      },
+      "description": {
+        "en": "Search, create, resize, comment on, and export Canva designs via the official Canva MCP server.",
+        "zh": "通过官方 Canva MCP 服务器检索、创建、调整尺寸与导出设计稿。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNhbnZhIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzAwQzRDQyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM3RDJBRTgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxMTYiIGhlaWdodD0iMTE2IiByeD0iMjgiIGZpbGw9InVybCgjYmcpIi8+CiAgPHBhdGggZD0iTTg0IDQ0Yy02LTYtMTQtOS0yMi05LTE3IDAtMjkgMTMtMjkgMjlzMTIgMjkgMjkgMjljOSAwIDE4LTQgMjQtMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=",
+      "author": "Canva",
+      "homepage": "https://www.canva.dev/docs/connect/mcp/",
+      "repository": {
+        "url": "https://github.com/yibeixiaobai/plugin",
+        "directory": "packages/canva"
+      },
+      "metadata": {
+        "category": "productivity",
+        "keywords": [
+          "canva",
+          "design",
+          "graphics",
+          "presentations",
+          "brand-kit",
+          "mcp"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798190761,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/yibeixiaobai/plugin",
+            "commit": "149d09f7f07043bfef754fb877eb16e24762b208",
+            "path": "packages/canva"
           }
         }
       ]
@@ -109,12 +319,137 @@
       "versions": [
         {
           "version": "1.0.5",
-          "publishTimestamp": 1798190367,
+          "publishTimestamp": 1798190761,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f337b88e97749b2576b753f2a01b98bb48bac55d",
+            "commit": "149d09f7f07043bfef754fb877eb16e24762b208",
             "path": "packages/cloudflare"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@winkoo-market/context7",
+      "title": {
+        "en": "Context7",
+        "zh": "Context7"
+      },
+      "description": {
+        "en": "Fetch up-to-date, version-specific library documentation and code examples directly through Context7 MCP.",
+        "zh": "通过 Context7 MCP 实时查询最新版本的技术库官方文档与代码示例。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNvbnRleHQ3Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzA1OTY2OSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwNjRFM0IiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxMTYiIGhlaWdodD0iMTE2IiByeD0iMjgiIGZpbGw9InVybCgjYmcpIi8+CiAgPHJlY3QgeD0iMzAiIHk9IjI4IiB3aWR0aD0iNjgiIGhlaWdodD0iNzIiIHJ4PSIxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjciLz48cGF0aCBkPSJNNDYgNDhoMzZNNDYgNjRoMjZNNDYgODBoMTgiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI4NCIgY3k9IjgwIiByPSI2IiBmaWxsPSIjNkVFN0I3Ii8+Cjwvc3ZnPgo=",
+      "author": "Upstash / Context7",
+      "homepage": "https://context7.com/docs",
+      "repository": {
+        "url": "https://github.com/yibeixiaobai/plugin",
+        "directory": "packages/context7"
+      },
+      "metadata": {
+        "category": "dev-tools",
+        "keywords": [
+          "context7",
+          "docs",
+          "documentation",
+          "libraries",
+          "api-reference",
+          "mcp"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798190761,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/yibeixiaobai/plugin",
+            "commit": "149d09f7f07043bfef754fb877eb16e24762b208",
+            "path": "packages/context7"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@winkoo-market/feishu",
+      "title": {
+        "en": "Feishu / Lark",
+        "zh": "飞书 / Lark"
+      },
+      "description": {
+        "en": "Connect Feishu/Lark docs, wiki, IM, calendar, and bitable via the official @larksuiteoapi/lark-mcp stdio server.",
+        "zh": "通过飞书官方 @larksuiteoapi/lark-mcp 本地服务连接文档、知识库、消息、日历与多维表格。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkZlaXNodSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMzMzcwRkYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMDBENkI5Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSI2IiB5PSI2IiB3aWR0aD0iMTE2IiBoZWlnaHQ9IjExNiIgcng9IjI4IiBmaWxsPSJ1cmwoI2JnKSIvPgogIDxwYXRoIGQ9Ik0zMCA0MmwzMiAxNiAzNi0yMi0xOCA1Mi0yNC0xMi0yNiAxNlY0MnoiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC45NSIvPgo8L3N2Zz4K",
+      "author": "Feishu / Lark",
+      "homepage": "https://github.com/larksuite/lark-openapi-mcp",
+      "repository": {
+        "url": "https://github.com/yibeixiaobai/plugin",
+        "directory": "packages/feishu"
+      },
+      "metadata": {
+        "category": "productivity",
+        "keywords": [
+          "feishu",
+          "lark",
+          "docs",
+          "wiki",
+          "calendar",
+          "bitable",
+          "im",
+          "mcp"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798190761,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/yibeixiaobai/plugin",
+            "commit": "149d09f7f07043bfef754fb877eb16e24762b208",
+            "path": "packages/feishu"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@winkoo-market/figma",
+      "title": {
+        "en": "Figma",
+        "zh": "Figma"
+      },
+      "description": {
+        "en": "Bridge Figma designs to production code with Dev Mode context, design tokens, and the official Figma MCP server.",
+        "zh": "通过官方 Figma MCP 服务器读取设计稿、变量与 Dev Mode 上下文，辅助高保真设计转代码。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkZpZ21hIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzFFMUUxRSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMyQzJDMzQiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxMTYiIGhlaWdodD0iMTE2IiByeD0iMjgiIGZpbGw9InVybCgjYmcpIi8+CiAgPHJlY3QgeD0iNDIiIHk9IjI0IiB3aWR0aD0iMjIiIGhlaWdodD0iMjYiIHJ4PSIxMSIgZmlsbD0iI0YyNEUxRSIvPjxyZWN0IHg9IjY0IiB5PSIyNCIgd2lkdGg9IjIyIiBoZWlnaHQ9IjI2IiByeD0iMTEiIGZpbGw9IiNGRjcyNjIiLz48cmVjdCB4PSI0MiIgeT0iNTAiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyNiIgcng9IjExIiBmaWxsPSIjQTI1OUZGIi8+PGNpcmNsZSBjeD0iNzUiIGN5PSI2MyIgcj0iMTMiIGZpbGw9IiMxQUJDRkUiLz48cGF0aCBkPSJNNTMgNzZoMTF2MTNhMTEgMTEgMCAxIDEtMTEtMTN6IiBmaWxsPSIjMEFDRjgzIi8+Cjwvc3ZnPgo=",
+      "author": "Figma",
+      "homepage": "https://developers.figma.com/docs/figma-mcp-server/",
+      "repository": {
+        "url": "https://github.com/yibeixiaobai/plugin",
+        "directory": "packages/figma"
+      },
+      "metadata": {
+        "category": "dev-tools",
+        "keywords": [
+          "figma",
+          "design",
+          "ui",
+          "design-tokens",
+          "code-connect",
+          "mcp"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798190761,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/yibeixiaobai/plugin",
+            "commit": "149d09f7f07043bfef754fb877eb16e24762b208",
+            "path": "packages/figma"
           }
         }
       ]
@@ -151,12 +486,96 @@
       "versions": [
         {
           "version": "1.0.2",
-          "publishTimestamp": 1798190367,
+          "publishTimestamp": 1798190761,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f337b88e97749b2576b753f2a01b98bb48bac55d",
+            "commit": "149d09f7f07043bfef754fb877eb16e24762b208",
             "path": "packages/github"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@winkoo-market/huggingface",
+      "title": {
+        "en": "Hugging Face",
+        "zh": "Hugging Face"
+      },
+      "description": {
+        "en": "Search models, datasets, Spaces, papers, and docs via the official Hugging Face MCP server.",
+        "zh": "通过官方 Hugging Face MCP 服务器检索模型、数据集、Spaces 与论文资源。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ikh1Z2dpbmcgRmFjZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNGRkQyMUUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjRjU5RTBCIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSI2IiB5PSI2IiB3aWR0aD0iMTE2IiBoZWlnaHQ9IjExNiIgcng9IjI4IiBmaWxsPSJ1cmwoI2JnKSIvPgogIDxjaXJjbGUgY3g9IjY0IiBjeT0iNjQiIHI9IjM0IiBmaWxsPSIjMUYyOTM3Ii8+PGNpcmNsZSBjeD0iNTIiIGN5PSI1NyIgcj0iNSIgZmlsbD0iI0ZGRDIxRSIvPjxjaXJjbGUgY3g9Ijc2IiBjeT0iNTciIHI9IjUiIGZpbGw9IiNGRkQyMUUiLz48cGF0aCBkPSJNNDggNzNjNSA4IDI3IDggMzIgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZEMjFFIiBzdHJva2Utd2lkdGg9IjUuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=",
+      "author": "Hugging Face",
+      "homepage": "https://huggingface.co/docs/hub/en/mcp",
+      "repository": {
+        "url": "https://github.com/yibeixiaobai/plugin",
+        "directory": "packages/huggingface"
+      },
+      "metadata": {
+        "category": "ai",
+        "keywords": [
+          "huggingface",
+          "ai",
+          "models",
+          "datasets",
+          "spaces",
+          "papers",
+          "ml",
+          "mcp"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798190761,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/yibeixiaobai/plugin",
+            "commit": "149d09f7f07043bfef754fb877eb16e24762b208",
+            "path": "packages/huggingface"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@winkoo-market/linear",
+      "title": {
+        "en": "Linear",
+        "zh": "Linear"
+      },
+      "description": {
+        "en": "Manage Linear issues, cycles, projects, and roadmaps via the official Linear MCP server and workflow skills.",
+        "zh": "通过官方 Linear MCP 服务器与工作流技能管理 Issue、周期、项目与路线图。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkxpbmVhciI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM1RTZBRDIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMkIyRDczIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSI2IiB5PSI2IiB3aWR0aD0iMTE2IiBoZWlnaHQ9IjExNiIgcng9IjI4IiBmaWxsPSJ1cmwoI2JnKSIvPgogIDxjaXJjbGUgY3g9IjY0IiBjeT0iNjQiIHI9IjM2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNyIvPjxwYXRoIGQ9Ik0zNSA3MmwyMSAyMU0zMCA1OGw0MCA0ME00MCA0MGw0OCA0OCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=",
+      "author": "Linear",
+      "homepage": "https://linear.app/docs/mcp",
+      "repository": {
+        "url": "https://github.com/yibeixiaobai/plugin",
+        "directory": "packages/linear"
+      },
+      "metadata": {
+        "category": "dev-tools",
+        "keywords": [
+          "linear",
+          "issues",
+          "cycles",
+          "roadmap",
+          "project-management",
+          "mcp"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798190761,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/yibeixiaobai/plugin",
+            "commit": "149d09f7f07043bfef754fb877eb16e24762b208",
+            "path": "packages/linear"
           }
         }
       ]
@@ -197,12 +616,424 @@
       "versions": [
         {
           "version": "1.5.0",
-          "publishTimestamp": 1798190367,
+          "publishTimestamp": 1798190761,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f337b88e97749b2576b753f2a01b98bb48bac55d",
+            "commit": "149d09f7f07043bfef754fb877eb16e24762b208",
             "path": "packages/mail"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@winkoo-market/neon",
+      "title": {
+        "en": "Neon",
+        "zh": "Neon"
+      },
+      "description": {
+        "en": "Manage serverless Postgres projects, branches, migrations, and queries via the official Neon MCP server.",
+        "zh": "通过官方 Neon MCP 服务器管理 Serverless Postgres 项目、数据库分支与迁移。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ik5lb24iPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMEYxNzJBIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzA2NUY0NiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iNiIgeT0iNiIgd2lkdGg9IjExNiIgaGVpZ2h0PSIxMTYiIHJ4PSIyOCIgZmlsbD0idXJsKCNiZykiLz4KICA8cGF0aCBkPSJNMzIgOTRWMzRoMjRsMTggMjhWMzRoMjJ2NjBINzRMNTQgNjJ2MzJIMzJ6IiBmaWxsPSIjMDBFNTk5Ii8+Cjwvc3ZnPgo=",
+      "author": "Neon",
+      "homepage": "https://neon.com/docs/ai/neon-mcp-server",
+      "repository": {
+        "url": "https://github.com/yibeixiaobai/plugin",
+        "directory": "packages/neon"
+      },
+      "metadata": {
+        "category": "cloud",
+        "keywords": [
+          "neon",
+          "postgres",
+          "database",
+          "branching",
+          "serverless",
+          "mcp"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798190761,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/yibeixiaobai/plugin",
+            "commit": "149d09f7f07043bfef754fb877eb16e24762b208",
+            "path": "packages/neon"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@winkoo-market/netlify",
+      "title": {
+        "en": "Netlify",
+        "zh": "Netlify"
+      },
+      "description": {
+        "en": "Manage Netlify sites, deploys, environment variables, and serverless functions via the official Netlify MCP server.",
+        "zh": "通过官方 Netlify MCP 服务器管理站点、部署、环境变量与函数。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ik5ldGxpZnkiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDVCREJBIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzAwNkI2RiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iNiIgeT0iNiIgd2lkdGg9IjExNiIgaGVpZ2h0PSIxMTYiIHJ4PSIyOCIgZmlsbD0idXJsKCNiZykiLz4KICA8cGF0aCBkPSJNNjQgMjZsMzggMzgtMzggMzgtMzgtMzggMzgtMzh6bTAgMjBMNDYgNjRsMTggMTggMTgtMTgtMTgtMTh6IiBmaWxsPSIjZmZmIi8+Cjwvc3ZnPgo=",
+      "author": "Netlify",
+      "homepage": "https://docs.netlify.com/welcome/build-with-ai/netlify-mcp-server/",
+      "repository": {
+        "url": "https://github.com/yibeixiaobai/plugin",
+        "directory": "packages/netlify"
+      },
+      "metadata": {
+        "category": "cloud",
+        "keywords": [
+          "netlify",
+          "deploy",
+          "hosting",
+          "functions",
+          "jamstack",
+          "mcp"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798190761,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/yibeixiaobai/plugin",
+            "commit": "149d09f7f07043bfef754fb877eb16e24762b208",
+            "path": "packages/netlify"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@winkoo-market/notion",
+      "title": {
+        "en": "Notion",
+        "zh": "Notion"
+      },
+      "description": {
+        "en": "Search workspace docs, manage databases, and capture knowledge via the official Notion MCP server.",
+        "zh": "通过官方 Notion MCP 服务器检索知识库、读写页面与管理数据库。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ik5vdGlvbiI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMxODE4MUIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMjcyNzJBIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSI2IiB5PSI2IiB3aWR0aD0iMTE2IiBoZWlnaHQ9IjExNiIgcng9IjI4IiBmaWxsPSJ1cmwoI2JnKSIvPgogIDxyZWN0IHg9IjMwIiB5PSIyNiIgd2lkdGg9IjY4IiBoZWlnaHQ9Ijc2IiByeD0iMTAiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNDcgNDR2NDBNODEgNDR2NDBNNDcgNDRsMzQgNDAiIHN0cm9rZT0iIzE4MTgxQiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==",
+      "author": "Notion",
+      "homepage": "https://developers.notion.com/docs/mcp",
+      "repository": {
+        "url": "https://github.com/yibeixiaobai/plugin",
+        "directory": "packages/notion"
+      },
+      "metadata": {
+        "category": "productivity",
+        "keywords": [
+          "notion",
+          "docs",
+          "wiki",
+          "database",
+          "notes",
+          "knowledge-base",
+          "mcp"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798190761,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/yibeixiaobai/plugin",
+            "commit": "149d09f7f07043bfef754fb877eb16e24762b208",
+            "path": "packages/notion"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@winkoo-market/playwright",
+      "title": {
+        "en": "Playwright",
+        "zh": "Playwright"
+      },
+      "description": {
+        "en": "Automate real browser testing, screenshots, and UI verification via the official @playwright/mcp stdio server.",
+        "zh": "通过官方 @playwright/mcp 本地服务进行浏览器自动化、UI 校验与端到端测试。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlBsYXl3cmlnaHQiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMkVBRDMzIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzFCNkUyNCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iNiIgeT0iNiIgd2lkdGg9IjExNiIgaGVpZ2h0PSIxMTYiIHJ4PSIyOCIgZmlsbD0idXJsKCNiZykiLz4KICA8cmVjdCB4PSIyNiIgeT0iMzQiIHdpZHRoPSI3NiIgaGVpZ2h0PSI1OCIgcng9IjE0IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuOTUiLz48Y2lyY2xlIGN4PSI0OSIgY3k9IjU5IiByPSI2LjUiIGZpbGw9IiMxQjZFMjQiLz48Y2lyY2xlIGN4PSI3OSIgY3k9IjU5IiByPSI2LjUiIGZpbGw9IiMxQjZFMjQiLz48cGF0aCBkPSJNNDcgNzZjNiA3IDI4IDcgMzQgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUI2RTI0IiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K",
+      "author": "Microsoft / Playwright",
+      "homepage": "https://github.com/microsoft/playwright-mcp",
+      "repository": {
+        "url": "https://github.com/yibeixiaobai/plugin",
+        "directory": "packages/playwright"
+      },
+      "metadata": {
+        "category": "dev-tools",
+        "keywords": [
+          "playwright",
+          "browser",
+          "e2e",
+          "testing",
+          "automation",
+          "mcp"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798190761,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/yibeixiaobai/plugin",
+            "commit": "149d09f7f07043bfef754fb877eb16e24762b208",
+            "path": "packages/playwright"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@winkoo-market/posthog",
+      "title": {
+        "en": "PostHog",
+        "zh": "PostHog"
+      },
+      "description": {
+        "en": "Analyze product funnels, trends, feature flags, and HogQL queries via the official PostHog MCP server.",
+        "zh": "通过官方 PostHog MCP 服务器分析产品漏斗、趋势、功能开关与 HogQL 查询。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlBvc3RIb2ciPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMUQ0QUZGIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzExMTgyNyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iNiIgeT0iNiIgd2lkdGg9IjExNiIgaGVpZ2h0PSIxMTYiIHJ4PSIyOCIgZmlsbD0idXJsKCNiZykiLz4KICA8cmVjdCB4PSIyOCIgeT0iNzAiIHdpZHRoPSIxNCIgaGVpZ2h0PSIzMCIgcng9IjUiIGZpbGw9IiNGNTRFMDAiLz48cmVjdCB4PSI0OSIgeT0iNTIiIHdpZHRoPSIxNCIgaGVpZ2h0PSI0OCIgcng9IjUiIGZpbGw9IiNGOUJEMkIiLz48cmVjdCB4PSI3MCIgeT0iMzQiIHdpZHRoPSIxNCIgaGVpZ2h0PSI2NiIgcng9IjUiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MSIgeT0iNTgiIHdpZHRoPSIxMiIgaGVpZ2h0PSI0MiIgcng9IjUiIGZpbGw9IiM2MEE1RkEiLz4KPC9zdmc+Cg==",
+      "author": "PostHog",
+      "homepage": "https://posthog.com/docs/model-context-protocol",
+      "repository": {
+        "url": "https://github.com/yibeixiaobai/plugin",
+        "directory": "packages/posthog"
+      },
+      "metadata": {
+        "category": "cloud",
+        "keywords": [
+          "posthog",
+          "analytics",
+          "feature-flags",
+          "hogql",
+          "experiments",
+          "mcp"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798190761,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/yibeixiaobai/plugin",
+            "commit": "149d09f7f07043bfef754fb877eb16e24762b208",
+            "path": "packages/posthog"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@winkoo-market/sentry",
+      "title": {
+        "en": "Sentry",
+        "zh": "Sentry"
+      },
+      "description": {
+        "en": "Inspect production errors, stack traces, and performance issues via the official Sentry MCP server.",
+        "zh": "通过官方 Sentry MCP 服务器检索线上报错、调用栈与性能问题，加速根因定位。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlNlbnRyeSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMzNjJENTkiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjNkM1RkM3Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSI2IiB5PSI2IiB3aWR0aD0iMTE2IiBoZWlnaHQ9IjExNiIgcng9IjI4IiBmaWxsPSJ1cmwoI2JnKSIvPgogIDxwYXRoIGQ9Ik02OCAyOGMtNC03LTE0LTctMTggMEwyNyA2OGMtMiA0LTEgOSAzIDExaDEyYTIyIDIyIDAgMCAxIDIyLTIydi05YTMxIDMxIDAgMCAwLTMwIDIybDI1LTQzYTIgMiAwIDAgMSAzLjUgMGwzMSA1NEg4MmExMCAxMCAwIDAgMC0xMC0xMHYtOWExOSAxOSAwIDAgMSAxOSAxOWgxMGM0LTIgNS03IDMtMTFMNjggMjh6IiBmaWxsPSIjZmZmIi8+Cjwvc3ZnPgo=",
+      "author": "Sentry",
+      "homepage": "https://docs.sentry.io/product/sentry-mcp/",
+      "repository": {
+        "url": "https://github.com/yibeixiaobai/plugin",
+        "directory": "packages/sentry"
+      },
+      "metadata": {
+        "category": "dev-tools",
+        "keywords": [
+          "sentry",
+          "errors",
+          "debugging",
+          "observability",
+          "stack-trace",
+          "mcp"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798190761,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/yibeixiaobai/plugin",
+            "commit": "149d09f7f07043bfef754fb877eb16e24762b208",
+            "path": "packages/sentry"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@winkoo-market/slack",
+      "title": {
+        "en": "Slack",
+        "zh": "Slack"
+      },
+      "description": {
+        "en": "Search messages, summarize channels, and collaborate in workspaces via the official Slack MCP server.",
+        "zh": "通过官方 Slack MCP 服务器检索消息、总结频道讨论并协助团队沟通。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlNsYWNrIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzRBMTU0QiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM2MTFGNjkiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxMTYiIGhlaWdodD0iMTE2IiByeD0iMjgiIGZpbGw9InVybCgjYmcpIi8+CiAgPHJlY3QgeD0iMzQiIHk9IjU0IiB3aWR0aD0iMjYiIGhlaWdodD0iMTIiIHJ4PSI2IiBmaWxsPSIjMzZDNUYwIi8+PHJlY3QgeD0iNjgiIHk9IjYyIiB3aWR0aD0iMjYiIGhlaWdodD0iMTIiIHJ4PSI2IiBmaWxsPSIjMkVCNjdEIi8+PHJlY3QgeD0iNTQiIHk9IjY4IiB3aWR0aD0iMTIiIGhlaWdodD0iMjYiIHJ4PSI2IiBmaWxsPSIjRTAxRTVBIi8+PHJlY3QgeD0iNjIiIHk9IjM0IiB3aWR0aD0iMTIiIGhlaWdodD0iMjYiIHJ4PSI2IiBmaWxsPSIjRUNCMjJFIi8+Cjwvc3ZnPgo=",
+      "author": "Slack",
+      "homepage": "https://api.slack.com/mcp",
+      "repository": {
+        "url": "https://github.com/yibeixiaobai/plugin",
+        "directory": "packages/slack"
+      },
+      "metadata": {
+        "category": "productivity",
+        "keywords": [
+          "slack",
+          "chat",
+          "messaging",
+          "channels",
+          "collaboration",
+          "mcp"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798190761,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/yibeixiaobai/plugin",
+            "commit": "149d09f7f07043bfef754fb877eb16e24762b208",
+            "path": "packages/slack"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@winkoo-market/stripe",
+      "title": {
+        "en": "Stripe",
+        "zh": "Stripe"
+      },
+      "description": {
+        "en": "Query Stripe customers, payments, subscriptions, and official integration docs via the official Stripe MCP server.",
+        "zh": "通过官方 Stripe MCP 服务器查询客户、支付、订阅数据与官方开发文档。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlN0cmlwZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM2MzVCRkYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMzczMEEzIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSI2IiB5PSI2IiB3aWR0aD0iMTE2IiBoZWlnaHQ9IjExNiIgcng9IjI4IiBmaWxsPSJ1cmwoI2JnKSIvPgogIDxwYXRoIGQ9Ik03NyA1MmMwLTUtNC03LTEwLTctOCAwLTE2IDMtMjIgNlYzNWM3LTMgMTUtNSAyNC01IDE5IDAgMzEgOSAzMSAyNCAwIDI0LTMzIDIwLTMzIDMwIDAgNCA0IDYgMTAgNiA4IDAgMTgtMyAyNS03djE2Yy04IDQtMTcgNi0yNyA2LTE5IDAtMzItOS0zMi0yNCAwLTI2IDM0LTIxIDM0LTI5eiIgZmlsbD0iI2ZmZiIvPgo8L3N2Zz4K",
+      "author": "Stripe",
+      "homepage": "https://docs.stripe.com/mcp",
+      "repository": {
+        "url": "https://github.com/yibeixiaobai/plugin",
+        "directory": "packages/stripe"
+      },
+      "metadata": {
+        "category": "cloud",
+        "keywords": [
+          "stripe",
+          "payments",
+          "billing",
+          "subscriptions",
+          "webhooks",
+          "mcp"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798190761,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/yibeixiaobai/plugin",
+            "commit": "149d09f7f07043bfef754fb877eb16e24762b208",
+            "path": "packages/stripe"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@winkoo-market/supabase",
+      "title": {
+        "en": "Supabase",
+        "zh": "Supabase"
+      },
+      "description": {
+        "en": "Manage Postgres schemas, migrations, Edge Functions, and project logs via the official Supabase MCP server.",
+        "zh": "通过官方 Supabase MCP 服务器管理 Postgres 表结构、迁移、Edge Functions 与日志。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlN1cGFiYXNlIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzFDMUMxQyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxNDUzMkQiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxMTYiIGhlaWdodD0iMTE2IiByeD0iMjgiIGZpbGw9InVybCgjYmcpIi8+CiAgPHBhdGggZD0iTTY4IDI0TDMyIDcyaDMwbC00IDMyIDM4LTQ4SDY2bDItMzJ6IiBmaWxsPSIjM0VDRjhFIi8+Cjwvc3ZnPgo=",
+      "author": "Supabase",
+      "homepage": "https://supabase.com/docs/guides/getting-started/mcp",
+      "repository": {
+        "url": "https://github.com/yibeixiaobai/plugin",
+        "directory": "packages/supabase"
+      },
+      "metadata": {
+        "category": "cloud",
+        "keywords": [
+          "supabase",
+          "postgres",
+          "database",
+          "auth",
+          "edge-functions",
+          "rls",
+          "mcp"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798190761,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/yibeixiaobai/plugin",
+            "commit": "149d09f7f07043bfef754fb877eb16e24762b208",
+            "path": "packages/supabase"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@winkoo-market/vercel",
+      "title": {
+        "en": "Vercel",
+        "zh": "Vercel"
+      },
+      "description": {
+        "en": "Inspect projects, deployments, build logs, and docs via the official Vercel MCP server.",
+        "zh": "通过官方 Vercel MCP 服务器管理项目、部署记录、构建日志与平台文档。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlZlcmNlbCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMxMTExMTEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMjYyNjI2Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSI2IiB5PSI2IiB3aWR0aD0iMTE2IiBoZWlnaHQ9IjExNiIgcng9IjI4IiBmaWxsPSJ1cmwoI2JnKSIvPgogIDxwYXRoIGQ9Ik02NCAzMEw5OCA5MkgzMEw2NCAzMHoiIGZpbGw9IiNmZmYiLz4KPC9zdmc+Cg==",
+      "author": "Vercel",
+      "homepage": "https://vercel.com/docs/mcp/vercel-mcp",
+      "repository": {
+        "url": "https://github.com/yibeixiaobai/plugin",
+        "directory": "packages/vercel"
+      },
+      "metadata": {
+        "category": "cloud",
+        "keywords": [
+          "vercel",
+          "nextjs",
+          "deploy",
+          "serverless",
+          "hosting",
+          "mcp"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798190761,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/yibeixiaobai/plugin",
+            "commit": "149d09f7f07043bfef754fb877eb16e24762b208",
+            "path": "packages/vercel"
           }
         }
       ]
