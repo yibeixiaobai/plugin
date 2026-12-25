@@ -21,7 +21,15 @@ export const COPY = {
     zh: '重新连接',
     en: 'Reconnect',
   },
+  googleLogin: {
+    zh: 'Google 登录授权',
+    en: 'Sign in with Google',
+  },
   notice: {
+    googleConnected: {
+      zh: '已完成 Google 邮箱登录授权',
+      en: 'Google account authorized',
+    },
     checked: {
       zh: '已完成邮箱状态检查',
       en: 'Mail status check complete',

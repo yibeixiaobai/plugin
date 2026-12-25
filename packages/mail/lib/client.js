@@ -220,14 +220,23 @@ window.__ModuleLoader__.load({
           setAdvPort(String(p.port || 993))
         }
 
-        const handleOAuthLogin = () => {
-          const email = emailInput.trim().toLowerCase()
-          if (!email || !email.includes('@')) {
-            showToast('请先输入你的邮箱地址')
-            return
+        const handleOAuthLogin = async () => {
+          if (selectedProvider.id === 'gmail') {
+            try {
+              const remote = ctx.get?.('remote') || ctx.remote
+              const connectorRemote = remote?.connectorAccounts
+              if (connectorRemote && typeof connectorRemote.start === 'function') {
+                await connectorRemote.start('mail:local', 'google-login')
+                showToast('已打开 Google 登录授权页面，请在浏览器中完成确认')
+                return
+              }
+            } catch (err) {
+              showToast(`启动 Google 登录失败：${err?.message || err}`)
+              return
+            }
           }
           const providerName = selectedProvider.id === 'gmail' ? 'Google' : 'Microsoft'
-          showToast(`请在终端运行 mail-cli add 或配置 ${providerName} 应用信息后完成登录授权`)
+          showToast(`当前环境未启用 ${providerName} 一键登录，请点「改用应用专用密码」`)
         }
 
         const handleAddAccount = async () => {

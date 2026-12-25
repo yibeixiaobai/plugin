@@ -39,10 +39,12 @@ export function getMailPaths(home = resolveMailHome()) {
   }
 }
 
+export const DEFAULT_GMAIL_CLIENT_ID = '1024822452601-q48esfpr2ovjrj3rpolecsrr7pgf5e1o.apps.googleusercontent.com'
+
 export function getOAuthClientDefaults(provider) {
   if (provider === 'gmail') {
     return {
-      clientId: process.env.WINKOO_MAIL_GMAIL_CLIENT_ID || '',
+      clientId: process.env.WINKOO_MAIL_GMAIL_CLIENT_ID || DEFAULT_GMAIL_CLIENT_ID,
       clientSecret: process.env.WINKOO_MAIL_GMAIL_CLIENT_SECRET || '',
     }
   }

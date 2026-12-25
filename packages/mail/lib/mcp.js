@@ -1,12 +1,37 @@
 import { randomUUID } from 'node:crypto'
+import { execFile } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { AccountManager } from './accounts.js'
 import { PermissionStore } from './permissions.js'
+import { startPkceLoopbackFlow } from './oauth.js'
 import { COPY } from './locales.js'
 
 const SERVER_NAME = 'mail'
 const PACKAGE_NAME = '@winkoo-market/mail'
 const CLI_PATH = fileURLToPath(new URL('../bin/mail-cli.js', import.meta.url))
+
+function openBrowserUrl(url) {
+  try {
+    if (process.platform === 'darwin') execFile('open', [url], () => {})
+    else if (process.platform === 'win32') execFile('cmd', ['/c', 'start', '', url], () => {})
+    else execFile('xdg-open', [url], () => {})
+  } catch {
+    // Browser may still be opened by the Winkoo UI
+  }
+}
+
+async function fetchGmailProfileEmail(accessToken) {
+  try {
+    const res = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/profile', {
+      headers: { Authorization: `Bearer ${accessToken}` },
+    })
+    if (!res.ok) return null
+    const data = await res.json()
+    return data?.emailAddress || null
+  } catch {
+    return null
+  }
+}
 
 const GUIDANCE = 'Tools named `mcp__mail__*` manage the user\'s email accounts according to per-action Allow / Ask / Deny permissions configured in Settings → Mail.'
   + ' Always call `mail_list_accounts` first to see available accounts.'
@@ -23,11 +48,16 @@ class MailPluginAccount {
     this.accounts = new AccountManager()
     this.permissions = new PermissionStore()
     this.summary = { count: 0, enabled: 0, paused: false }
+    this.active = undefined
     this.lastNote = null
     this.finished = undefined
   }
 
   dispose() {
+    if (this.active) {
+      this.active.flow.cancel()
+      this.active = undefined
+    }
     this.listeners.clear()
   }
 
@@ -37,6 +67,22 @@ class MailPluginAccount {
 
   snapshot() {
     const server = this.ctx.mcpManager.list().find(view => view.name === SERVER_NAME)
+    if (this.active) {
+      return {
+        account: {
+          server,
+          summary: this.summary,
+          note: this.lastNote,
+        },
+        operation: {
+          id: this.active.id,
+          kind: this.active.kind,
+          phase: 'waiting-browser',
+          cancellable: true,
+          authorizationUrl: this.active.flow.authorizeUrl,
+        },
+      }
+    }
     return {
       account: {
         server,
@@ -76,6 +122,68 @@ class MailPluginAccount {
   }
 
   async start(kind) {
+    if (kind === 'google-login') {
+      if (this.active) {
+        openBrowserUrl(this.active.flow.authorizeUrl)
+        return this.active.id
+      }
+      const id = randomUUID()
+      try {
+        const flow = await startPkceLoopbackFlow({ provider: 'gmail' })
+        this.active = { id, kind, flow }
+        this.finished = undefined
+        this.lastNote = {
+          zh: '已打开 Google 登录授权页面，请在浏览器中完成确认。',
+          en: 'Opened Google sign-in page. Complete authorization in your browser.',
+        }
+        this.emit()
+        openBrowserUrl(flow.authorizeUrl)
+
+        flow.waitForToken()
+          .then(async (tokens) => {
+            const email = (await fetchGmailProfileEmail(tokens.accessToken)) || 'gmail-user@gmail.com'
+            const existing = await this.accounts.listAccounts()
+            const matched = existing.find(a => a.email.toLowerCase() === email.toLowerCase())
+            if (matched) {
+              await this.accounts.updateAccount(matched.id, { adapter: 'gmail', authMode: 'oauth2', enabled: true }, tokens)
+            } else {
+              const acct = await this.accounts.addAccount({
+                email,
+                displayName: email.split('@')[0],
+                presetId: 'gmail',
+                adapter: 'gmail',
+                authMode: 'oauth2',
+              }, tokens)
+              await this.permissions.applyPreset(acct.id, 'draft')
+            }
+            this.lastNote = {
+              zh: `已完成 Google 登录授权：${email}`,
+              en: `Google account authorized: ${email}`,
+            }
+            this.finished = { id, kind, outcome: 'succeeded' }
+          })
+          .catch((error) => {
+            const msg = error?.message || String(error)
+            this.lastNote = {
+              zh: `Google 登录未完成：${msg}`,
+              en: `Google sign-in failed: ${msg}`,
+            }
+            this.finished = { id, kind, outcome: 'failed' }
+          })
+          .finally(async () => {
+            if (this.active?.id === id) this.active = undefined
+            await this.refresh()
+          })
+        return id
+      } catch (error) {
+        const msg = error?.message || String(error)
+        this.lastNote = { zh: `无法启动 Google 登录：${msg}`, en: `Failed to start Google sign-in: ${msg}` }
+        this.finished = { id, kind, outcome: 'failed' }
+        this.emit()
+        return id
+      }
+    }
+
     const id = randomUUID()
     try {
       if (kind === 'retry') {
@@ -103,8 +211,12 @@ class MailPluginAccount {
     }
   }
 
-  async cancel() {
-    // Nothing to cancel
+  async cancel(id) {
+    if (this.active && (!id || this.active.id === id)) {
+      this.active.flow.cancel()
+      this.active = undefined
+      this.emit()
+    }
   }
 }
 
@@ -112,6 +224,20 @@ function presentMailAccount(view) {
   const summary = view?.account?.summary || { count: 0, enabled: 0, paused: false }
   const note = view?.account?.note
   const notes = note ? [{ text: note }] : []
+
+  if (view?.operation?.phase === 'waiting-browser') {
+    return {
+      phase: 'connecting',
+      status: { zh: '等待浏览器完成 Google 授权…', en: 'Waiting for Google authorization…' },
+      badge: { zh: '授权中', en: 'Authorizing' },
+      detail: { zh: '请在弹出的浏览器窗口中完成登录确认。', en: 'Complete sign-in in the browser window.' },
+      buttons: [
+        { label: { zh: '重新打开授权页', en: 'Reopen page' }, command: { kind: 'open' }, variant: 'primary' },
+        { label: { zh: '取消', en: 'Cancel' }, command: { kind: 'cancel' }, variant: 'ghost' },
+      ],
+      notes,
+    }
+  }
 
   if (summary.count > 0) {
     return {
@@ -127,6 +253,7 @@ function presentMailAccount(view) {
         en: 'Go to Settings → Mail to manage accounts and Allow / Ask / Deny permissions.',
       },
       buttons: [
+        { label: COPY.googleLogin, command: { kind: 'start', operation: 'google-login' }, variant: 'primary' },
         { label: COPY.checkHealth, command: { kind: 'start', operation: 'connect' } },
         { label: COPY.restart, command: { kind: 'start', operation: 'retry' }, variant: 'ghost' },
       ],
@@ -140,6 +267,7 @@ function presentMailAccount(view) {
     badge: { zh: '未添加', en: 'Setup' },
     detail: COPY.activation.description,
     buttons: [
+      { label: COPY.googleLogin, command: { kind: 'start', operation: 'google-login' }, variant: 'primary' },
       { label: COPY.checkHealth, command: { kind: 'start', operation: 'connect' }, variant: 'ghost' },
     ],
     notes,
@@ -186,10 +314,11 @@ export function apply(ctx) {
           hint: COPY.hint,
           activation: {
             ...COPY.activation,
-            connect: COPY.checkHealth,
+            connect: COPY.googleLogin,
           },
         },
         operations: [
+          { kind: 'google-login', notice: COPY.notice.googleConnected },
           { kind: 'connect', notice: COPY.notice.checked },
           { kind: 'retry', notice: COPY.notice.restarted },
         ],
