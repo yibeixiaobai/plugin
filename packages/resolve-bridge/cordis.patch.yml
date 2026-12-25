@@ -1,0 +1,5 @@
+- insert:
+    - id: resolve-bridge-skills
+      name: "@winkoo-market/resolve-bridge/skills"
+    - id: resolve-bridge-mcp
+      name: "@winkoo-market/resolve-bridge/mcp"

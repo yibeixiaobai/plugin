@@ -1,0 +1,58 @@
+{
+  "name": "@winkoo-market/blender-bridge",
+  "description": "Cross-platform Blender automation plugin with dual CLI + MCP modes, TCP Socket Add-on bridge (compatible with mcp-for-blender protocol), scene/modeling/material/render tools, diagnostics, and safety guardrails.",
+  "version": "1.0.0",
+  "type": "module",
+  "icon": "./icon.svg",
+  "license": "MIT",
+  "bin": {
+    "blender-cli": "./bin/blender-cli.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yibeixiaobai/plugin.git",
+    "directory": "packages/blender-bridge"
+  },
+  "keywords": [
+    "blender",
+    "3d",
+    "bpy",
+    "addon",
+    "render",
+    "mcp",
+    "cli",
+    "automation"
+  ],
+  "exports": {
+    "./mcp": "./lib/mcp.js",
+    "./skills": "./lib/skills.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "bin/*.js",
+    "lib/**/*.js",
+    "host/**/*.py",
+    "skills"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "doctor": "node bin/blender-cli.js doctor",
+    "mcp": "node bin/blender-cli.js mcp"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "category": "productivity"
+    }
+  }
+}

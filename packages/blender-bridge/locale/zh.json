@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Blender 桥接",
+    "description": "跨平台 Blender 3D 自动化插件：轻量 CLI + MCP 双模式，兼容 mcp-for-blender TCP Socket 协议，内置场景/建模/材质/渲染工具与安全护栏。"
+  },
+  "plugins": {
+    "blender-bridge-skills": {
+      "title": "Blender 技能",
+      "description": "提供 Blender 场景搭建、材质灯光、视口截图校验与安全 bpy 脚本指导。"
+    },
+    "blender-bridge-mcp": {
+      "title": "Blender MCP 与桥接",
+      "description": "内置本地 stdio MCP 服务，通过本地 TCP Socket（默认 127.0.0.1:9876）连接 Blender Add-on。"
+    }
+  }
+}

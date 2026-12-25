@@ -1,0 +1,59 @@
+{
+  "name": "@winkoo-market/resolve-bridge",
+  "description": "Cross-platform DaVinci Resolve automation plugin with dual CLI + MCP modes, Python Scripting API bridge (Studio direct + Fusion Scripts File IPC fallback), timeline/media/color/render tools, diagnostics, and safety guardrails.",
+  "version": "1.0.0",
+  "type": "module",
+  "icon": "./icon.svg",
+  "license": "MIT",
+  "bin": {
+    "resolve-cli": "./bin/resolve-cli.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yibeixiaobai/plugin.git",
+    "directory": "packages/resolve-bridge"
+  },
+  "keywords": [
+    "davinci-resolve",
+    "resolve",
+    "fusion",
+    "blackmagic",
+    "video-editing",
+    "color-grading",
+    "mcp",
+    "cli",
+    "automation"
+  ],
+  "exports": {
+    "./mcp": "./lib/mcp.js",
+    "./skills": "./lib/skills.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "bin/*.js",
+    "lib/**/*.js",
+    "host/**/*.py",
+    "skills"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "doctor": "node bin/resolve-cli.js doctor",
+    "mcp": "node bin/resolve-cli.js mcp"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "category": "productivity"
+    }
+  }
+}

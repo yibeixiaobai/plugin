@@ -1,0 +1,60 @@
+{
+  "name": "@winkoo-market/jianying-bridge",
+  "description": "Cross-platform Jianying / CapCut draft automation plugin with dual CLI + MCP modes, pyJianYingDraft / pyCapCut integration, offline draft inspection/backup/template cloning, SRT subtitle import, and safety guardrails.",
+  "version": "1.0.0",
+  "type": "module",
+  "icon": "./icon.svg",
+  "license": "MIT",
+  "bin": {
+    "jianying-cli": "./bin/jianying-cli.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yibeixiaobai/plugin.git",
+    "directory": "packages/jianying-bridge"
+  },
+  "keywords": [
+    "jianying",
+    "capcut",
+    "pyjianyingdraft",
+    "pycapcut",
+    "video-editing",
+    "draft",
+    "subtitle",
+    "mcp",
+    "cli",
+    "automation"
+  ],
+  "exports": {
+    "./mcp": "./lib/mcp.js",
+    "./skills": "./lib/skills.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "bin/*.js",
+    "lib/**/*.js",
+    "host/**/*.py",
+    "skills"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "doctor": "node bin/jianying-cli.js doctor",
+    "mcp": "node bin/jianying-cli.js mcp"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "category": "productivity"
+    }
+  }
+}

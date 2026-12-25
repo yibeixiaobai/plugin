@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "达芬奇 Resolve 桥接",
+    "description": "跨平台 DaVinci Resolve 自动化插件：轻量 CLI + MCP 双模式，支持 Studio 外部脚本直连与 Fusion Utility File IPC 双通道，内置工程/媒体池/时间线/调色/渲染工具与安全护栏。"
+  },
+  "plugins": {
+    "resolve-bridge-skills": {
+      "title": "达芬奇 Resolve 技能",
+      "description": "提供 DaVinci Resolve 自动化剪辑、调色、静帧校验与安全脚本实践指导。"
+    },
+    "resolve-bridge-mcp": {
+      "title": "达芬奇 Resolve MCP 与桥接",
+      "description": "内置本地 stdio MCP 服务，自适应 Studio 外部脚本 API 与 Fusion Scripts File IPC 通道。"
+    }
+  }
+}

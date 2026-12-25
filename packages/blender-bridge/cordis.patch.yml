@@ -1,0 +1,5 @@
+- insert:
+    - id: blender-bridge-skills
+      name: "@winkoo-market/blender-bridge/skills"
+    - id: blender-bridge-mcp
+      name: "@winkoo-market/blender-bridge/mcp"

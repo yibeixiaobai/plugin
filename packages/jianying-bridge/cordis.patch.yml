@@ -1,0 +1,5 @@
+- insert:
+    - id: jianying-bridge-skills
+      name: "@winkoo-market/jianying-bridge/skills"
+    - id: jianying-bridge-mcp
+      name: "@winkoo-market/jianying-bridge/mcp"
