@@ -34,8 +34,8 @@
     {
       "name": "@winkoo-market/ae-bridge",
       "title": {
-        "en": "After Effects Bridge",
-        "zh": "After Effects 桥接"
+        "en": "After Effects",
+        "zh": "After Effects"
       },
       "description": {
         "en": "Control Adobe After Effects cross-platform with dual CLI + MCP modes, adaptive File IPC + optional CEP acceleration, 58 workflow tools, diagnostics, and safety guardrails.",
@@ -64,11 +64,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798219554,
+          "publishTimestamp": 1798219674,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f4f8be3aaf55189c3eb784e3609c6e9d23195aa6",
+            "commit": "c369bc5e51e10c4709ebe8d3a58898abeb9f1c6f",
             "path": "packages/ae-bridge"
           }
         }
@@ -107,11 +107,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798219554,
+          "publishTimestamp": 1798219674,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f4f8be3aaf55189c3eb784e3609c6e9d23195aa6",
+            "commit": "c369bc5e51e10c4709ebe8d3a58898abeb9f1c6f",
             "path": "packages/amap"
           }
         }
@@ -149,11 +149,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798219554,
+          "publishTimestamp": 1798219674,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f4f8be3aaf55189c3eb784e3609c6e9d23195aa6",
+            "commit": "c369bc5e51e10c4709ebe8d3a58898abeb9f1c6f",
             "path": "packages/atlassian"
           }
         }
@@ -162,8 +162,8 @@
     {
       "name": "@winkoo-market/blender-bridge",
       "title": {
-        "en": "Blender Bridge",
-        "zh": "Blender 桥接"
+        "en": "Blender",
+        "zh": "Blender"
       },
       "description": {
         "en": "Cross-platform Blender 3D automation plugin with dual CLI + MCP modes, TCP Socket Add-on bridge (mcp-for-blender protocol compatible), workflow tools, and safety guardrails.",
@@ -190,11 +190,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798219554,
+          "publishTimestamp": 1798219674,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f4f8be3aaf55189c3eb784e3609c6e9d23195aa6",
+            "commit": "c369bc5e51e10c4709ebe8d3a58898abeb9f1c6f",
             "path": "packages/blender-bridge"
           }
         }
@@ -232,11 +232,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798219554,
+          "publishTimestamp": 1798219674,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f4f8be3aaf55189c3eb784e3609c6e9d23195aa6",
+            "commit": "c369bc5e51e10c4709ebe8d3a58898abeb9f1c6f",
             "path": "packages/build-mobile-apps"
           }
         }
@@ -274,11 +274,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798219554,
+          "publishTimestamp": 1798219674,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f4f8be3aaf55189c3eb784e3609c6e9d23195aa6",
+            "commit": "c369bc5e51e10c4709ebe8d3a58898abeb9f1c6f",
             "path": "packages/build-web-apps"
           }
         }
@@ -315,11 +315,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798219554,
+          "publishTimestamp": 1798219674,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f4f8be3aaf55189c3eb784e3609c6e9d23195aa6",
+            "commit": "c369bc5e51e10c4709ebe8d3a58898abeb9f1c6f",
             "path": "packages/canva"
           }
         }
@@ -360,11 +360,11 @@
       "versions": [
         {
           "version": "1.0.5",
-          "publishTimestamp": 1798219554,
+          "publishTimestamp": 1798219674,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f4f8be3aaf55189c3eb784e3609c6e9d23195aa6",
+            "commit": "c369bc5e51e10c4709ebe8d3a58898abeb9f1c6f",
             "path": "packages/cloudflare"
           }
         }
@@ -401,11 +401,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798219554,
+          "publishTimestamp": 1798219674,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f4f8be3aaf55189c3eb784e3609c6e9d23195aa6",
+            "commit": "c369bc5e51e10c4709ebe8d3a58898abeb9f1c6f",
             "path": "packages/context7"
           }
         }
@@ -444,11 +444,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798219554,
+          "publishTimestamp": 1798219674,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f4f8be3aaf55189c3eb784e3609c6e9d23195aa6",
+            "commit": "c369bc5e51e10c4709ebe8d3a58898abeb9f1c6f",
             "path": "packages/feishu"
           }
         }
@@ -485,11 +485,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798219554,
+          "publishTimestamp": 1798219674,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f4f8be3aaf55189c3eb784e3609c6e9d23195aa6",
+            "commit": "c369bc5e51e10c4709ebe8d3a58898abeb9f1c6f",
             "path": "packages/figma"
           }
         }
@@ -527,11 +527,11 @@
       "versions": [
         {
           "version": "1.0.2",
-          "publishTimestamp": 1798219554,
+          "publishTimestamp": 1798219674,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f4f8be3aaf55189c3eb784e3609c6e9d23195aa6",
+            "commit": "c369bc5e51e10c4709ebe8d3a58898abeb9f1c6f",
             "path": "packages/github"
           }
         }
@@ -570,11 +570,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798219554,
+          "publishTimestamp": 1798219674,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f4f8be3aaf55189c3eb784e3609c6e9d23195aa6",
+            "commit": "c369bc5e51e10c4709ebe8d3a58898abeb9f1c6f",
             "path": "packages/huggingface"
           }
         }
@@ -583,8 +583,8 @@
     {
       "name": "@winkoo-market/jianying-bridge",
       "title": {
-        "en": "Jianying / CapCut Bridge",
-        "zh": "剪映 / CapCut 桥接"
+        "en": "Jianying / CapCut",
+        "zh": "剪映 / CapCut"
       },
       "description": {
         "en": "Cross-platform offline draft automation plugin for Jianying / CapCut with dual CLI + MCP modes, pyJianYingDraft / pyCapCut integration, draft validation, backup, and template cloning.",
@@ -613,11 +613,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798219554,
+          "publishTimestamp": 1798219674,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f4f8be3aaf55189c3eb784e3609c6e9d23195aa6",
+            "commit": "c369bc5e51e10c4709ebe8d3a58898abeb9f1c6f",
             "path": "packages/jianying-bridge"
           }
         }
@@ -654,11 +654,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798219554,
+          "publishTimestamp": 1798219674,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f4f8be3aaf55189c3eb784e3609c6e9d23195aa6",
+            "commit": "c369bc5e51e10c4709ebe8d3a58898abeb9f1c6f",
             "path": "packages/linear"
           }
         }
@@ -700,11 +700,11 @@
       "versions": [
         {
           "version": "1.5.0",
-          "publishTimestamp": 1798219554,
+          "publishTimestamp": 1798219674,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f4f8be3aaf55189c3eb784e3609c6e9d23195aa6",
+            "commit": "c369bc5e51e10c4709ebe8d3a58898abeb9f1c6f",
             "path": "packages/mail"
           }
         }
@@ -741,11 +741,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798219554,
+          "publishTimestamp": 1798219674,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f4f8be3aaf55189c3eb784e3609c6e9d23195aa6",
+            "commit": "c369bc5e51e10c4709ebe8d3a58898abeb9f1c6f",
             "path": "packages/neon"
           }
         }
@@ -782,11 +782,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798219554,
+          "publishTimestamp": 1798219674,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f4f8be3aaf55189c3eb784e3609c6e9d23195aa6",
+            "commit": "c369bc5e51e10c4709ebe8d3a58898abeb9f1c6f",
             "path": "packages/netlify"
           }
         }
@@ -824,11 +824,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798219554,
+          "publishTimestamp": 1798219674,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f4f8be3aaf55189c3eb784e3609c6e9d23195aa6",
+            "commit": "c369bc5e51e10c4709ebe8d3a58898abeb9f1c6f",
             "path": "packages/notion"
           }
         }
@@ -865,11 +865,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798219554,
+          "publishTimestamp": 1798219674,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f4f8be3aaf55189c3eb784e3609c6e9d23195aa6",
+            "commit": "c369bc5e51e10c4709ebe8d3a58898abeb9f1c6f",
             "path": "packages/playwright"
           }
         }
@@ -906,11 +906,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798219554,
+          "publishTimestamp": 1798219674,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f4f8be3aaf55189c3eb784e3609c6e9d23195aa6",
+            "commit": "c369bc5e51e10c4709ebe8d3a58898abeb9f1c6f",
             "path": "packages/posthog"
           }
         }
@@ -919,8 +919,8 @@
     {
       "name": "@winkoo-market/resolve-bridge",
       "title": {
-        "en": "DaVinci Resolve Bridge",
-        "zh": "达芬奇 Resolve 桥接"
+        "en": "DaVinci Resolve",
+        "zh": "达芬奇 Resolve"
       },
       "description": {
         "en": "Cross-platform DaVinci Resolve automation plugin with dual CLI + MCP modes, adaptive Studio Python API + Fusion Scripts File IPC bridge, workflow tools, and safety guardrails.",
@@ -948,11 +948,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798219554,
+          "publishTimestamp": 1798219674,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f4f8be3aaf55189c3eb784e3609c6e9d23195aa6",
+            "commit": "c369bc5e51e10c4709ebe8d3a58898abeb9f1c6f",
             "path": "packages/resolve-bridge"
           }
         }
@@ -989,11 +989,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798219554,
+          "publishTimestamp": 1798219674,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f4f8be3aaf55189c3eb784e3609c6e9d23195aa6",
+            "commit": "c369bc5e51e10c4709ebe8d3a58898abeb9f1c6f",
             "path": "packages/sentry"
           }
         }
@@ -1030,11 +1030,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798219554,
+          "publishTimestamp": 1798219674,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f4f8be3aaf55189c3eb784e3609c6e9d23195aa6",
+            "commit": "c369bc5e51e10c4709ebe8d3a58898abeb9f1c6f",
             "path": "packages/slack"
           }
         }
@@ -1071,11 +1071,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798219554,
+          "publishTimestamp": 1798219674,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f4f8be3aaf55189c3eb784e3609c6e9d23195aa6",
+            "commit": "c369bc5e51e10c4709ebe8d3a58898abeb9f1c6f",
             "path": "packages/stripe"
           }
         }
@@ -1113,11 +1113,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798219554,
+          "publishTimestamp": 1798219674,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f4f8be3aaf55189c3eb784e3609c6e9d23195aa6",
+            "commit": "c369bc5e51e10c4709ebe8d3a58898abeb9f1c6f",
             "path": "packages/supabase"
           }
         }
@@ -1154,11 +1154,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798219554,
+          "publishTimestamp": 1798219674,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "f4f8be3aaf55189c3eb784e3609c6e9d23195aa6",
+            "commit": "c369bc5e51e10c4709ebe8d3a58898abeb9f1c6f",
             "path": "packages/vercel"
           }
         }
