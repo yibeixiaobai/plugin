@@ -64,11 +64,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798184349,
+          "publishTimestamp": 1798189604,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "21c41d9f9032e238960e936eb5f3d800a8c43706",
+            "commit": "268553dd718da975415be65bdaf48c4a6b9d0d9f",
             "path": "packages/ae-bridge"
           }
         }
@@ -109,11 +109,11 @@
       "versions": [
         {
           "version": "1.0.5",
-          "publishTimestamp": 1798184349,
+          "publishTimestamp": 1798189604,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "21c41d9f9032e238960e936eb5f3d800a8c43706",
+            "commit": "268553dd718da975415be65bdaf48c4a6b9d0d9f",
             "path": "packages/cloudflare"
           }
         }
@@ -151,11 +151,11 @@
       "versions": [
         {
           "version": "1.0.2",
-          "publishTimestamp": 1798184349,
+          "publishTimestamp": 1798189604,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "21c41d9f9032e238960e936eb5f3d800a8c43706",
+            "commit": "268553dd718da975415be65bdaf48c4a6b9d0d9f",
             "path": "packages/github"
           }
         }
@@ -196,12 +196,12 @@
       },
       "versions": [
         {
-          "version": "1.3.0",
-          "publishTimestamp": 1798184349,
+          "version": "1.4.0",
+          "publishTimestamp": 1798189604,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "21c41d9f9032e238960e936eb5f3d800a8c43706",
+            "commit": "268553dd718da975415be65bdaf48c4a6b9d0d9f",
             "path": "packages/mail"
           }
         }
