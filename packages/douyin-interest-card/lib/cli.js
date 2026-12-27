@@ -1,7 +1,7 @@
 import { spawn } from 'node:child_process'
 import { access } from 'node:fs/promises'
-import { constants as fsConstants } from 'node:fs'
-import { join } from 'node:path'
+import { constants as fsConstants, existsSync } from 'node:fs'
+import { basename, dirname, join } from 'node:path'
 import { CLI_BIN_NAME, MAX_OUTPUT_BYTES, TIMEOUTS_MS } from './config.js'
 
 const isWindows = process.platform === 'win32'
@@ -12,6 +12,55 @@ export function binName(base) {
     return `${base}.cmd`
   }
   return base
+}
+
+export function quoteCmdArg(arg) {
+  const str = String(arg)
+  if (/[\0\r\n]/.test(str)) {
+    throw new Error('Command argument contains forbidden control characters.')
+  }
+  if (str === '') return '""'
+  if (/^[A-Za-z0-9_./:=@+-]+$/.test(str)) return str
+  // Escape cmd.exe special characters by wrapping in double quotes and escaping embedded quotes.
+  return `"${str.replace(/(\\*)"/g, '$1$1\\"').replace(/(\\+)$/, '$1$1')}"`
+}
+
+export function resolveBundledNpmScript(base, execPath = process.execPath, checkExists = existsSync) {
+  if (base !== 'npm' && base !== 'npx') return null
+  const scriptName = `${base}-cli.js`
+  const candidates = [
+    join(dirname(execPath), 'node_modules', 'npm', 'bin', scriptName),
+    join(dirname(execPath), '..', 'lib', 'node_modules', 'npm', 'bin', scriptName),
+  ]
+  for (const candidate of candidates) {
+    if (checkExists(candidate)) return candidate
+  }
+  return null
+}
+
+export function buildSpawnInvocation(command, args, options = {}) {
+  const platform = options.platform ?? process.platform
+  if (platform !== 'win32' || !/\.(cmd|bat)$/i.test(command)) {
+    return { command, args, windowsVerbatimArguments: false }
+  }
+
+  const base = basename(command).replace(/\.(cmd|bat)$/i, '').toLowerCase()
+  const bundledScript = resolveBundledNpmScript(base, options.execPath, options.checkExists)
+  if (bundledScript) {
+    return {
+      command: options.execPath ?? process.execPath,
+      args: [bundledScript, ...args],
+      windowsVerbatimArguments: false,
+    }
+  }
+
+  const comspec = options.comspec ?? process.env.COMSPEC ?? 'cmd.exe'
+  const cmdLine = [quoteCmdArg(command), ...args.map(quoteCmdArg)].join(' ')
+  return {
+    command: comspec,
+    args: ['/d', '/s', '/c', `"${cmdLine}"`],
+    windowsVerbatimArguments: true,
+  }
 }
 
 export function sanitizeOutput(text) {
@@ -90,11 +139,14 @@ export function spawnCommand(command, args, options = {}) {
 
     let child
     try {
-      child = spawn(command, args, {
+      const inv = buildSpawnInvocation(command, args)
+      child = spawn(inv.command, inv.args, {
         cwd: options.cwd,
         env: options.env ? { ...process.env, ...options.env } : process.env,
         stdio: ['ignore', 'pipe', 'pipe'],
         shell: false,
+        windowsHide: true,
+        ...(inv.windowsVerbatimArguments ? { windowsVerbatimArguments: true } : {}),
       })
     } catch (error) {
       finish({

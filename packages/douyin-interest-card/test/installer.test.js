@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { buildInstallArgs, installInterestCardCli } from '../lib/installer.js'
 import { OFFICIAL_REGISTRY } from '../lib/config.js'
-import { extractJsonObject, sanitizeOutput } from '../lib/cli.js'
+import { buildSpawnInvocation, extractJsonObject, quoteCmdArg, sanitizeOutput } from '../lib/cli.js'
 
 test('buildInstallArgs includes official dual registries and default channel doc', () => {
   const args = buildInstallArgs()
@@ -65,4 +65,27 @@ test('extractJsonObject and sanitizeOutput handle noisy logs and secrets', () =>
   const cleaned = sanitizeOutput('Cookie: sessionid=secret123\nhttps://x.test?access_token=abc&ok=1')
   assert.equal(cleaned.includes('secret123'), false)
   assert.equal(cleaned.includes('abc'), false)
+})
+
+test('buildSpawnInvocation avoids Windows EINVAL for .cmd shims', () => {
+  const npmInv = buildSpawnInvocation('npx.cmd', ['-y', '--registry', 'https://registry.npmjs.org/', 'pkg'], {
+    platform: 'win32',
+    execPath: 'C:\\Program Files\\nodejs\\node.exe',
+    checkExists: p => p.endsWith('npx-cli.js'),
+  })
+  assert.equal(npmInv.command, 'C:\\Program Files\\nodejs\\node.exe')
+  assert.match(npmInv.args[0], /npx-cli\.js$/)
+  assert.equal(npmInv.windowsVerbatimArguments, false)
+
+  const shimInv = buildSpawnInvocation('C:\\Users\\demo\\AppData\\Roaming\\npm\\interest-card-cli.cmd', ['login', '--json'], {
+    platform: 'win32',
+    comspec: 'C:\\Windows\\System32\\cmd.exe',
+    checkExists: () => false,
+  })
+  assert.equal(shimInv.command, 'C:\\Windows\\System32\\cmd.exe')
+  assert.equal(shimInv.args[0], '/d')
+  assert.equal(shimInv.args[1], '/s')
+  assert.equal(shimInv.args[2], '/c')
+  assert.equal(shimInv.windowsVerbatimArguments, true)
+  assert.throws(() => quoteCmdArg('bad\narg'))
 })
