@@ -28,6 +28,8 @@ importers:
 
   packages/context7: {}
 
+  packages/douyin-interest-card: {}
+
   packages/feishu: {}
 
   packages/figma: {}
