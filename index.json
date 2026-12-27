@@ -64,11 +64,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798385841,
+          "publishTimestamp": 1798386801,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "bca9bc8f22e99509e6fcc92cac29c10dbf5b4ca6",
+            "commit": "caf90b470c59dbf5708d16abb6b56e94de4947d5",
             "path": "packages/ae-bridge"
           }
         }
@@ -107,11 +107,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798385841,
+          "publishTimestamp": 1798386801,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "bca9bc8f22e99509e6fcc92cac29c10dbf5b4ca6",
+            "commit": "caf90b470c59dbf5708d16abb6b56e94de4947d5",
             "path": "packages/amap"
           }
         }
@@ -149,11 +149,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798385841,
+          "publishTimestamp": 1798386801,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "bca9bc8f22e99509e6fcc92cac29c10dbf5b4ca6",
+            "commit": "caf90b470c59dbf5708d16abb6b56e94de4947d5",
             "path": "packages/atlassian"
           }
         }
@@ -190,11 +190,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798385841,
+          "publishTimestamp": 1798386801,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "bca9bc8f22e99509e6fcc92cac29c10dbf5b4ca6",
+            "commit": "caf90b470c59dbf5708d16abb6b56e94de4947d5",
             "path": "packages/blender-bridge"
           }
         }
@@ -232,11 +232,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798385841,
+          "publishTimestamp": 1798386801,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "bca9bc8f22e99509e6fcc92cac29c10dbf5b4ca6",
+            "commit": "caf90b470c59dbf5708d16abb6b56e94de4947d5",
             "path": "packages/build-mobile-apps"
           }
         }
@@ -274,11 +274,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798385841,
+          "publishTimestamp": 1798386801,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "bca9bc8f22e99509e6fcc92cac29c10dbf5b4ca6",
+            "commit": "caf90b470c59dbf5708d16abb6b56e94de4947d5",
             "path": "packages/build-web-apps"
           }
         }
@@ -315,11 +315,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798385841,
+          "publishTimestamp": 1798386801,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "bca9bc8f22e99509e6fcc92cac29c10dbf5b4ca6",
+            "commit": "caf90b470c59dbf5708d16abb6b56e94de4947d5",
             "path": "packages/canva"
           }
         }
@@ -360,11 +360,11 @@
       "versions": [
         {
           "version": "1.0.5",
-          "publishTimestamp": 1798385841,
+          "publishTimestamp": 1798386801,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "bca9bc8f22e99509e6fcc92cac29c10dbf5b4ca6",
+            "commit": "caf90b470c59dbf5708d16abb6b56e94de4947d5",
             "path": "packages/cloudflare"
           }
         }
@@ -401,11 +401,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798385841,
+          "publishTimestamp": 1798386801,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "bca9bc8f22e99509e6fcc92cac29c10dbf5b4ca6",
+            "commit": "caf90b470c59dbf5708d16abb6b56e94de4947d5",
             "path": "packages/context7"
           }
         }
@@ -441,12 +441,12 @@
       },
       "versions": [
         {
-          "version": "1.0.1",
-          "publishTimestamp": 1798385841,
+          "version": "1.0.2",
+          "publishTimestamp": 1798386801,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "bca9bc8f22e99509e6fcc92cac29c10dbf5b4ca6",
+            "commit": "caf90b470c59dbf5708d16abb6b56e94de4947d5",
             "path": "packages/douyin-interest-card"
           }
         }
@@ -485,11 +485,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798385841,
+          "publishTimestamp": 1798386801,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "bca9bc8f22e99509e6fcc92cac29c10dbf5b4ca6",
+            "commit": "caf90b470c59dbf5708d16abb6b56e94de4947d5",
             "path": "packages/feishu"
           }
         }
@@ -526,11 +526,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798385841,
+          "publishTimestamp": 1798386801,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "bca9bc8f22e99509e6fcc92cac29c10dbf5b4ca6",
+            "commit": "caf90b470c59dbf5708d16abb6b56e94de4947d5",
             "path": "packages/figma"
           }
         }
@@ -568,11 +568,11 @@
       "versions": [
         {
           "version": "1.0.2",
-          "publishTimestamp": 1798385841,
+          "publishTimestamp": 1798386801,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "bca9bc8f22e99509e6fcc92cac29c10dbf5b4ca6",
+            "commit": "caf90b470c59dbf5708d16abb6b56e94de4947d5",
             "path": "packages/github"
           }
         }
@@ -611,11 +611,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798385841,
+          "publishTimestamp": 1798386801,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "bca9bc8f22e99509e6fcc92cac29c10dbf5b4ca6",
+            "commit": "caf90b470c59dbf5708d16abb6b56e94de4947d5",
             "path": "packages/huggingface"
           }
         }
@@ -654,11 +654,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798385841,
+          "publishTimestamp": 1798386801,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "bca9bc8f22e99509e6fcc92cac29c10dbf5b4ca6",
+            "commit": "caf90b470c59dbf5708d16abb6b56e94de4947d5",
             "path": "packages/jianying-bridge"
           }
         }
@@ -695,11 +695,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798385841,
+          "publishTimestamp": 1798386801,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "bca9bc8f22e99509e6fcc92cac29c10dbf5b4ca6",
+            "commit": "caf90b470c59dbf5708d16abb6b56e94de4947d5",
             "path": "packages/linear"
           }
         }
@@ -741,11 +741,11 @@
       "versions": [
         {
           "version": "1.5.0",
-          "publishTimestamp": 1798385841,
+          "publishTimestamp": 1798386801,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "bca9bc8f22e99509e6fcc92cac29c10dbf5b4ca6",
+            "commit": "caf90b470c59dbf5708d16abb6b56e94de4947d5",
             "path": "packages/mail"
           }
         }
@@ -782,11 +782,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798385841,
+          "publishTimestamp": 1798386801,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "bca9bc8f22e99509e6fcc92cac29c10dbf5b4ca6",
+            "commit": "caf90b470c59dbf5708d16abb6b56e94de4947d5",
             "path": "packages/neon"
           }
         }
@@ -823,11 +823,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798385841,
+          "publishTimestamp": 1798386801,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "bca9bc8f22e99509e6fcc92cac29c10dbf5b4ca6",
+            "commit": "caf90b470c59dbf5708d16abb6b56e94de4947d5",
             "path": "packages/netlify"
           }
         }
@@ -865,11 +865,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798385841,
+          "publishTimestamp": 1798386801,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "bca9bc8f22e99509e6fcc92cac29c10dbf5b4ca6",
+            "commit": "caf90b470c59dbf5708d16abb6b56e94de4947d5",
             "path": "packages/notion"
           }
         }
@@ -906,11 +906,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798385841,
+          "publishTimestamp": 1798386801,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "bca9bc8f22e99509e6fcc92cac29c10dbf5b4ca6",
+            "commit": "caf90b470c59dbf5708d16abb6b56e94de4947d5",
             "path": "packages/playwright"
           }
         }
@@ -947,11 +947,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798385841,
+          "publishTimestamp": 1798386801,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "bca9bc8f22e99509e6fcc92cac29c10dbf5b4ca6",
+            "commit": "caf90b470c59dbf5708d16abb6b56e94de4947d5",
             "path": "packages/posthog"
           }
         }
@@ -989,11 +989,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798385841,
+          "publishTimestamp": 1798386801,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "bca9bc8f22e99509e6fcc92cac29c10dbf5b4ca6",
+            "commit": "caf90b470c59dbf5708d16abb6b56e94de4947d5",
             "path": "packages/resolve-bridge"
           }
         }
@@ -1030,11 +1030,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798385841,
+          "publishTimestamp": 1798386801,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "bca9bc8f22e99509e6fcc92cac29c10dbf5b4ca6",
+            "commit": "caf90b470c59dbf5708d16abb6b56e94de4947d5",
             "path": "packages/sentry"
           }
         }
@@ -1071,11 +1071,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798385841,
+          "publishTimestamp": 1798386801,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "bca9bc8f22e99509e6fcc92cac29c10dbf5b4ca6",
+            "commit": "caf90b470c59dbf5708d16abb6b56e94de4947d5",
             "path": "packages/slack"
           }
         }
@@ -1112,11 +1112,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798385841,
+          "publishTimestamp": 1798386801,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "bca9bc8f22e99509e6fcc92cac29c10dbf5b4ca6",
+            "commit": "caf90b470c59dbf5708d16abb6b56e94de4947d5",
             "path": "packages/stripe"
           }
         }
@@ -1154,11 +1154,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798385841,
+          "publishTimestamp": 1798386801,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "bca9bc8f22e99509e6fcc92cac29c10dbf5b4ca6",
+            "commit": "caf90b470c59dbf5708d16abb6b56e94de4947d5",
             "path": "packages/supabase"
           }
         }
@@ -1195,11 +1195,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798385841,
+          "publishTimestamp": 1798386801,
           "source": {
             "type": "git",
             "url": "https://github.com/yibeixiaobai/plugin",
-            "commit": "bca9bc8f22e99509e6fcc92cac29c10dbf5b4ca6",
+            "commit": "caf90b470c59dbf5708d16abb6b56e94de4947d5",
             "path": "packages/vercel"
           }
         }
