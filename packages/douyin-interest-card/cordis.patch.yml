@@ -1,0 +1,5 @@
+- insert:
+    - id: douyin-interest-card-skills
+      name: "@winkoo-market/douyin-interest-card/skills"
+    - id: douyin-interest-card-mcp
+      name: "@winkoo-market/douyin-interest-card/mcp"

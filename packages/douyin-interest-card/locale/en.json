@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Douyin Interest Card",
+    "description": "Onboarding and project collaboration plugin for Douyin Interest Card CLI with official npm registry installation, browser/QR authorization state machine, dynamic entrySkill loading, and stdio MCP integration."
+  },
+  "plugins": {
+    "douyin-interest-card-skills": {
+      "title": "Douyin Interest Card Onboarding Skill",
+      "description": "Guides CLI installation, Douyin Creator Center login, reading the official entrySkill, and listing or pulling interest card projects."
+    },
+    "douyin-interest-card-mcp": {
+      "title": "Douyin Interest Card MCP",
+      "description": "Local stdio MCP server wrapping environment checks, official CLI installation, auth flow, entrySkill reading, and list/pull/create commands."
+    }
+  }
+}

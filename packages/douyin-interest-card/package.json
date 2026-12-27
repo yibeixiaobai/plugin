@@ -1,0 +1,57 @@
+{
+  "name": "@winkoo-market/douyin-interest-card",
+  "description": "Douyin Interest Card CLI onboarding and project workflow plugin with official npm registry installation, browser/QR authorization state machine, dynamic entrySkill loading, and MCP + Skill integration.",
+  "version": "1.0.0",
+  "type": "module",
+  "icon": "./icon.svg",
+  "license": "MIT",
+  "bin": {
+    "douyin-interest-card-cli": "./bin/douyin-interest-card-cli.js"
+  },
+  "homepage": "https://creator.douyin.com/creator-micro/ai-application/creator?_withType=true&space=%22ai_ext_personal%22",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yibeixiaobai/plugin.git",
+    "directory": "packages/douyin-interest-card"
+  },
+  "keywords": [
+    "douyin",
+    "interest-card",
+    "creator",
+    "cli",
+    "mcp",
+    "skills",
+    "onboarding"
+  ],
+  "exports": {
+    "./mcp": "./lib/mcp.js",
+    "./skills": "./lib/skills.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "bin/*.js",
+    "lib/*.js",
+    "skills"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "doctor": "node bin/douyin-interest-card-cli.js doctor",
+    "mcp": "node bin/douyin-interest-card-cli.js mcp"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "category": "productivity"
+    }
+  }
+}

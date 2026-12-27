@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "抖音兴趣卡",
+    "description": "抖音兴趣卡 CLI 安装、授权登录引导与工程协作插件：固定官方 npm 源与渠道码安装，支持链接/扫码授权状态机、动态读取官方 entrySkill 与 MCP 工具调用。"
+  },
+  "plugins": {
+    "douyin-interest-card-skills": {
+      "title": "抖音兴趣卡引导技能",
+      "description": "提供兴趣卡 CLI 安装、创作者中心授权登录、读取官方入口 Skill 与项目列表协作引导。"
+    },
+    "douyin-interest-card-mcp": {
+      "title": "抖音兴趣卡 MCP",
+      "description": "内置本地 stdio MCP 服务，封装环境检测、官方 CLI 安装、授权登录、entrySkill 读取与 list/pull/create 工作流。"
+    }
+  }
+}
