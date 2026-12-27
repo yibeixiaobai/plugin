@@ -7,6 +7,7 @@ import { COPY } from './locales.js'
 
 const SERVER_NAME = 'douyin-interest-card'
 const PACKAGE_NAME = '@winkoo-market/douyin-interest-card'
+const PLUGIN_VERSION = '1.0.2'
 const CLI_PATH = fileURLToPath(new URL('../bin/douyin-interest-card-cli.js', import.meta.url))
 
 const GUIDANCE = 'Tools named `mcp__douyin-interest-card__*` manage onboarding, login, and project collaboration for Douyin Interest Card (`@open-dy/interest-card-cli`).'
@@ -125,11 +126,11 @@ class DouyinInterestCardAccount {
           this.lastReport = await runDoctor().catch(() => null)
           this.lastNote = {
             zh: cmdHint
-              ? `自动安装 CLI 需要手动执行：${cmdHint}`
-              : `连接失败：${loginRes.error?.message || '未知错误'}`,
+              ? `[v${PLUGIN_VERSION}] 自动安装 CLI 需要手动执行：${cmdHint}`
+              : `[v${PLUGIN_VERSION}] 连接失败：${loginRes.error?.message || '未知错误'}`,
             en: cmdHint
-              ? `Run manually in your terminal: ${cmdHint}`
-              : `Connect failed: ${loginRes.error?.message || 'unknown error'}`,
+              ? `[v${PLUGIN_VERSION}] Run manually in your terminal: ${cmdHint}`
+              : `[v${PLUGIN_VERSION}] Connect failed: ${loginRes.error?.message || 'unknown error'}`,
           }
           this.finished = { id, kind, outcome: 'failed' }
           this.emit()

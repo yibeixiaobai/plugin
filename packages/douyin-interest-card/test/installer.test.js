@@ -87,5 +87,15 @@ test('buildSpawnInvocation avoids Windows EINVAL for .cmd shims', () => {
   assert.equal(shimInv.args[1], '/s')
   assert.equal(shimInv.args[2], '/c')
   assert.equal(shimInv.windowsVerbatimArguments, true)
+
+  const electronInv = buildSpawnInvocation('npx.cmd', ['-y', 'pkg'], {
+    platform: 'win32',
+    isElectron: true,
+    comspec: 'C:\\Windows\\System32\\cmd.exe',
+    execPath: 'C:\\Apps\\Winkoo.exe',
+    checkExists: () => true,
+  })
+  assert.equal(electronInv.command, 'C:\\Windows\\System32\\cmd.exe')
+  assert.equal(electronInv.windowsVerbatimArguments, true)
   assert.throws(() => quoteCmdArg('bad\narg'))
 })

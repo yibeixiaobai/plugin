@@ -25,7 +25,8 @@ export function quoteCmdArg(arg) {
   return `"${str.replace(/(\\*)"/g, '$1$1\\"').replace(/(\\+)$/, '$1$1')}"`
 }
 
-export function resolveBundledNpmScript(base, execPath = process.execPath, checkExists = existsSync) {
+export function resolveBundledNpmScript(base, execPath = process.execPath, checkExists = existsSync, isElectron = Boolean(process.versions?.electron)) {
+  if (isElectron) return null
   if (base !== 'npm' && base !== 'npx') return null
   const scriptName = `${base}-cli.js`
   const candidates = [
@@ -45,7 +46,7 @@ export function buildSpawnInvocation(command, args, options = {}) {
   }
 
   const base = basename(command).replace(/\.(cmd|bat)$/i, '').toLowerCase()
-  const bundledScript = resolveBundledNpmScript(base, options.execPath, options.checkExists)
+  const bundledScript = resolveBundledNpmScript(base, options.execPath, options.checkExists, options.isElectron)
   if (bundledScript) {
     return {
       command: options.execPath ?? process.execPath,
@@ -138,8 +139,9 @@ export function spawnCommand(command, args, options = {}) {
     }
 
     let child
+    let inv = { command, args, windowsVerbatimArguments: false }
     try {
-      const inv = buildSpawnInvocation(command, args)
+      inv = buildSpawnInvocation(command, args)
       child = spawn(inv.command, inv.args, {
         cwd: options.cwd,
         env: options.env ? { ...process.env, ...options.env } : process.env,
@@ -152,7 +154,7 @@ export function spawnCommand(command, args, options = {}) {
       finish({
         exitCode: null,
         stdout: '',
-        stderr: sanitizeOutput(error?.message || String(error)),
+        stderr: sanitizeOutput(`${error?.message || String(error)} (cmd=${inv.command})`),
         spawnError: error?.code || 'SPAWN_ERROR',
         timedOut: false,
         aborted: false,
