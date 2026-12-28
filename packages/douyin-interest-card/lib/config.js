@@ -11,6 +11,7 @@ export const CREATOR_HOST = 'creator.douyin.com'
 export const CREATOR_ENTRY_URL = 'https://creator.douyin.com/creator-micro/ai-application/creator?_withType=true&space=%22ai_ext_personal%22'
 export const DEFAULT_ENTRY_SKILL_DIR = join(homedir(), '.agents', 'skills')
 export const DEFAULT_ENTRY_SKILL_PATH = join(DEFAULT_ENTRY_SKILL_DIR, 'douyin-interest-card-cli', 'SKILL.md')
+export const CREATOR_CONFIG_PATH = join(homedir(), '.douyin-ai-cli', 'config-creator.json')
 
 export const TIMEOUTS_MS = Object.freeze({
   default: 30_000,

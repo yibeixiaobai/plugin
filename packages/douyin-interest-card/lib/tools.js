@@ -50,6 +50,17 @@ const TOOLS = [
     },
   },
   {
+    name: 'logout_interest_card',
+    group: 'auth',
+    description: 'Sign out of Douyin Creator Center by invoking `interest-card-cli logout`. Optionally pass remote=true to revoke remote session as well.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        remote: { type: 'boolean', description: 'Pass --remote to also revoke the remote session (default false).' },
+      },
+    },
+  },
+  {
     name: 'read_entry_skill',
     group: 'skills',
     description: 'Safely read the official douyin-interest-card-cli entry SKILL.md (defaults to ~/.agents/skills/douyin-interest-card-cli/SKILL.md).',
@@ -128,6 +139,10 @@ export async function executeTool(name, args = {}, context = {}) {
       })
     case 'poll_interest_card_login':
       return auth.pollLogin()
+    case 'logout_interest_card':
+      return auth.logout({
+        remote: args?.remote === true,
+      })
     case 'read_entry_skill':
       return readEntrySkill({
         entrySkillPath: args?.entrySkillPath,

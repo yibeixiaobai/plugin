@@ -4,7 +4,7 @@ import { executeTool, listTools } from './tools.js'
 
 const SERVER_INFO = Object.freeze({
   name: '@winkoo-market/douyin-interest-card',
-  version: '1.0.0',
+  version: '1.1.0',
 })
 
 const SUPPORTED_PROTOCOL_VERSION = '2024-11-05'

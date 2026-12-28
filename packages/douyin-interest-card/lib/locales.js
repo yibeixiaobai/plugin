@@ -41,6 +41,24 @@ export const COPY = {
     zh: '重新登录',
     en: 'Sign in again',
   },
+  signOut: {
+    zh: '退出登录',
+    en: 'Sign out',
+  },
+  signOutConfirm: {
+    title: {
+      zh: '退出抖音创作者中心登录？',
+      en: 'Sign out of Douyin Creator Center?',
+    },
+    body: {
+      zh: '将清除本机 interest-card-cli 保存的登录态（~/.douyin-ai-cli/config-creator.json）。之后拉取或创建兴趣卡需要重新授权。',
+      en: 'This clears the local interest-card-cli session. You will need to authorize again to list, pull, or create interest cards.',
+    },
+    confirmLabel: {
+      zh: '退出登录',
+      en: 'Sign out',
+    },
+  },
   retry: {
     zh: '重试',
     en: 'Retry',
@@ -53,6 +71,10 @@ export const COPY = {
     connected: {
       zh: '抖音创作者中心已授权。',
       en: 'Douyin Creator Center authorized.',
+    },
+    signedOut: {
+      zh: '已退出抖音创作者中心登录。',
+      en: 'Signed out of Douyin Creator Center.',
     },
     checked: {
       zh: '已完成兴趣卡环境检测。',

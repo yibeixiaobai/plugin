@@ -1,6 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { AuthCoordinator, extractAuthUrlFromResult, isValidCreatorAuthUrl } from '../lib/auth.js'
+import { mkdtemp, writeFile, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import {
+  AuthCoordinator,
+  extractAuthUrlFromResult,
+  isValidCreatorAuthUrl,
+  readAccountProfile,
+} from '../lib/auth.js'
 
 test('isValidCreatorAuthUrl only accepts https://creator.douyin.com', () => {
   assert.equal(isValidCreatorAuthUrl('https://creator.douyin.com/auth/cli?code=123'), true)
@@ -162,4 +170,55 @@ test('AuthCoordinator surfaces installCommand verbatim when auto-install fails',
   const res = await auth.startLogin({ mode: 'link', autoInstall: true })
   assert.equal(res.ok, false)
   assert.equal(res.error.details.installCommand, installCommand)
+})
+
+test('readAccountProfile extracts only non-secret fields and never leaks access_token', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'dy-account-test-'))
+  const file = join(dir, 'config-creator.json')
+  try {
+    await writeFile(file, JSON.stringify({
+      version: 1,
+      access_token: 'SUPER_SECRET_TOKEN',
+      user: { email: 'creator@example.com' },
+      creator_uid: '987654321',
+      expires_at: '2027-01-26T14:39:53.539Z',
+    }))
+    const profile = await readAccountProfile({ configPath: file })
+    assert.deepEqual(profile, {
+      email: 'creator@example.com',
+      creatorUid: '987654321',
+      expiresAt: '2027-01-26T14:39:53.539Z',
+      displayName: 'creator@example.com',
+    })
+    assert.equal(JSON.stringify(profile).includes('SUPER_SECRET_TOKEN'), false)
+
+    const missing = await readAccountProfile({ configPath: join(dir, 'missing.json') })
+    assert.equal(missing, null)
+  } finally {
+    await rm(dir, { recursive: true, force: true })
+  }
+})
+
+test('AuthCoordinator.logout invokes interest-card-cli logout with optional --remote', async () => {
+  const seenArgs = []
+  const mockRunner = async (_cmd, args) => {
+    seenArgs.push(args)
+    return {
+      exitCode: 0,
+      stdout: JSON.stringify({ ok: true, data: { loggedOut: true } }),
+      stderr: '',
+      spawnError: null,
+      timedOut: false,
+      aborted: false,
+    }
+  }
+  const auth = new AuthCoordinator({ runner: mockRunner, command: 'interest-card-cli' })
+  const r1 = await auth.logout()
+  assert.equal(r1.ok, true)
+  const r2 = await auth.logout({ remote: true })
+  assert.equal(r2.ok, true)
+  assert.deepEqual(seenArgs, [
+    ['logout', '--json'],
+    ['logout', '--remote', '--json'],
+  ])
 })

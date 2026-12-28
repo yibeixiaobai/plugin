@@ -1,6 +1,7 @@
 import { access } from 'node:fs/promises'
 import { DEFAULT_ENTRY_SKILL_PATH, getNodeVersionInfo, resolveChannel } from './config.js'
 import { resolveCliBinary, runCliJson, spawnCommand } from './cli.js'
+import { readAccountProfile } from './auth.js'
 
 async function fileExists(targetPath) {
   try {
@@ -35,6 +36,10 @@ export async function runDoctor(options = {}) {
     }
   }
 
+  const account = authStatus === 'authorized'
+    ? await readAccountProfile({ configPath: options.configPath })
+    : null
+
   const hints = []
   if (!node.ok) hints.push(`Upgrade Node.js to ${node.required} (current: ${node.version}).`)
   if (!cli.found) hints.push('Run install_interest_card_cli to install @open-dy/interest-card-cli from https://registry.npmjs.org/.')
@@ -56,6 +61,7 @@ export async function runDoctor(options = {}) {
       exists: entrySkillExists,
     },
     authStatus,
+    account,
     hints,
   }
 }

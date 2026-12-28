@@ -7,7 +7,7 @@ import { COPY } from './locales.js'
 
 const SERVER_NAME = 'douyin-interest-card'
 const PACKAGE_NAME = '@winkoo-market/douyin-interest-card'
-const PLUGIN_VERSION = '1.0.2'
+const PLUGIN_VERSION = '1.1.0'
 const CLI_PATH = fileURLToPath(new URL('../bin/douyin-interest-card-cli.js', import.meta.url))
 
 const GUIDANCE = 'Tools named `mcp__douyin-interest-card__*` manage onboarding, login, and project collaboration for Douyin Interest Card (`@open-dy/interest-card-cli`).'
@@ -171,6 +171,30 @@ class DouyinInterestCardAccount {
         return id
       }
 
+      if (kind === 'sign-out') {
+        if (this.active) {
+          this.active.abort.abort()
+          this.active = undefined
+        }
+        const res = await this.auth.logout({ remote: false })
+        this.lastReport = await runDoctor().catch(() => null)
+        if (res.ok) {
+          this.lastNote = {
+            zh: '已退出抖音创作者中心登录。',
+            en: 'Signed out of Douyin Creator Center.',
+          }
+          this.finished = { id, kind, outcome: 'succeeded' }
+        } else {
+          this.lastNote = {
+            zh: `[v${PLUGIN_VERSION}] 退出登录失败：${res.error?.message || '未知错误'}`,
+            en: `[v${PLUGIN_VERSION}] Sign out failed: ${res.error?.message || 'unknown error'}`,
+          }
+          this.finished = { id, kind, outcome: 'failed' }
+        }
+        this.emit()
+        return id
+      }
+
       if (kind === 'retry') {
         await this.ctx.mcpManager.restart(SERVER_NAME)
         await this.refresh()
@@ -293,17 +317,51 @@ function presentAccount(view) {
 
   if (report.authStatus === 'authorized') {
     const ver = report.cli.version || 'ready'
+    const account = report.account
+    const accountLabel = account?.displayName || null
+    const expiresLabel = account?.expiresAt
+      ? account.expiresAt.slice(0, 10)
+      : null
+    const detailZhParts = []
+    const detailEnParts = []
+    if (accountLabel) {
+      detailZhParts.push(`当前账号：${accountLabel}`)
+      detailEnParts.push(`Account: ${accountLabel}`)
+    } else {
+      detailZhParts.push('已授权抖音创作者中心')
+      detailEnParts.push('Authorized with Douyin Creator Center')
+    }
+    if (account?.creatorUid && account.email) {
+      detailZhParts.push(`UID：${account.creatorUid}`)
+      detailEnParts.push(`UID: ${account.creatorUid}`)
+    }
+    if (expiresLabel) {
+      detailZhParts.push(`有效期至 ${expiresLabel}`)
+      detailEnParts.push(`Expires ${expiresLabel}`)
+    }
     return {
       phase: 'connected',
-      status: { zh: `已连接 (${ver})`, en: `Connected (${ver})` },
+      status: accountLabel
+        ? { zh: `已登录：${accountLabel}`, en: `Signed in: ${accountLabel}` }
+        : { zh: `已连接 (${ver})`, en: `Connected (${ver})` },
       badge: { zh: '已连接', en: 'Connected' },
       detail: {
-        zh: '已授权抖音创作者中心，可在对话中列出、拉取或创建兴趣卡。',
-        en: 'Authorized with Douyin Creator Center. Ask the agent to list, pull, or create cards.',
+        zh: `${detailZhParts.join(' · ')}（CLI ${ver}）`,
+        en: `${detailEnParts.join(' · ')} (CLI ${ver})`,
       },
       buttons: [
         { label: COPY.check, command: { kind: 'start', operation: 'check' } },
         { label: COPY.relogin, command: { kind: 'start', operation: 'connect' }, variant: 'ghost' },
+        {
+          label: COPY.signOut,
+          command: { kind: 'start', operation: 'sign-out' },
+          variant: 'ghost',
+          confirm: {
+            title: COPY.signOutConfirm.title,
+            body: COPY.signOutConfirm.body,
+            confirmLabel: COPY.signOutConfirm.confirmLabel,
+          },
+        },
       ],
       notes,
     }
@@ -361,6 +419,7 @@ export function apply(ctx) {
           { kind: 'check', notice: COPY.notice.checked },
           { kind: 'install', notice: COPY.notice.installed },
           { kind: 'connect', notice: COPY.notice.connected },
+          { kind: 'sign-out', notice: COPY.notice.signedOut },
           { kind: 'retry' },
         ],
         present: presentAccount,

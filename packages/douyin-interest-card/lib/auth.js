@@ -1,6 +1,40 @@
-import { CREATOR_HOST, TIMEOUTS_MS } from './config.js'
+import { readFile } from 'node:fs/promises'
+import { CREATOR_CONFIG_PATH, CREATOR_HOST, TIMEOUTS_MS } from './config.js'
 import { resolveCliBinary, runCliJson, spawnCommand } from './cli.js'
 import { installInterestCardCli } from './installer.js'
+
+/**
+ * Safely read non-secret display fields from the CLI creator session config.
+ * Never returns access_token, cookies, or any credential fields.
+ */
+export async function readAccountProfile(options = {}) {
+  const configPath = options.configPath || CREATOR_CONFIG_PATH
+  try {
+    const raw = await readFile(configPath, 'utf8')
+    const parsed = JSON.parse(raw)
+    if (!parsed || typeof parsed !== 'object') return null
+
+    const email = typeof parsed.user?.email === 'string' && parsed.user.email.trim()
+      ? parsed.user.email.trim()
+      : null
+    const creatorUid = parsed.creator_uid !== undefined && parsed.creator_uid !== null && String(parsed.creator_uid).trim()
+      ? String(parsed.creator_uid).trim()
+      : null
+    const expiresAt = typeof parsed.expires_at === 'string' && parsed.expires_at.trim()
+      ? parsed.expires_at.trim()
+      : null
+
+    if (!email && !creatorUid && !expiresAt) return null
+    return {
+      email,
+      creatorUid,
+      expiresAt,
+      displayName: email || (creatorUid ? `UID: ${creatorUid}` : null),
+    }
+  } catch {
+    return null
+  }
+}
 
 export function isValidCreatorAuthUrl(rawUrl) {
   if (!rawUrl || typeof rawUrl !== 'string') return false
@@ -200,5 +234,26 @@ export class AuthCoordinator {
       signal: options.signal,
     })
     return normalizeLoginResponse(res, 'link')
+  }
+
+  async logout(options = {}) {
+    const command = options.command ?? await this.resolveCommand()
+    if (!command) {
+      return {
+        ok: false,
+        error: {
+          code: 'CLI_NOT_FOUND',
+          message: 'interest-card-cli is not installed yet.',
+        },
+      }
+    }
+    const args = options.remote ? ['logout', '--remote', '--json'] : ['logout', '--json']
+    const res = await runCliJson(args, {
+      runner: this.runner,
+      command,
+      timeoutMs: options.timeoutMs ?? TIMEOUTS_MS.default,
+      signal: options.signal,
+    })
+    return res
   }
 }

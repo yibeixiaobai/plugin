@@ -1,7 +1,7 @@
 {
   "name": "@winkoo-market/douyin-interest-card",
   "description": "Douyin Interest Card CLI onboarding and project workflow plugin with official npm registry installation, browser/QR authorization state machine, dynamic entrySkill loading, and MCP + Skill integration.",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "type": "module",
   "icon": "./icon.svg",
   "license": "MIT",

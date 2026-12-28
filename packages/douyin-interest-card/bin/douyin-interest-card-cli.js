@@ -55,6 +55,7 @@ async function main() {
         'install [--channel doc]',
         'login [--mode link|qr]',
         'poll-login',
+        'logout [--remote true]',
         'read-skill [--entrySkillPath <abs_path>]',
         'list [--keyword <text>] [--page <n>] [--limit 10]',
         'pull --id <id> --targetDir <dir>',
@@ -105,6 +106,13 @@ async function main() {
 
   if (cmd === 'poll-login') {
     const res = await executeTool('poll_interest_card_login', flags)
+    printJson(res)
+    if (!res.ok) process.exitCode = 1
+    return
+  }
+
+  if (cmd === 'logout') {
+    const res = await executeTool('logout_interest_card', flags)
     printJson(res)
     if (!res.ok) process.exitCode = 1
     return
